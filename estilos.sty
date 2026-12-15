@@ -39,13 +39,14 @@
 \newcommand{\interlineadoGradoPortada}{1.35}
 \newcommand{\interlineadoTituloTesisPortada}{1.35}
 \newcommand{\gradoPortada}[1]{%
-  \par\begingroup\setstretch{\interlineadoGradoPortada}%
-  \bfseries #1\par\endgroup%
-}
+  \begingroup\setstretch{\interlineadoGradoPortada}%
+  \fontsize{10}{10}\selectfont\mdseries\strut #1\strut\par\endgroup}
 \newcommand{\bloqueTituloPortada}[1]{%
-  \par\smallskip\hrule height .7pt\smallskip%
-  \begingroup\setstretch{\interlineadoTituloTesisPortada}#1\par\endgroup\smallskip\hrule height .7pt\smallskip%
-}
+  \par\kern 8pt\hrule height 1.6pt\kern 2pt
+  \begingroup\setstretch{\interlineadoTituloTesisPortada}%
+  \fontsize{11}{10}\selectfont\bfseries
+  \noindent\strut #1\strut\par\endgroup
+  \kern 2pt\hrule height 1.6pt}
 
 \newcommand{\tituloManualTabla}[1]{\par\noindent\textbf{#1}\par\nobreak\vspace{3pt}}
 
@@ -56,16 +57,29 @@
 \newcommand{\paginaHorizontalCentro}{\par\vfill\noindent\makebox[\linewidth][c]{\normalfont\normalsize\thepage}\par\vspace*{2mm}}
 
 \raggedbottom
+\IfFontExistsTF{Arial}{\newfontfamily\fuenteCaratula{Arial}}{%
+  \newfontfamily\fuenteCaratula{TeX Gyre Heros}}
+\newif\ifprimerCargo
 \newenvironment{estiloCaratula}{%
-  \par\begingroup\centering\setstretch{1}\setlength{\parskip}{0pt}%
-  \setlength{\parindent}{0pt}\sffamily\fontsize{11}{13.5}\selectfont
-}{\par\endgroup}
-\newcommand{\datoCaratula}[1]{\par\addvspace{6pt}#1\par}
-\newcommand{\institucionCaratula}[1]{\datoCaratula{{\fontsize{13}{16}\selectfont\bfseries #1}}}
-\newcommand{\selloCaratula}[1]{\datoCaratula{\includegraphics[height=5.45cm,keepaspectratio]{#1}}}
+  \par\nointerlineskip\vbox\bgroup
+  \primerCargotrue\hsize=\linewidth\centering\setstretch{1}\fuenteCaratula
+  \fontsize{12}{14}\selectfont\setlength{\parskip}{0pt}%
+  \setlength{\parindent}{0pt}%
+}{\par\egroup}
+\newcommand{\datoCaratula}[1]{%
+  \par\nointerlineskip\addvspace{13pt}\noindent\strut #1\par}
+\newcommand{\institucionCaratula}[1]{%
+  \par\nointerlineskip
+  \begingroup\fontsize{14}{16}\selectfont\bfseries\noindent\strut #1\strut\par\endgroup
+  \vskip 16pt}
+\newcommand{\selloCaratula}[1]{%
+  \par\nointerlineskip\kern 13pt
+  \hbox to \linewidth{\hfil\includegraphics[height=6.35cm,keepaspectratio]{#1}\hfil}}
 \newcommand{\cargoJurado}[1]{%
-  \par\noindent\makebox[\linewidth][c]{\makebox[.61\linewidth][l]{%
-    \makebox[2.3cm][l]{\bfseries #1}\textbf{:}}}\par}
+  \par\nointerlineskip\ifprimerCargo\kern 13pt\primerCargofalse\fi
+  \begingroup\fontsize{11}{13}\selectfont\noindent\strut%
+  \makebox[\linewidth][c]{\makebox[.61\linewidth][l]{%
+    \makebox[2.05cm][l]{\bfseries #1}\textbf{:}}}\par\endgroup}
 \newcommand{\encabezadoInforme}[1]{%
   \par\begingroup\setlength{\parskip}{0pt}\noindent\bfseries #1\par\endgroup
   \nobreak\ignorespaces}
@@ -84,5 +98,5 @@
   \begin{minipage}[t]{.48\linewidth}\centering\rule{.9\linewidth}{.4pt}\par #1\end{minipage}%
   \hfill\begin{minipage}[t]{.48\linewidth}\centering\rule{.9\linewidth}{.4pt}\par #2\end{minipage}\par}
 \newenvironment{estiloIndice}{\begingroup\setstretch{1.15}\setlength{\parskip}{0pt}}{\par\endgroup}
-\newcommand{\estiloGrado}[1]{{\fontsize{10}{12}\selectfont\gradoPortada{#1}}}
-\newcommand{\estiloTitulo}[1]{{\bfseries\bloqueTituloPortada{#1}}}
+\newcommand{\estiloGrado}[1]{\gradoPortada{#1}}
+\newcommand{\estiloTitulo}[1]{\bloqueTituloPortada{#1}}
