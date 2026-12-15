@@ -1051,16 +1051,16 @@ Coeficiente de Poisson & 0,30 & Adimensional & Deformación elástica\\
 
 \parrafoTesis{Las cinco calicatas alcanzaron 5,00~m de profundidad. En C-01 y C-02 se encontró una losa de 0,12~m sobre 0,20~m de afirmado. En los otros tres puntos el relleno alcanzó entre 0,60 y 0,80~m. El plano situado a 1,50~m interceptó arena limosa con grava en los cinco perfiles de la figura~\ref{fig:r12}. En C-02 quedaban apenas 0,60~m de ese material bajo el plano de apoyo antes de alcanzar la grava limosa.}
 
-\begin{figure}[htbp]
+\begin{figuraEnTexto}
 \centering
 \caption{Localización de las calicatas y sucesión de estratos}\label{fig:r12}
 \includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig12_calicatas_perfiles.pdf}
 \par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Las profundidades se miden desde la superficie de cada exploración. Las cifras dentro de las columnas señalan la base de la arena limosa, en metros.\par\endgroup
-\end{figure}
+\end{figuraEnTexto}
 
 \parrafoTesis{En C-04 la diferencia entre la cota del perfil longitudinal y la del registro individual fue \(2\,324{,}78-2\,323{,}8629=0{,}9171\)~m. En C-05 se obtuvo \(2\,323{,}87-2\,324{,}699=-0{,}829\)~m. Por ello, la comparación se hizo por profundidades locales. La tabla~\ref{tab:r5} conserva los intervalos del resumen geotécnico que se utilizaron para reproducir la capacidad portante.}
 
-\begin{table}[htbp]
+\begin{bloqueResultado}
 \begingroup
 \setstretch{1.05}\setlength{\parskip}{0pt}
 \refstepcounter{table}\label{tab:r5}
@@ -1080,9 +1080,9 @@ C-05 & 0,80 a 3,20 & 1,94 & 0,04 & 28,60\\
 \end{tabularx}
 \fuenteTabla{Elaboración propia a partir de los registros del proyecto}
 \endgroup
-\end{table}
 
 \parrafoTesis{La ficha de corte directo de C-04 extiende el intervalo hasta 2,40~m, diez centímetros por debajo del límite del perfil. Ambas lecturas incluyen el desplante. Para el cálculo se conservaron los parámetros de corte del cuadro común. En C-02, por ejemplo, el triaxial en esfuerzos efectivos dio \(33{,}14^\circ\) y cohesión nula, mientras que el juego empleado en los cuadros de capacidad fue \(28{,}98^\circ\) y 0,02~kgf/cm². Sustituir solo el ángulo habría combinado parámetros de ensayos diferentes.}
+\end{bloqueResultado}
 
 \apartadoPlan{Capacidad última y efecto del ancho}
 
@@ -1099,12 +1099,12 @@ q_u&=1{,}2cN_c+0{,}1\gamma(D_fN_q+0{,}4BN_\gamma)\\
 
 \parrafoTesis{El valor tabulado fue 6,717~kgf/cm². La lectura literal de las columnas de \(N_q\) y \(N_\gamma\) produjo 6,179046~kgf/cm². Al intercambiar los coeficientes, el error absoluto medio de las 165 combinaciones pasó de 0,54232 a 0,00082~kgf/cm². Se adoptó este segundo orden para reproducir el cálculo. En la figura~\ref{fig:r13} se conservaron los valores tabulados para comparar las cinco exploraciones con una misma profundidad.}
 
-\begin{figure}[htbp]
+\begin{figuraEnTexto}
 \centering
 \caption{Presión limitada por corte en función del ancho de la zapata}\label{fig:r13}
 \includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig13_presion_corte.pdf}
 \par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Desplante de 1,50 m. Cada serie une tres valores de \(q_u/3\). El divisor corresponde al caso estático (MVCS, 2018, art. 21).\par\endgroup
-\end{figure}
+\end{figuraEnTexto}
 
 \apartadoPlan{Asentamiento y presión de referencia}\label{sec:asientoIV}
 
@@ -1116,7 +1116,7 @@ s_i=\frac{6{,}23(100)(1-0{,}30^2)(1{,}12)}{750}=0{,}8466\ \mathrm{cm}.
 
 \parrafoTesis{Con la presión admisible redondeada de 2,08~kgf/cm² se obtuvieron 2,83~mm. La tabla~\ref{tab:r6} separa los resultados por ancho. Los asientos corresponden a la base de 1,00~m y la última columna permite comparar la capacidad de corte con el ancho del módulo 01.}
 
-\begin{table}[htbp]
+\begin{bloqueResultado}
 \begingroup
 \setstretch{1.05}\setlength{\parskip}{0pt}
 \refstepcounter{table}\label{tab:r6}
@@ -1136,9 +1136,9 @@ C-05 & 6,83 & 9,28 & 2,28 & 3,10 & 2,438\\
 \end{tabularx}
 \fuenteTabla{Cálculo propio con presiones en kgf/cm² y asientos en mm}
 \endgroup
-\end{table}
 
-\parrafoTesis{El menor cociente a 1,50~m de ancho resultó en C-02, con \(6{,}717/3=2{,}239\)~kgf/cm². La verificación del módulo conservó su referencia de 2,13~kgf/cm². La diferencia de 0,109~kgf/cm² no se incorporó como reserva, pues el cociente por corte solo representa uno de los criterios que condicionan la presión admisible (Kimmerling, 2002; MVCS, 2018).}
+\parrafoTesis{En C-02, el cociente por corte fue \(6{,}717/3=2{,}239\)~kgf/cm² para una base de 1,50~m. Se conservó el límite de 2,13~kgf/cm² del módulo 01, pues la presión admisible también depende del asentamiento (Kimmerling, 2002; MVCS, 2018).}
+\end{bloqueResultado}
 
 \FloatBarrier
 \subtituloPlan{Cargas, combinaciones y reacciones}
@@ -1149,7 +1149,7 @@ C-05 & 6,83 & 9,28 & 2,28 & 3,10 & 2,438\\
 
 \parrafoTesis{En la tabla~\ref{tab:r7}, \(D\), \(L\) y \(L_r\) representan las acciones permanentes, la carga viva de piso y la de techo. \(V_i\) representa el viento y \(S_i\) el sismo en la dirección indicada. Las abreviaturas CM y CV corresponden a las cargas muerta y viva de la serie de cimentaciones.}
 
-\begin{table}[htbp]
+\begin{bloqueResultado}
 \begingroup
 \setstretch{1.05}\setlength{\parskip}{0pt}
 \refstepcounter{table}\label{tab:r7}
@@ -1174,9 +1174,9 @@ Servicio 1 a 4 & \(\mathrm{CM}+\mathrm{CV}\pm S_i\) & Contacto sísmico\\
 \end{tabularx}
 \fuenteTabla{Elaboración propia a partir de los registros del proyecto}
 \endgroup
-\end{table}
 
 \parrafoTesis{En las diecisiete combinaciones metálicas, la reducción de la carga permanente modificó la compresión disponible para resistir el vuelco. En la base de concreto se compararon cinco estados de servicio con los límites de presión y deformación. El número de combinación tiene sentido dentro de su propia serie. Así, el primer caso metálico amplifica la carga permanente, mientras que la primera combinación sísmica de servicio incorpora \(S_X\).}
+\end{bloqueResultado}
 
 \apartadoPlan{Esfuerzos locales y transferencia al apoyo}
 
@@ -1384,18 +1384,18 @@ SY & 2,70 & 33,2743 & 4,50 & 0,19 & 0,645 & 2,313 & 2,769 & 0,456\\
 
 \parrafoTesis{El margen estático pasó de 0,25131 a 0,13131~kgf/cm² al incorporar el peso. En cambio, SX sin adición produjo la menor compresión, de 0,01202~kgf/cm². La figura~\ref{fig:r17} muestra que el estado más próximo a perder contacto difiere del que presenta el menor margen frente a la presión máxima.}
 
-\begin{figure}[htbp]
+\begin{figuraEnTexto}
 \centering
 \caption{Distribución de presiones de contacto en los seis estados del módulo 01}\label{fig:r17}
 \includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig17_presion_contacto.pdf}
 \par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia mediante la ecuación de flexión biaxial. La escala es común a los seis paneles.\par\endgroup
-\end{figure}
+\end{figuraEnTexto}
 
 \apartadoPlan{Sensibilidad a la carga vertical y a los momentos}
 
 \parrafoTesis{Se consideraron nueve pares de factores por estado. La presión uniforme se multiplicó por el factor axial y los dos términos de flexión por un factor común de momentos. El centro de cada panel de la figura~\ref{fig:r18} reproduce el estado base. La tabla~\ref{tab:r13} clasifica los resultados dando prioridad a la condición de contacto completo.}
 
-\begin{table}[htbp]
+\begin{bloqueResultado}
 \begingroup
 \setstretch{1.05}\setlength{\parskip}{0pt}
 \refstepcounter{table}\label{tab:r13}
@@ -1417,14 +1417,14 @@ Total &   & 49 & 1 & 4\\
 \end{tabularx}
 \fuenteTabla{Cálculo propio con seis estados iniciales y 48 variaciones}
 \endgroup
-\end{table}
+\end{bloqueResultado}
 
-\begin{figure}[htbp]
+\begin{figuraEnTexto}
 \centering
 \caption{Sensibilidad del contacto ante cambios de la fuerza vertical y los momentos}\label{fig:r18}
-\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig18_sensibilidad.pdf}
+\includegraphics[width=1\linewidth,height=.57\textheight,keepaspectratio]{figuras/capitulo_iv/fig18_sensibilidad.pdf}
 \par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. La cruz señala los casos en que el modelo lineal predice tracción en una esquina.\par\endgroup
-\end{figure}
+\end{figuraEnTexto}
 
 \parrafoTesis{Los cuatro casos de pérdida de contacto se concentraron en SX. Para esos casos la distribución sobre el área íntegra deja de representar el equilibrio de una base sin resistencia a tracción. En el estado estático con peso adicional y ambos factores iguales a 1,10, la presión máxima llegó a 2,19856~kgf/cm². La diferencia respecto de 2,13~kgf/cm² fue de 0,06856~kgf/cm². Los seis estados iniciales conservaron un margen positivo.}
 
@@ -1985,7 +1985,95 @@ General & Seguimiento de la demanda y resistencia por configuración. & Respaldo
 
 \FloatBarrier
 
-\seccionFinal{REFERENCIAS BIBLIOGRÁFICAS}
+\capituloInforme{DISCUSIÓN DE RESULTADOS}
+\subtituloPlan{Interpretación de resultados}
+
+\parrafoTesis{En el sector 7 fue posible seguir la transferencia de carga desde el pedestal PD2 hasta el terreno. La sección de 650 por 450~mm permitió calcular el acero que atraviesa la junta y las dimensiones de la zapata Z8 permitieron relacionar el área de apoyo con la presión de servicio. Al extender la revisión hacia la columna apareció una diferencia de 76,51~mm entre la longitud total del perno del detalle PD7 y el empotramiento efectivo de la ficha de anclajes. Esta diferencia delimita la parte del diseño que puede atribuirse a un mismo apoyo (tablas~\ref{tab:r17}, \ref{tab:r19} y~\ref{tab:r20}).}
+
+\apartadoPlan{Condiciones del terreno}
+
+\parrafoTesis{A 1,50~m de profundidad, los cinco perfiles coincidieron en la clasificación del suelo de apoyo. Sin embargo, bajo ese plano la arena limosa con grava continuaba 0,60~m en C-02 y 1,70~m en C-05. La diferencia importa al interpretar los asientos, pues una zapata de 1,50~m de ancho transmite esfuerzos a estratos cuya distribución cambia entre exploraciones. La clasificación común permite comparar los puntos, mientras que el espesor de cada estrato condiciona la representatividad de los parámetros elegidos para calcular la deformación (figura~\ref{fig:r12} y tabla~\ref{tab:r5}; Kimmerling, 2002).}
+
+\parrafoTesis{En C-02, para un ancho de 1,00~m, la presión de 6,23~kgf/cm² produjo un asiento de 8,47~mm. Al emplear 2,08~kgf/cm², el asiento disminuyó a 2,83~mm. La relación entre ambos desplazamientos responde a la proporcionalidad del modelo elástico con la presión aplicada. Por ello, el valor de 8,46~mm utilizado en los cuadros sectoriales debe interpretarse según la carga que le dio origen. Para evaluar la distorsión angular se requieren los desplazamientos de dos apoyos bajo la misma condición de servicio y la distancia que los separa (tabla~\ref{tab:r6} y ecuación~\eqref{eq:distorsion}; MVCS, 2018, art. 19).}
+
+\apartadoPlan{Acciones y reacciones en los apoyos}
+
+\parrafoTesis{En la configuración A del sector 14, los dos procedimientos de reparto equilibraron las 149,073~tf aplicadas al piso. Pese a esa coincidencia, la reacción de C4 aumentó de 26,075 a 30,329~tf al considerar la continuidad. La diferencia de 4,254~tf equivale al 16,31\% del primer valor. Así, una comprobación basada únicamente en la suma de fuerzas habría aceptado dos demandas distintas para la misma zapata. La distribución entre apoyos depende de la rigidez atribuida a los elementos que los vinculan (tabla~\ref{tab:r10}).}
+
+\parrafoTesis{La respuesta lateral presentó una limitación diferente. En el sector 11, el factor de ajuste del cortante basal fue unitario en ambas direcciones, aunque los 23 modos representaron menos de la mitad de la masa en cada eje. El ajuste del cortante modifica la magnitud de las fuerzas obtenidas con los modos considerados. La participación modal mide qué proporción de la masa interviene en esa respuesta. En consecuencia, el valor unitario del factor resulta insuficiente para acreditar la cobertura modal exigida en el análisis del caso de 2025 (tabla~\ref{tab:r9}; MVCS, 2019).}
+
+\apartadoPlan{Dimensiones y contacto de la zapata}
+
+\parrafoTesis{El área de referencia bajo carga concéntrica fue 1,2334~m², frente a los 2,25~m² de la zapata del módulo 01. La aparente holgura disminuyó al incluir los momentos en las dos direcciones. En SX, sin peso adicional, la presión media fue \(24{,}2705/(10\times2{,}25)=1{,}07869\)~kgf/cm². La flexión redujo la compresión en la esquina más descargada hasta 0,01202~kgf/cm². Ese valor explica por qué una base con presión máxima inferior al límite se encontraba próxima a perder contacto en un extremo (tabla~\ref{tab:r12} y figura~\ref{fig:r17}).}
+
+\parrafoTesis{El peso propio elevó en 0,12~kgf/cm² la presión de todas las esquinas. En SX favoreció el contacto, mientras que en el estado estático consumió casi la mitad del margen inicial de 0,25131~kgf/cm². Los cuatro casos con contacto incompleto y el único exceso de presión de la figura~\ref{fig:r18} corresponden a variaciones de las acciones. Su frecuencia dentro de los 54 casos describe la respuesta a los factores elegidos y carece de una interpretación probabilística (tabla~\ref{tab:r13}).}
+
+\apartadoPlan{Pedestales, placas base y anclajes}
+
+\parrafoTesis{La identificación del pedestal alteró el resultado de la verificación de la junta. Con las diez barras de 199~mm² y las dimensiones dibujadas de PD2, el acero disponible superó el mínimo en 527,5~mm². Al aplicar el mismo criterio a los 487\,500~mm² del cuadro rotulado PD3, el mínimo ascendió a 2\,437,5~mm² y apareció un déficit de 447,5~mm². La diferencia procede del área de concreto adoptada para calcular el mínimo. El saldo favorable corresponde a la sección acotada en la figura~\ref{fig:r21} y queda condicionado al desarrollo de las barras a ambos lados de la junta (tabla~\ref{tab:r17}; MVCS, 2009, art. 15.8.2.1).}
+
+\parrafoTesis{En PD7, el patrón exterior de 450 por 250~mm permite localizar los ejes extremos respecto de la placa. Aun si se resolviera la diferencia de 10~mm entre las cotas longitudinales, un perno de 440~mm seguiría siendo más corto que los 516,51~mm de empotramiento efectivo de la ficha. La comparación en planta y la comprobación en corte conducen, por tanto, a decisiones distintas. La primera orienta el replanteo y la segunda descarta el uso conjunto de ambos detalles (figura~\ref{fig:r23}; Kanvinde et al., 2024).}
+
+\apartadoPlan{Verificación de suelo, concreto y acero}
+
+\parrafoTesis{Z5 del sector 3 alcanzó la presión de referencia de 1,49~kgf/cm² y conservó una diferencia de 2,16~mm respecto del asiento de comparación. A la precisión de la tabla~\ref{tab:r20}, la presión gobierna la revisión de esa base. Para establecer si existe una reserva menor que la unidad de redondeo se necesitan los valores originales de demanda y capacidad. El margen de asiento corresponde a otra magnitud y debe evaluarse por separado (MVCS, 2018).}
+
+\parrafoTesis{En el módulo 01, al variar el factor de reducción de 0,75 a 0,85, la utilización en corte simple disminuyó de 0,5141 a 0,4536 y en punzonamiento pasó de 0,1406 a 0,1241. Las demandas permanecieron constantes. En cambio, al revisar los armados sectoriales, ocho de trece filas requirieron más acero por capa que el aportado por barras de 5/8 de pulgada cada 200~mm. Para la mayor exigencia, reducir el paso a 180~mm dejó apenas 0,006~mm²/mm de diferencia a la precisión de la tabla~\ref{tab:r16}. La utilidad de esta alternativa depende de que el detalle de cada cara permita materializar la separación y desarrollar las barras (tablas~\ref{tab:r15} y~\ref{tab:r16}; MVCS, 2009).}
+
+\apartadoPlan{Metrados y alcance económico}
+
+\parrafoTesis{El sector 8 tuvo dos zapatas más que el sector 10, pero aportó un volumen menor de concreto. En el sector 10, cada base de 2,00~m de lado y 0,50~m de espesor requirió 2,00~m³. Sus 38 unidades concentraron el 58,28\% de los 130,40~m³ medidos. Una estimación basada en el número de apoyos habría asignado a ese sector apenas el 38,78\% del volumen si se hubiera supuesto una cantidad uniforme por unidad (tabla~\ref{tab:r23}).}
+
+\parrafoTesis{La misma distinción afecta al costo. El subtotal de S/ 772,90 de Z8 con PD2 cubrió seis operaciones y excluyó el concreto de la zapata aislada, el acero y la conexión. Multiplicarlo por las 98 huellas extendería una geometría y una selección de partidas a bases de dimensiones distintas. La valorización requiere mantener la unidad de medida de cada partida y su correspondencia con el detalle que originó el metrado (tablas~\ref{tab:r24} y~\ref{tab:r25}; MVCS, 2010).}
+
+\subtituloPlan{Comparación de resultados}
+
+\parrafoTesis{Tamay Campos (2024) estudió un policlínico de cuatro niveles con pórticos concéntricamente arriostrados. La coincidencia con el IREN Sur se aprecia en el recorrido de la acción lateral hacia los apoyos donde concurren columnas y diagonales. En CVI\_4, la combinación LE2 produjo fuerzas axiales locales de \(-851{,}83\)~kN en la columna y de \(-559{,}02\)~kN en la diagonal. La inclinación de esta última explica por qué sumar ambos valores como carga vertical distorsionaría la demanda sobre el pedestal. La comparación entre los dos edificios resulta pertinente para identificar el recorrido de la carga, mientras que cada geometría determina sus propias reacciones (figura~\ref{fig:r22}).}
+
+\parrafoTesis{Fuchs et al. (1995) estudiaron anclajes individuales y agrupados a distintas distancias del borde del concreto. En el detalle PD7 se obtuvieron 50~mm desde los ejes extremos hasta el borde de la placa. La distancia que interesa para evaluar una rotura del concreto termina en la cara libre del pedestal. La distinción entre ambos bordes explica por qué la coincidencia del patrón de perforaciones deja sin determinar la superficie de concreto que puede movilizar el grupo (figura~\ref{fig:r23}).}
+
+\parrafoTesis{Gomez et al. (2011) distinguieron experimentalmente el aporte de la fricción, las barras de anclaje y la llave de corte en bases expuestas. En las familias del IREN Sur, la llave alcanzó el 91,83\% de su capacidad en CVI\_9 y el 71,20\% en CVI\_4. En esta última, la mayor utilización correspondió al metal base en la zona de soldadura, con 98,29\%. La diferencia entre familias confirma la utilidad de examinar cada mecanismo por separado. Los porcentajes expresan demanda respecto de capacidad en cada comprobación y, por ello, sumarlos como fracciones de una misma fuerza carecería de sentido físico (tabla~\ref{tab:r21}).}
+
+\parrafoTesis{Berrios Cuno (2022) comparó alternativas de naves metálicas en Arequipa considerando la fabricación y el montaje. En el IREN Sur, la diferencia entre los 30~mm de mortero de los modelos de conexión y los 50~mm de la partida ilustra cómo una decisión de montaje modifica la cantidad presupuestada. Para una misma superficie de 114,80~m², la diferencia de 20~mm representa 2,296~m³ de mortero. Esta variación permite dimensionar el efecto económico de la discrepancia, aunque solo procedería modificar el metrado si ambas especificaciones correspondieran a las mismas bases (tabla~\ref{tab:r22}).}
+
+\capituloInforme{CONCLUSIONES}
+\subtituloPlan{Conclusión general}
+
+\parrafoTesis{Se desarrolló el diseño del sistema de cimentación y anclaje del IREN Sur por configuraciones de apoyo. En el módulo 01 se determinó la respuesta de la zapata ante cargas excéntricas. En el sector 7 se verificó la relación entre la base Z8, la sección del pedestal PD2 y el acero de la junta. En las cuatro familias de conexiones metálicas se identificó el mecanismo de mayor utilización. La hipótesis general obtuvo respaldo parcial porque la correspondencia entre las reacciones por nudo y los detalles de placa, anclaje, pedestal y zapata se pudo establecer solo para parte del recorrido de la carga. El alcance demostrado se circunscribe a los componentes y combinaciones de las tablas~\ref{tab:r26} y~\ref{tab:r27}.}
+
+\subtituloPlan{Conclusiones específicas}
+
+\parrafoTesis{Las cinco calicatas identificaron arena limosa con grava a la profundidad de apoyo de 1,50~m. Para una base cuadrada de 1,50~m de lado, los cocientes de capacidad última entre tres variaron entre 2,239 y 2,509~kgf/cm². C-02 presentó el menor valor. Se mantuvo la presión de referencia de 2,13~kgf/cm² para el módulo 01 y se distinguió el asiento correspondiente a cada nivel de carga (tablas~\ref{tab:r5} y~\ref{tab:r6}).}
+
+\parrafoTesis{El análisis de 203 vectores locales situó la mayor compresión, de 663,981~kN, en el sector 3 y el mayor cortante resultante, de 31,2402~kN, en el sector 4. Las ocho configuraciones del sector 14 equilibraron las cargas superficiales y permitieron cuantificar el efecto de la continuidad sobre C4. La determinación de la demanda por apoyo fue parcial, dado que los vectores de extremo requieren transformación y suma en el nudo. Además, las series de los sectores 11, 13 y 14 quedaron por debajo del 90\% de participación modal en ambos ejes (tablas~\ref{tab:r8} a~\ref{tab:r10}).}
+
+\parrafoTesis{La zapata del módulo 01, de 1,50~m por lado y 0,50~m de espesor, mantuvo compresión en las cuatro esquinas y presiones máximas inferiores a los límites de los seis estados de referencia. Al variar las fuerzas y los momentos, cuatro casos de SX perdieron la condición de contacto completo y un caso estático excedió el límite de presión. La menor presión de esquina de los estados iniciales fue 0,01202~kgf/cm² en SX sin peso adicional (tablas~\ref{tab:r12} y~\ref{tab:r13}).}
+
+\parrafoTesis{En el sector 7, las diez barras de la sección PD2 aportaron 1\,990~mm² frente a los 1\,462,5~mm² requeridos en la junta. Las cuatro familias metálicas comprendieron placas de 25 y 30~mm de espesor con grupos de 16 o 17 pernos de una pulgada. Para el detalle independiente PD7 se descartó la ficha de seis anclajes porque su empotramiento efectivo supera en 76,51~mm la longitud total del perno dibujado (tablas~\ref{tab:r17} a~\ref{tab:r19}).}
+
+\parrafoTesis{De los 26 controles de servicio, 25 presentaron margen positivo y uno alcanzó el límite de presión en Z5 del sector 3. En el módulo 01, el corte simple y el punzonamiento resultaron inferiores a las resistencias de cálculo para las demandas totales evaluadas. En ocho de las trece filas de armado, la separación de 200~mm fue insuficiente por área de acero. La alternativa de 180~mm cubrió esa exigencia por capa. De las 28 comprobaciones metálicas, la más exigida correspondió al metal base en la zona de soldadura de CVI\_4, con 98,29\% de utilización (tablas~\ref{tab:r15}, \ref{tab:r16}, \ref{tab:r20} y~\ref{tab:r21}).}
+
+\parrafoTesis{Se establecieron las especificaciones y los criterios de medición por partida. Las 98 zapatas identificadas en los sectores 7, 8 y 10 representaron 130,40~m³ de concreto y 312,00~m² de superficie lateral. A precios de diciembre de 2025, las quince partidas seleccionadas sumaron S/ 1\,211\,209,09 de costo directo referencial. Este monto corresponde al alcance presupuestado de dichas partidas y excluye la valorización integral de las conexiones metálicas (tablas~\ref{tab:r22} a~\ref{tab:r25}).}
+
+\capituloInforme{RECOMENDACIONES}
+
+\parrafoTesis{Para aplicar los resultados a cada apoyo del hospital de contingencia se recomienda conservar la identificación del sector, el eje y la combinación de carga en las siguientes verificaciones.}
+
+\begin{recomendacionesInforme}
+\item \textbf{Terreno de apoyo.} Vincular cada zapata con el perfil geotécnico que represente su ubicación y cota de desplante. En el entorno de C-02, incorporar al análisis del asiento el cambio de estrato a 0,60~m bajo la base. Para los tramos entre apoyos, calcular la distorsión angular con desplazamientos concurrentes y separaciones medidas entre ejes (figura~\ref{fig:r12} y ecuación~\eqref{eq:distorsion}).
+
+\item \textbf{Reacciones estructurales.} Revisar la asignación de masas, las restricciones y los modos incluidos en los sectores 11, 13 y 14. Una vez comprobada la participación en ambas direcciones, exportar las tres fuerzas y los tres momentos por nudo y combinación, con indicación del sistema de ejes y del plano de referencia. Contrastar las sumas con las cargas aplicadas antes de trasladarlas al pedestal (tablas~\ref{tab:r8} y~\ref{tab:r9}).
+
+\item \textbf{Contacto de las zapatas.} Identificar en las reacciones de servicio si el peso de la cimentación ya está incluido. Recalcular los cuatro casos de SX con contacto incompleto mediante un modelo que admita compresión únicamente en la zona activa. Para Z5 del sector 3, comparar presión y límite antes del redondeo y documentar la diferencia obtenida (tablas~\ref{tab:r13} y~\ref{tab:r20}).
+
+\item \textbf{Compatibilidad de los anclajes.} Unificar la identificación de PD2 en planta, corte y cuadro de acero. Para PD7, conciliar las cotas parciales con la separación total y definir en un mismo corte el empotramiento, el espesor de mortero, la placa y la longitud libre del perno. Verificar las distancias a las caras del concreto antes de aprobar la plantilla de perforación (figuras~\ref{fig:r21} y~\ref{fig:r23}).
+
+\item \textbf{Refuerzo y uniones.} Revisar en las ocho filas identificadas el número efectivo de barras por cara, los recubrimientos, la longitud de desarrollo y la interferencia con los pernos. Comprobar la distribución de esfuerzos por transferencia de momento en el perímetro de punzonamiento. En CVI\_4, contrastar los espesores y la geometría de la soldadura con la combinación que produjo la mayor utilización del metal base (tablas~\ref{tab:r15}, \ref{tab:r16} y~\ref{tab:r21}).
+
+\item \textbf{Metrados y costos.} Separar las cantidades por tipo de zapata y por sector. Conciliar el espesor del mortero con el detalle de montaje y verificar la descripción de la partida 02.04.01.04 antes de consolidar el acero de zapatas. Identificar los suministros incluidos en la fabricación metálica para evitar que placas y pernos vuelvan a valorizarse como partidas independientes (tablas~\ref{tab:r22} a~\ref{tab:r25}).
+\end{recomendacionesInforme}
+
+\capituloInforme{REFERENCIAS BIBLIOGRÁFICAS}
 \iniciarReferencias
 \referencia{ACI Committee 318. (2019). \emph{Building code requirements for structural concrete and commentary} (ACI 318-19). American Concrete Institute. \enlaceACI}
 

@@ -23,6 +23,15 @@
 \newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
 \newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
 \newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+\newenvironment{bloqueResultado}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{1.27cm}\setlength{\parskip}{12pt}\ignorespaces}
+  {\par\end{minipage}\par}
+\newenvironment{figuraEnTexto}
+  {\par\noindent\begin{minipage}{\linewidth}\captionsetup{type=figure}\ignorespaces}
+  {\par\end{minipage}\par}
+\newenvironment{recomendacionesInforme}
+  {\begin{enumerate}[label=\alph*),leftmargin=1.27cm,topsep=0pt,itemsep=0pt,parsep=0pt]}
+  {\end{enumerate}}
 \newcommand{\parrafoTesis}[1]{\par #1\par}
 
 \newcommand{\hojaBlanca}{\clearpage\null\clearpage}
