@@ -49,7 +49,7 @@ Resolver con evidencia y redacción cuando sea posible. Si el sustento no existe
 - Matriz de operacionalización: apaisada, ancho `\linewidth`, bordes y celdas agrupadas, columna «Indicador», cada indicador como elemento individual, paginación centrada inferior.
 - Cronograma: semanas explícitas agrupadas por mes, no cronograma mensual ni calendario copiado del ejemplo.
 - Presupuesto: seis columnas institucionales (clasificador MEF, rubro, cantidad, P. unitario, total, financiamiento), sin inventar cifras.
-- A4, márgenes de 2,5 cm, Times New Roman 12 cuando esté instalada, sangría 1,27 cm únicamente donde corresponda y espaciados definidos por los estilos.
+- A4, márgenes de 2,5 cm, Arial 12, sangría 1,27 cm únicamente donde corresponda y espaciados definidos por los estilos.
 
 ### Frontera estricta chat / documento
 

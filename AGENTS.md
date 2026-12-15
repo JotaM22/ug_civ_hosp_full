@@ -45,7 +45,7 @@
 - No alteres la metodología ni el sentido académico al resolver un problema de formato.
 
 ## Formato
-- Compilar con **XeLaTeX**; utilizar Times New Roman real cuando esté instalada. Nunca afirmar que Tinos equivale exactamente a Times New Roman.
+- Compilar con **XeLaTeX**; utilizar Arial instalada en el equipo de compilación.
 - Base de referencia extraída del ejemplo Word: A4, márgenes 2,5 cm, 12 pt, sangría 1,27 cm, espaciado posterior normal 12 pt, interlineado objetivo 1,5 de Word. El ajuste de LaTeX requiere validación visual.
 - Los títulos deben llevar espaciado propio, sin sumar accidentalmente `parskip` dos veces.
 - Para listas que siguen inmediatamente a un subtítulo usar `listatitulo`; para otras, `listacuerpo`.
@@ -77,7 +77,7 @@
 - Cronograma: su escala temporal debe seguir el diseño solicitado para cada tesis. No inventar semanas desde meses; si se necesita version semanal, solicitar o usar datos semanales documentados. El ejemplo v16 de 32 semanas es referencia estructural, NO obligacion de 32 semanas para todos los proyectos.
 - Matriz: siempre cerrar borde exterior y divisoria entre variables con `\hline` completo; usar `\cline` solo dentro del bloque de una variable.
 - Antes de entregar renderizar las paginas portada, cronograma, matriz, y al menos dos paginas con titulos, listas y referencias.
-- Confirmar si el PDF usa Times New Roman real. Tinos solo permite comprobacion provisional.
+- Confirmar si el PDF usa Arial real.
 
 
 ## REGLAS OBLIGATORIAS V3 (2026-10-29)

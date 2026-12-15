@@ -44,7 +44,7 @@
 - No cambiar silenciosamente las secciones de la tesis de referencia: nombres y cantidad de apartados sí pueden adaptarse con la aprobación institucional.
 
 ## Lista de control de compilación
-1. Compilar XeLaTeX; verificar Times New Roman en Overleaf.
+1. Compilar XeLaTeX; verificar Arial en Overleaf.
 2. Confirmar numéricamente orden de encabezados y que no aparecen numeraciones duplicadas.
 3. Verificar portada y ambos interlineados de 1.35.
 4. Inspeccionar título seguido de párrafo, título seguido de título y título seguido de lista.

@@ -92,11 +92,36 @@
   \def\claveAnexo{#1}%
   \def\nombreAnexo{#2}%
   \pdfbookmark[2]{Anexo \theanexoInforme. #2}{ficha.#1}}
+\newsavebox{\cajaLaminaAnexo}
+\newsavebox{\cajaTextoAnexo}
+\newcommand{\textoAnexo}[5]{%
+  \put(#1,#2){\sbox{\cajaTextoAnexo}{\fontsize{#3bp}{#3bp}\selectfont #5}%
+    \ifdim\wd\cajaTextoAnexo>#4bp\relax
+      \resizebox{#4bp}{\height}{\usebox{\cajaTextoAnexo}}%
+    \else\usebox{\cajaTextoAnexo}\fi}}
+\newcommand{\laminaAnexo}[4]{%
+  \setlength{\unitlength}{1bp}%
+  \begin{picture}(#2,#3)%
+    \put(0,0){\includegraphics[page=#1,width=#2bp,height=#3bp]{anexos/fondos.pdf}}%
+    #4%
+  \end{picture}}
+\input{anexos/textos.tex}
+\newcommand{\contenidoAnexo}[2]{%
+  \ifcsname lamina:#1:#2\endcsname
+    \begingroup\normalfont
+    \sbox{\cajaLaminaAnexo}{\resizebox{\linewidth}{!}{\csname lamina:#1:#2\endcsname}}%
+    \ifdim\ht\cajaLaminaAnexo>.90\textheight
+      \resizebox{!}{.90\textheight}{\usebox{\cajaLaminaAnexo}}%
+    \else\usebox{\cajaLaminaAnexo}\fi
+    \endgroup
+  \else
+    \includegraphics[page=#2,width=\linewidth,height=.90\textheight,keepaspectratio]{anexos/#1.pdf}%
+  \fi}
 \newcommand{\hojaAnexo}[4]{%
   \ifnum#3>1\relax\clearpage\fi
   \begingroup\setstretch{1.05}\setlength{\parskip}{0pt}%
   \noindent\ifnum#3=1\relax\hypertarget{destino.\claveAnexo}{}\fi
   \textbf{Anexo~\theanexoInforme}\hfill\small Hoja #3 de #4\par
   \noindent\textit{\nombreAnexo}\par\medskip
-  \noindent\makebox[\linewidth][c]{\includegraphics[page=#2,width=\linewidth,height=.90\textheight,keepaspectratio]{anexos/#1.pdf}}\par
+  \noindent\makebox[\linewidth][c]{\contenidoAnexo{#1}{#2}}\par
   \endgroup}

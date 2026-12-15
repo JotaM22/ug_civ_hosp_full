@@ -2,7 +2,17 @@
 \ProvidesPackage{estilos}[2026/10/29 Informe de Ingenieria Civil]
 \RequirePackage[spanish,es-tabla]{babel}
 \RequirePackage{fontspec}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Tinos}{\setmainfont{Tinos}}{\setmainfont{TeX Gyre Termes}}}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Arial}
+\setmathrm{Arial}
+\setmathsf{Arial}
+\setmathtt{Arial}
+\DeclareSymbolFont{letrasInforme}{TU}{\rmdefault}{m}{it}
+\SetSymbolFont{letrasInforme}{bold}{TU}{\rmdefault}{b}{it}
+\def\letraArial#1{\DeclareMathSymbol{#1}{\mathalpha}{letrasInforme}{`#1}}
+\@tfor\letraInforme:=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
+  \expandafter\letraArial\letraInforme}
 \RequirePackage[a4paper,margin=2.5cm]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{array,tabularx,booktabs,multirow,pdflscape,xcolor,colortbl,hhline}
@@ -57,12 +67,10 @@
 \newcommand{\paginaHorizontalCentro}{\par\vfill\noindent\makebox[\linewidth][c]{\normalfont\normalsize\thepage}\par\vspace*{2mm}}
 
 \raggedbottom
-\IfFontExistsTF{Arial}{\newfontfamily\fuenteCaratula{Arial}}{%
-  \newfontfamily\fuenteCaratula{TeX Gyre Heros}}
 \newif\ifprimerCargo
 \newenvironment{estiloCaratula}{%
   \par\nointerlineskip\vbox\bgroup
-  \primerCargotrue\hsize=\linewidth\centering\setstretch{1}\fuenteCaratula
+  \primerCargotrue\hsize=\linewidth\centering\setstretch{1}\normalfont
   \fontsize{12}{14}\selectfont\setlength{\parskip}{0pt}%
   \setlength{\parindent}{0pt}%
 }{\par\egroup}

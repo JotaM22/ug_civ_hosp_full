@@ -5,7 +5,7 @@
 | Elemento | Regla actual | Estado |
 |---|---|---|
 | Hoja y márgenes | A4, 2,5 cm | Base extraída de Word; verificar en cada nueva plantilla |
-| Fuente | Times New Roman 12 pt | Requiere motor que disponga de fuente auténtica |
+| Fuente | Arial 12 pt | Requiere motor que disponga de fuente auténtica |
 | Interlineado cuerpo | Objetivo Word 1,5 | Aproximación XeLaTeX (`setstretch=1.62`), NO equivalencia certificada |
 | Sangría cuerpo | 1,27 cm | Base de Word |
 | Posterior de párrafo | 12 pt | Base de estilo normal Word; no aplicar a celdas |
