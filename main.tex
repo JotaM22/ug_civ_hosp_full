@@ -1,6 +1,7 @@
 % !TeX program = xelatex
 \documentclass[12pt,a4paper]{article}
 \usepackage{amsmath}
+\usepackage{placeins}
 \usepackage{estilos}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,babel}
@@ -950,6 +951,1034 @@ Metrado geométrico & 98 huellas de zapata & Recuento en planta limitado a los s
 \parrafoTesis{La revisión cruzada comprendió el cotejo de unidades, el cierre de cotas, la reproducción de operaciones y la conciliación de importes. Ante dos valores distintos se verificó primero si correspondían al mismo elemento, estado de carga y sección. Se conservaron por separado el valor registrado y el obtenido en la comprobación, junto con el criterio de selección. Cuando la identificación era insuficiente para vincular una conexión con un apoyo, la conclusión se limitó a la configuración descrita en la ficha.}
 
 \parrafoTesis{La documentación técnica del IREN Sur se utilizó con fines académicos. Se conservaron los códigos de los elementos y las ubicaciones de los registros para permitir la revisión de los cálculos, y se excluyeron los datos personales ajenos al análisis. El alcance de cada conclusión se delimitó según la evidencia disponible para el componente, de modo que la verificación de una familia o de un grupo de sectores mantuviera su ámbito de aplicación.}
+
+\capituloInforme{RESULTADOS}
+\subtituloPlan{Configuración del sistema y bases de diseño}
+
+\apartadoPlan{Emplazamiento y sectorización}
+
+\parrafoTesis{La infraestructura de contingencia del IREN Sur se distribuyó en catorce sectores estructurales dentro del predio del Hospital Regional Honorio Delgado, en el distrito de Arequipa. La figura~\ref{fig:r10} muestra por qué el recuento cambia según el nivel de observación. La planta de la estructura metálica distingue diez sectores por color. La planta inferior permite localizar los sectores 11 y 14, mientras que la prolongación del nivel principal permite identificar los sectores 12 y 13.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Ubicación del IREN Sur y distribución de los sectores por nivel}\label{fig:r10}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig10_ubicacion_sectores.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Mapa de ubicación, imagen del predio y plantas del proyecto. Las vistas tienen escalas independientes. NPT corresponde al nivel de piso terminado.\par\endgroup
+\end{figure}
+
+\parrafoTesis{La unidad de comparación fue el apoyo dentro de su sector. Esta distinción resultó necesaria porque una misma clave de zapata designó dimensiones diferentes. La tabla~\ref{tab:r3} vincula los tipos identificables con los registros de solicitación y servicio. Los ceros expresan el número de filas incorporadas a cada serie.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r3}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre sectores, registros y componentes}
+\tituloTabla{\thetable}{Correspondencia entre sectores, registros y componentes}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{2.25cm}>{\RaggedLeft\arraybackslash}p{2.35cm}>{\RaggedLeft\arraybackslash}p{2.48cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Sector} & \textbf{Filas de carga} & \textbf{Vectores distintos} & \textbf{Controles de servicio} & \textbf{Referencia de análisis}\\
+\midrule
+1 & 15 & 10 & 0 & Módulo 01, ejemplo\\
+2 & 0 & 0 & 6 & Z1, Z2 y Z3\\
+3 & 44 & 40 & 8 & Z4, Z5, Z7 y corrida\\
+4 & 84 & 80 & 0 & Acciones locales\\
+5 & 8 & 8 & 0 & Acciones locales\\
+6 & 13 & 7 & 0 & Acciones locales\\
+7 & 0 & 0 & 2 & Z8 con PD2\\
+8 & 0 & 0 & 2 & Z3 con PD1\\
+9 & 0 & 0 & 6 & Z4, Z5 y Z6\\
+10 & 0 & 0 & 2 & Z8 con PD34\\
+11 & 8 & 8 & 0 & Acciones locales\\
+12 & 12 & 12 & 0 & Acciones locales\\
+13 & 19 & 10 & 0 & Acciones locales\\
+14 & 0 & 0 & 0 & Seis paños y trece apoyos\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\apartadoPlan{Recorrido de las acciones}
+
+\parrafoTesis{La componente axial de una diagonal modifica la compresión o la tracción en el pie de la columna. En el plano de la placa, la compresión se transmite por contacto y la tracción moviliza los anclajes. El momento en la base de la zapata depende también de la distancia vertical que recorre el cortante hasta ese plano (Sabelli et al., 2013; Kanvinde et al., 2024). En la figura~\ref{fig:r11}, la dimensión \(D_f\) parte del terreno natural, mientras que el nivel de piso terminado incorpora la losa.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Variables geométricas de la zapata aislada del módulo 01}\label{fig:r11}
+\includegraphics[width=.70\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig11_modulo01_seccion.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Esquema del proyecto. \(T\) y \(S\) son las dimensiones de la base. \(t_1\) y \(t_2\) delimitan el apoyo. La flecha \(P\) indica la fuerza vertical.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Propiedades y unidades de cálculo}
+
+\parrafoTesis{Para obtener las presiones se trabajó con toneladas fuerza y metros. La conversión se efectuó después de sumar los términos de carga axial y flexión, pues \(1\,\mathrm{tf/m^2}=0{,}1\,\mathrm{kgf/cm^2}\). Para el refuerzo se expresó el momento en \(\mathrm{kgf\,cm}\), con la equivalencia \(1\,\mathrm{tf\,m}=100\,000\,\mathrm{kgf\,cm}\). La tabla~\ref{tab:r4} reúne las propiedades utilizadas en cada operación.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r4}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Propiedades de los materiales y parámetros de cálculo}
+\tituloTabla{\thetable}{Propiedades de los materiales y parámetros de cálculo}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{4.6cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{2.9cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Valor} & \textbf{Unidad} & \textbf{Aplicación}\\
+\midrule
+Resistencia del concreto & 280 & kgf/cm² & Zapata y pedestal\\
+Fluencia del acero & 4 200 & kgf/cm² & Flexión de la zapata\\
+Peso unitario del concreto & 2,40 & tf/m³ & Losa y zapata\\
+Peso unitario del relleno & 1,80 & tf/m³ & Suelo sobre la base\\
+Sobrecarga & 0,25 & tf/m² & Superficie tributaria\\
+Área de barra de 5/8 de pulgada & 199 & mm² & Refuerzo por capa\\
+Módulo elástico del suelo & 750 & kgf/cm² & Asentamiento inicial\\
+Coeficiente de Poisson & 0,30 & Adimensional & Deformación elástica\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\FloatBarrier
+\subtituloPlan{Parámetros geotécnicos del terreno}
+
+\apartadoPlan{Exploración y perfiles del emplazamiento}
+
+\parrafoTesis{Las cinco calicatas alcanzaron 5,00~m de profundidad. En C-01 y C-02 se encontró una losa de 0,12~m sobre 0,20~m de afirmado. En los otros tres puntos el relleno alcanzó entre 0,60 y 0,80~m. El plano situado a 1,50~m interceptó arena limosa con grava en los cinco perfiles de la figura~\ref{fig:r12}. En C-02 quedaban apenas 0,60~m de ese material bajo el plano de apoyo antes de alcanzar la grava limosa.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Localización de las calicatas y sucesión de estratos}\label{fig:r12}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig12_calicatas_perfiles.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Las profundidades se miden desde la superficie de cada exploración. Las cifras dentro de las columnas señalan la base de la arena limosa, en metros.\par\endgroup
+\end{figure}
+
+\parrafoTesis{En C-04 la diferencia entre la cota del perfil longitudinal y la del registro individual fue \(2\,324{,}78-2\,323{,}8629=0{,}9171\)~m. En C-05 se obtuvo \(2\,323{,}87-2\,324{,}699=-0{,}829\)~m. Por ello, la comparación se hizo por profundidades locales. La tabla~\ref{tab:r5} conserva los intervalos del resumen geotécnico que se utilizaron para reproducir la capacidad portante.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r5}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Propiedades de la arena limosa con grava por punto de exploración}
+\tituloTabla{\thetable}{Propiedades de la arena limosa con grava por punto de exploración}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{2.9cm}@{}}
+\toprule
+\textbf{Punto} & \textbf{Intervalo (m)} & \textbf{Densidad (g/cm³)} & \textbf{\(c\) (kgf/cm²)} & \textbf{\(\varphi\) (grados)}\\
+\midrule
+C-01 & 0,32 a 2,85 & 1,91 & 0,02 & 29,72\\
+C-02 & 0,32 a 2,10 & 1,86 & 0,02 & 28,98\\
+C-03 & 0,60 a 3,10 & 1,82 & 0,03 & 29,14\\
+C-04 & 0,80 a 2,30 & 1,88 & 0,04 & 28,43\\
+C-05 & 0,80 a 3,20 & 1,94 & 0,04 & 28,60\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\parrafoTesis{La ficha de corte directo de C-04 extiende el intervalo hasta 2,40~m, diez centímetros por debajo del límite del perfil. Ambas lecturas incluyen el desplante. Para el cálculo se conservaron los parámetros de corte del cuadro común. En C-02, por ejemplo, el triaxial en esfuerzos efectivos dio \(33{,}14^\circ\) y cohesión nula, mientras que el juego empleado en los cuadros de capacidad fue \(28{,}98^\circ\) y 0,02~kgf/cm². Sustituir solo el ángulo habría combinado parámetros de ensayos diferentes.}
+
+\apartadoPlan{Capacidad última y efecto del ancho}
+
+\parrafoTesis{Para comparar las zapatas cuadradas se aplicaron los coeficientes de forma del caso a los tres términos de la ecuación~\eqref{eq:capacidad}. El factor 0,1 convierte a kgf/cm² los términos calculados con el peso unitario en tf/m³ y las longitudes en metros. Para C-02, con \(B=D_f=1{,}50\)~m, se obtuvo}
+
+\[
+\begin{aligned}
+q_u&=1{,}2cN_c+0{,}1\gamma(D_fN_q+0{,}4BN_\gamma)\\
+&=1{,}2(0{,}02)(27{,}82)+0{,}1(1{,}86)\\
+&\quad{}\times[1{,}50(16{,}41)+0{,}4(1{,}50)(13{,}19)]\\
+&=6{,}718074\ \mathrm{kgf/cm^2}.
+\end{aligned}
+\]
+
+\parrafoTesis{El valor tabulado fue 6,717~kgf/cm². La lectura literal de las columnas de \(N_q\) y \(N_\gamma\) produjo 6,179046~kgf/cm². Al intercambiar los coeficientes, el error absoluto medio de las 165 combinaciones pasó de 0,54232 a 0,00082~kgf/cm². Se adoptó este segundo orden para reproducir el cálculo. En la figura~\ref{fig:r13} se conservaron los valores tabulados para comparar las cinco exploraciones con una misma profundidad.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Presión limitada por corte en función del ancho de la zapata}\label{fig:r13}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig13_presion_corte.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Desplante de 1,50 m. Cada serie une tres valores de \(q_u/3\). El divisor corresponde al caso estático (MVCS, 2018, art. 21).\par\endgroup
+\end{figure}
+
+\apartadoPlan{Asentamiento y presión de referencia}\label{sec:asientoIV}
+
+\parrafoTesis{En C-02 la presión empleada para el asiento de la zapata de 1,00~m fue 6,23~kgf/cm². Esta cifra coincide por redondeo con la capacidad última de 6,227~kgf/cm². Con el factor de influencia de 1,12 y el ancho en centímetros, la ecuación~\eqref{eq:asiento} dio}
+
+\[
+s_i=\frac{6{,}23(100)(1-0{,}30^2)(1{,}12)}{750}=0{,}8466\ \mathrm{cm}.
+\]
+
+\parrafoTesis{Con la presión admisible redondeada de 2,08~kgf/cm² se obtuvieron 2,83~mm. La tabla~\ref{tab:r6} separa los resultados por ancho. Los asientos corresponden a la base de 1,00~m y la última columna permite comparar la capacidad de corte con el ancho del módulo 01.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r6}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Presiones y asientos elásticos a 1,50 m de desplante}
+\tituloTabla{\thetable}{Presiones y asientos elásticos a 1,50 m de desplante}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2.1cm}>{\RaggedLeft\arraybackslash}p{2.5cm}>{\RaggedLeft\arraybackslash}p{2.5cm}@{}}
+\toprule
+\textbf{Punto} & \textbf{\(q\) inicial} & \textbf{\(s_i\) (mm)} & \textbf{\(q_a\) a 1 m} & \textbf{\(s_i(q_a)\) (mm)} & \textbf{\(q_u/3\) a 1,50 m}\\
+\midrule
+C-01 & 6,96 & 9,46 & 2,32 & 3,15 & 2,509\\
+C-02 & 6,23 & 8,47 & 2,08 & 2,83 & 2,239\\
+C-03 & 6,56 & 8,91 & 2,19 & 2,98 & 2,351\\
+C-04 & 6,54 & 8,89 & 2,18 & 2,96 & 2,330\\
+C-05 & 6,83 & 9,28 & 2,28 & 3,10 & 2,438\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con presiones en kgf/cm² y asientos en mm}
+\endgroup
+\end{table}
+
+\parrafoTesis{El menor cociente a 1,50~m de ancho resultó en C-02, con \(6{,}717/3=2{,}239\)~kgf/cm². La verificación del módulo conservó su referencia de 2,13~kgf/cm². La diferencia de 0,109~kgf/cm² no se incorporó como reserva, pues el cociente por corte solo representa uno de los criterios que condicionan la presión admisible (Kimmerling, 2002; MVCS, 2018).}
+
+\FloatBarrier
+\subtituloPlan{Cargas, combinaciones y reacciones}
+
+\apartadoPlan{Acciones de servicio y de resistencia}
+
+\parrafoTesis{La cubierta aportó 9,24~kg por metro cuadrado de panel de 50~mm. Para el reparto vertical se empleó su peso equivalente de 0,00924~tf/m². Con los 30~kgf/m² de carga viva de techo, la carga superficial resultó de 0,03924~tf/m². Para el piso se combinaron 0,15~tf/m² de carga muerta aplicada y 0,50~tf/m² de carga viva. Los dos valores describen superficies alternativas en el cálculo del sector 14.}
+
+\parrafoTesis{En la tabla~\ref{tab:r7}, \(D\), \(L\) y \(L_r\) representan las acciones permanentes, la carga viva de piso y la de techo. \(V_i\) representa el viento y \(S_i\) el sismo en la dirección indicada. Las abreviaturas CM y CV corresponden a las cargas muerta y viva de la serie de cimentaciones.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r7}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Combinaciones agrupadas por estado y destino}
+\tituloTabla{\thetable}{Combinaciones agrupadas por estado y destino}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.55cm}>{\RaggedRight\arraybackslash}p{6.45cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Serie} & \textbf{Expresión} & \textbf{Aplicación}\\
+\midrule
+Metálica 1 & \(1{,}4D\) & Acción permanente\\
+Metálica 2 & \(1{,}2D+1{,}6L+0{,}5L_r\) & Piso dominante\\
+Metálica 3 & \(1{,}2D+1{,}6L_r+0{,}5L\) & Techo dominante\\
+Metálica 4 y 5 & \(1{,}2D+1{,}6L_r+0{,}8V_i\) & Techo y viento\\
+Metálica 6 y 7 & \(1{,}2D+1{,}3V_i+0{,}5(L_r+L)\) & Viento dominante\\
+Metálica 8 a 11 & \(1{,}2D+0{,}5L\pm S_i\) & Sismo en X o Y\\
+Metálica 12 y 13 & \(0{,}9D+1{,}3V_i\) & Menor carga vertical\\
+Metálica 14 a 17 & \(0{,}9D\pm S_i\) & Inversión sísmica\\
+Servicio & \(\mathrm{CM}+\mathrm{CV}\) & Contacto estático\\
+Servicio 1 a 4 & \(\mathrm{CM}+\mathrm{CV}\pm S_i\) & Contacto sísmico\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\parrafoTesis{En las diecisiete combinaciones metálicas, la reducción de la carga permanente modificó la compresión disponible para resistir el vuelco. En la base de concreto se compararon cinco estados de servicio con los límites de presión y deformación. El número de combinación tiene sentido dentro de su propia serie. Así, el primer caso metálico amplifica la carga permanente, mientras que la primera combinación sísmica de servicio incorpora \(S_X\).}
+
+\apartadoPlan{Esfuerzos locales y transferencia al apoyo}
+
+\parrafoTesis{En los 203 registros aparecieron dos órdenes de lectura. En 75 filas el vector fue \((N,V_y,V_z,M_x,M_y,M_z)\) y en 128 fue \((P,V_3,V_2,M_x,M_3,M_2)\). Se conservó la convención de cada fila. Las resultantes de las parejas transversales permitieron ordenar las solicitaciones sin cambiar sus signos originales. La tabla~\ref{tab:r8} presenta los tres extremos y una fila del sector 1 como ejemplo de la primera convención.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r8}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Vectores concurrentes seleccionados por magnitud de la solicitación}
+\tituloTabla{\thetable}{Vectores concurrentes seleccionados por magnitud de la solicitación}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{1.32cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{1.55cm}>{\RaggedLeft\arraybackslash}p{1.65cm}>{\RaggedLeft\arraybackslash}p{1.38cm}>{\RaggedLeft\arraybackslash}p{1.7cm}>{\RaggedLeft\arraybackslash}p{1.55cm}@{}}
+\toprule
+\textbf{Caso} & \textbf{Sector} & \textbf{\(F_1\)} & \textbf{\(F_2\)} & \textbf{\(F_3\)} & \textbf{\(M_1\)} & \textbf{\(M_2\)} & \textbf{\(M_3\)}\\
+\midrule
+Base & 1 & \ensuremath{-}64,621 & 3,466 & 9,496 & 0,000 & 20,444 & 4,093\\
+Axial & 3 & \ensuremath{-}663,981 & \ensuremath{-}0,177 & 5,982 & 0,000 & 8,916 & \ensuremath{-}0,138\\
+Corte & 4 & \ensuremath{-}118,869 & 0,524 & \ensuremath{-}31,236 & 0,000 & \ensuremath{-}43,085 & 0,644\\
+Flexión & 3 & \ensuremath{-}572,851 & \ensuremath{-}0,118 & 24,983 & 0,000 & 54,557 & 0,011\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con fuerzas en kN y momentos en \(\mathrm{kN\,m}\)}
+\endgroup
+\end{table}
+
+\parrafoTesis{El mayor cortante del sector 4 fue \(\sqrt{0{,}5236^2+31{,}2358^2}=31{,}2402\)~kN. En esa fila el axial fue de \(-118{,}8694\)~kN. El mayor axial en valor absoluto perteneció al sector 3 y estuvo acompañado por un cortante de 5,9847~kN. Por tanto, la fila de mayor compresión dejó de gobernar al pasar a la comprobación del cortante.}
+
+\parrafoTesis{La transferencia de un esfuerzo de extremo al plano del pedestal exige identificar el miembro, transformar sus ejes y aplicar el traslado de la ecuación~\eqref{eq:traslado}. La contribución adicional de un cortante de 31,2402~kN perpendicular a un brazo \(h\), expresado en metros, sería \(31{,}2402h\)~kN\,m. La tabla mantiene el plano de lectura de los miembros. Para dimensionar la zapata se emplearon las acciones referidas específicamente al módulo 01.}
+
+\apartadoPlan{Participación modal y cortante basal}
+
+\parrafoTesis{Las series disponibles reunieron 238 modos. En once sectores la suma de las fracciones de masa alcanzó el 90\,\% en las dos direcciones. La figura~\ref{fig:r14} identifica las tres series que quedaron por debajo de ese criterio de cobertura modal (MVCS, 2019).}
+
+\begin{figure}[htbp]
+\centering
+\caption{Masa modal acumulada en las direcciones X e Y}\label{fig:r14}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig14_participacion_modal.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Se sumaron las fracciones publicadas sin normalizarlas. Los pequeños excesos sobre el 100 \% proceden del redondeo de los sumandos.\par\endgroup
+\end{figure}
+
+\parrafoTesis{Para el control basal se utilizó la referencia del 80\,\% del cortante estático que el análisis del caso asignó a la condición regular. En el sector 1, dirección Y, se obtuvo \(0{,}80(116\,654{,}62)=93\,323{,}696\)~kgf. El cortante dinámico de 93\,035,37~kgf requirió un factor de \(93\,323{,}696/93\,035{,}37=1{,}00310\). La tabla~\ref{tab:r9} presenta los factores mínimos de escala calculados como el mayor entre la unidad y ese cociente.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r9}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Masa acumulada y factores de ajuste del cortante basal}
+\tituloTabla{\thetable}{Masa acumulada y factores de ajuste del cortante basal}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2.55cm}>{\RaggedLeft\arraybackslash}p{2.55cm}@{}}
+\toprule
+\textbf{Sector} & \textbf{Modos} & \textbf{X (\%)} & \textbf{Y (\%)} & \textbf{Factor X} & \textbf{Factor Y}\\
+\midrule
+1 & 12 & 99,18 & 99,84 & 1,00000 & 1,00310\\
+2 & 12 & 98,90 & 98,35 & 1,00084 & 1,00000\\
+3 & 30 & 99,91 & 99,90 & 1,00156 & 1,00000\\
+4 & 30 & 99,97 & 99,95 & 1,00000 & 1,00000\\
+5 & 12 & 100,01 & 99,99 & 1,00000 & 1,00000\\
+6 & 12 & 92,23 & 91,89 & 1,00000 & 1,00000\\
+7 & 12 & 99,99 & 99,46 & 1,00000 & 1,00000\\
+8 & 12 & 99,99 & 99,60 & 1,00000 & 1,00000\\
+9 & 8 & 100,00 & 100,00 & 1,00000 & 1,00000\\
+10 & 24 & 99,97 & 100,01 & 1,00000 & 1,00032\\
+11 & 23 & 46,86 & 46,87 & 1,00000 & 1,00000\\
+12 & 24 & 100,01 & 99,98 & 1,00000 & 1,00000\\
+13 & 12 & 77,69 & 77,71 & 1,00000 & 1,00000\\
+14 & 15 & 88,06 & 88,15 & 1,00000 & 1,00000\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\parrafoTesis{El ajuste de fuerzas no incrementa la masa capturada. En el sector 11, aun con 23 modos, la participación alcanzó 46,86\,\% en X y 46,87\,\% en Y. En los sectores 13 y 14 la menor participación fue 77,69\,\% y 88,06\,\%, respectivamente. En estos tres sectores el resultado caracteriza la serie disponible y deja abierta la evaluación de la respuesta con todos los modos necesarios.}
+
+\parrafoTesis{Para el sector 14, el coeficiente estático fue \(0{,}35(1{,}5)(2{,}5)(1{,}15)/7=0{,}215625\). Dividir 43,5172 entre este coeficiente da 201,819 unidades de fuerza. Si se interpretara el rótulo en kgf, el peso sísmico implícito sería inferior al peso de un solo tramo de 3,50~m del perfil W14$\times$176, cuya masa nominal asciende a 916,71~kg. La interpretación en tf resulta coherente con el orden de magnitud del conjunto. El cociente de ajuste permanece invariable siempre que ambas fuerzas se expresen en la misma unidad.}
+
+\apartadoPlan{Reparto gravitacional del sector 14}
+
+\parrafoTesis{El primer tramo de 4,677~m y el segundo de 4,682~m cubren únicamente la luz derecha. Los últimos dos tramos, ambos de 5,818~m, ocupan los 13,79~m de ancho. En la disposición A, la luz derecha mide 7,36~m. En la disposición B mide 6,43~m. La planta de la figura~\ref{fig:r15} permite reconocer por qué el intercambio modifica el área total.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Modelo tridimensional y reparto de carga superficial del sector 14}\label{fig:r15}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig15_sector14.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Vista del modelo estructural del proyecto y cálculo propio del área equivalente por apoyo. I, C y D identifican las líneas izquierda, central y derecha.\par\endgroup
+\end{figure}
+
+\[
+\begin{aligned}A_A&=7{,}36(4{,}677+4{,}682)+13{,}79(2)(5{,}818)\\&=229{,}34268\ \mathrm{m^2},\\P_A&=229{,}34268(0{,}15+0{,}50)=149{,}072742\ \mathrm{tf}.\end{aligned}
+\]
+
+\parrafoTesis{En la disposición B se redujo el área en \(0{,}93(9{,}359)=8{,}70387\)~m². La tabla~\ref{tab:r10} compara la integral de carga con la suma de fuerzas en los trece apoyos. Para cada combinación se comprobaron también los primeros momentos respecto de los dos ejes locales conforme a la ecuación~\eqref{eq:equilibrio}.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r10}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Equilibrio vertical y reacción del apoyo C4 en las ocho configuraciones}
+\tituloTabla{\thetable}{Equilibrio vertical y reacción del apoyo C4 en las ocho configuraciones}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.4cm}>{\RaggedRight\arraybackslash}p{2.25cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.98cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{1.86cm}>{\RaggedLeft\arraybackslash}p{1.65cm}@{}}
+\toprule
+\textbf{Luces} & \textbf{Reparto} & \textbf{Uso} & \textbf{Área (m²)} & \textbf{Carga (tf)} & \textbf{Suma (tf)} & \textbf{C4 (tf)}\\
+\midrule
+A & Esquinas & Piso & 229,343 & 149,073 & 149,073 & 26,075\\
+A & Esquinas & Cubierta & 229,343 & 8,999 & 8,999 & 1,574\\
+A & Continuo & Piso & 229,343 & 149,073 & 149,073 & 30,329\\
+A & Continuo & Cubierta & 229,343 & 8,999 & 8,999 & 1,831\\
+B & Esquinas & Piso & 220,639 & 143,415 & 143,415 & 26,075\\
+B & Esquinas & Cubierta & 220,639 & 8,658 & 8,658 & 1,574\\
+B & Continuo & Piso & 220,639 & 143,415 & 143,415 & 30,431\\
+B & Continuo & Cubierta & 220,639 & 8,658 & 8,658 & 1,837\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio mediante reparto por esquinas y rigidez directa}
+\endgroup
+\end{table}
+
+\parrafoTesis{En A, el área equivalente de C4 pasó de 40,1151 a 46,6595~m² al considerar la continuidad. Bajo la carga de piso, la diferencia fue \((46{,}6595-40{,}1151)0{,}65=4{,}254\)~tf. La continuidad redistribuyó la carga entre apoyos y conservó el total. Para el piso de A, las sumas de reacción por coordenada fueron 1\,171,803 y 1\,792,468~tf\,m. El equilibrio de estas acciones superficiales no incorpora peso de los perfiles, momentos de base ni respuesta lateral.}
+
+\FloatBarrier
+\subtituloPlan{Dimensionamiento y contacto de las zapatas}
+
+\apartadoPlan{Tipologías y área inicial}
+
+\parrafoTesis{La tabla~\ref{tab:r11} distingue las dimensiones de cada tipo dentro de su sector. Por ejemplo, una Z8 tiene 2,56~m² de base en el sector 7 y 4,00~m² en el sector 10. La diferencia de 1,44~m² por unidad cambia la presión media y el volumen de concreto aun cuando el peralte sea el mismo.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r11}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Geometría de las bases de cimentación identificadas}
+\tituloTabla{\thetable}{Geometría de las bases de cimentación identificadas}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.19cm}>{\RaggedLeft\arraybackslash}p{2.25cm}>{\RaggedLeft\arraybackslash}p{2.12cm}>{\RaggedLeft\arraybackslash}p{2.25cm}@{}}
+\toprule
+\textbf{Sector} & \textbf{Tipo} & \textbf{Largo (m)} & \textbf{Ancho (m)} & \textbf{Altura (m)} & \textbf{Área (m²)}\\
+\midrule
+Mód. 01 & Ejemplo & 1,50 & 1,50 & 0,50 & 2,25\\
+2 & Z1 & 2,00 & 2,00 & 0,50 & 4,00\\
+2 & Z3 & 4,19 & 2,00 & 0,50 & 8,38\\
+3 & Z4 & 2,00 & 2,00 & 0,50 & 4,00\\
+3 & Z5 & 2,00 & 2,00 & 0,50 & 4,00\\
+3 & Z7 & 5,84 & 4,94 & 0,50 & 28,85\\
+3 & Corrida & 35,00 & 2,00 & 0,50 & 70,00\\
+7 & Z8 & 1,60 & 1,60 & 0,50 & 2,56\\
+8 & Z3 & 1,20 & 1,20 & 0,50 & 1,44\\
+9 & Z4 & 2,00 & 2,00 & 0,50 & 4,00\\
+9 & Z5 & 2,00 & 2,00 & 0,50 & 4,00\\
+10 & Z8 & 2,00 & 2,00 & 0,50 & 4,00\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\parrafoTesis{En el módulo 01, el vector de servicio incluyó 22,00~tf de carga directa. El aporte de sobrecarga fue \(0{,}25(2{,}25)=0{,}5625\)~tf, el de la losa \(0{,}10(2{,}25)(2{,}40)=0{,}54\)~tf y el del suelo \((2{,}25-0{,}49)(1{,}50-0{,}50)(1{,}80)=3{,}168\)~tf. Con esa geometría, la fuerza total de referencia ascendió a 26,2705~tf.}
+
+\parrafoTesis{La ecuación~\eqref{eq:area} dio un área concéntrica de \(26{,}2705/21{,}30=1{,}2334\)~m². Se trata de una comparación inicial, pues los pesos sobre la zapata cambian con la planta. La base de la figura~\ref{fig:r16} ofrece 2,25~m² y un vuelo de 0,40~m a cada lado del apoyo centrado.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Dimensiones de la zapata y del apoyo del módulo 01}\label{fig:r16}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig16_modulo01_planta_corte.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. Las cotas se expresan en milímetros. NTN corresponde al nivel del terreno natural.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Presiones extremas bajo flexión biaxial}
+
+\parrafoTesis{Para la base cuadrada, los dos módulos resistentes valen \(1{,}50^3/6=0{,}5625\)~m³. Al sustituir los momentos de 1,50 y 2,50~tf\,m de la condición estática en la ecuación~\eqref{eq:presiones}, las dos esquinas opuestas dieron}
+
+\[
+\begin{aligned}
+q_{\max}&=\frac{1}{10}\left(\frac{26{,}2705}{2{,}25}+\frac{1{,}50}{0{,}5625}+\frac{2{,}50}{0{,}5625}\right)=1{,}87869\ \mathrm{kgf/cm^2},\\
+q_{\min}&=\frac{1}{10}\left(\frac{26{,}2705}{2{,}25}-\frac{1{,}50}{0{,}5625}-\frac{2{,}50}{0{,}5625}\right)=0{,}45647\ \mathrm{kgf/cm^2}.
+\end{aligned}
+\]
+
+\parrafoTesis{La zapata pesa \(2{,}25(0{,}50)(2{,}40)=2{,}70\)~tf. Si el vector de entrada excluye ese peso y se compara una presión bruta, su incorporación aumenta la presión uniforme en \(2{,}70/(10\times2{,}25)=0{,}12\)~kgf/cm². La tabla~\ref{tab:r12} separa ambas lecturas. Para SX y SY se reprodujo el tope del ejemplo, \(1{,}30(2{,}13)=2{,}769\)~kgf/cm². Este incremento pertenece a la verificación del módulo y se mantuvo separado del cociente geotécnico \(q_u/2{,}5\).}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r12}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Presiones de contacto y margen del módulo 01}
+\tituloTabla{\thetable}{Presiones de contacto y margen del módulo 01}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.36cm}>{\RaggedLeft\arraybackslash}p{1.78cm}>{\RaggedLeft\arraybackslash}p{1.08cm}>{\RaggedLeft\arraybackslash}p{1.08cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.32cm}>{\RaggedLeft\arraybackslash}p{1.59cm}@{}}
+\toprule
+\textbf{Caso} & \textbf{Peso extra} & \textbf{\(P\)} & \textbf{\(M_x\)} & \textbf{\(M_y\)} & \textbf{\(q_{\min}\)} & \textbf{\(q_{\max}\)} & \textbf{Tope} & \textbf{Margen}\\
+\midrule
+Estático & 0,00 & 26,2705 & 1,50 & 2,50 & 0,456 & 1,879 & 2,130 & 0,251\\
+SX & 0,00 & 24,2705 & 1,50 & 4,50 & 0,012 & 2,145 & 2,769 & 0,624\\
+SY & 0,00 & 30,5743 & 4,50 & 0,19 & 0,525 & 2,193 & 2,769 & 0,576\\
+Estático & 2,70 & 28,9705 & 1,50 & 2,50 & 0,576 & 1,999 & 2,130 & 0,131\\
+SX & 2,70 & 26,9705 & 1,50 & 4,50 & 0,132 & 2,265 & 2,769 & 0,504\\
+SY & 2,70 & 33,2743 & 4,50 & 0,19 & 0,645 & 2,313 & 2,769 & 0,456\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio. Pesos y fuerzas en tf, momentos en \(\mathrm{tf\,m}\) y presiones en kgf/cm²}
+\endgroup
+\end{table}
+
+\parrafoTesis{El margen estático pasó de 0,25131 a 0,13131~kgf/cm² al incorporar el peso. En cambio, SX sin adición produjo la menor compresión, de 0,01202~kgf/cm². La figura~\ref{fig:r17} muestra que el estado más próximo a perder contacto difiere del que presenta el menor margen frente a la presión máxima.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Distribución de presiones de contacto en los seis estados del módulo 01}\label{fig:r17}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig17_presion_contacto.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia mediante la ecuación de flexión biaxial. La escala es común a los seis paneles.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Sensibilidad a la carga vertical y a los momentos}
+
+\parrafoTesis{Se consideraron nueve pares de factores por estado. La presión uniforme se multiplicó por el factor axial y los dos términos de flexión por un factor común de momentos. El centro de cada panel de la figura~\ref{fig:r18} reproduce el estado base. La tabla~\ref{tab:r13} clasifica los resultados dando prioridad a la condición de contacto completo.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r13}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Clasificación de los 54 casos de sensibilidad}
+\tituloTabla{\thetable}{Clasificación de los 54 casos de sensibilidad}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.4cm}>{\RaggedLeft\arraybackslash}p{2.75cm}>{\RaggedLeft\arraybackslash}p{2.6cm}>{\RaggedLeft\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{Caso} & \textbf{Adición (tf)} & \textbf{Dentro del tope} & \textbf{Sobre el tope} & \textbf{Contacto incompleto}\\
+\midrule
+Estático & 0,00 & 9 & 0 & 0\\
+SX & 0,00 & 6 & 0 & 3\\
+SY & 0,00 & 9 & 0 & 0\\
+Estático & 2,70 & 8 & 1 & 0\\
+SX & 2,70 & 8 & 0 & 1\\
+SY & 2,70 & 9 & 0 & 0\\
+Total &   & 49 & 1 & 4\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con seis estados iniciales y 48 variaciones}
+\endgroup
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\caption{Sensibilidad del contacto ante cambios de la fuerza vertical y los momentos}\label{fig:r18}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig18_sensibilidad.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. La cruz señala los casos en que el modelo lineal predice tracción en una esquina.\par\endgroup
+\end{figure}
+
+\parrafoTesis{Los cuatro casos de pérdida de contacto se concentraron en SX. Para esos casos la distribución sobre el área íntegra deja de representar el equilibrio de una base sin resistencia a tracción. En el estado estático con peso adicional y ambos factores iguales a 1,10, la presión máxima llegó a 2,19856~kgf/cm². La diferencia respecto de 2,13~kgf/cm² fue de 0,06856~kgf/cm². Los seis estados iniciales conservaron un margen positivo.}
+
+\FloatBarrier
+\subtituloPlan{Diseño de la zapata de concreto armado}
+
+\apartadoPlan{Flexión en la cara del apoyo}
+
+\parrafoTesis{La presión última máxima de la dirección X fue 3,59~kgf/cm² y la de Y fue 3,63~kgf/cm². Estas presiones proceden del estado de resistencia. Para la franja de un metro de ancho de la figura~\ref{fig:r19} se aplicó la presión máxima a todo el vuelo de 0,40~m. El centroide de la carga rectangular quedó a 0,20~m de la cara del apoyo.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Franja de flexión y secciones de corte en la zapata del módulo 01}\label{fig:r19}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig19_secciones_criticas.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia a partir de la geometría de la figura~\ref{fig:r16}. El contorno discontinuo en planta corresponde al punzonamiento.\par\endgroup
+\end{figure}
+
+\[
+\begin{aligned}
+V_{X,\mathrm{cara}}&=10(3{,}59)(1{,}00)(0{,}40)=14{,}36\ \mathrm{tf},\\
+M_{uX}&=14{,}36(0{,}20)=2{,}872\ \mathrm{tf\,m},\\
+M_{uY}&=10(3{,}63)(1{,}00)(0{,}40)^2/2=2{,}904\ \mathrm{tf\,m}.
+\end{aligned}
+\]
+
+\parrafoTesis{Para determinar el área de refuerzo se despejó \(A_s\) de la ecuación~\eqref{eq:armado} con \(b_f=100\)~cm, \(d=42{,}5\)~cm y \(\phi=0{,}90\). Se tomó la raíz menor del equilibrio de momentos. En X, el resultado por metro de ancho fue}
+
+\[
+A_s=\frac{0{,}85(280)(100)}{4\,200}
+\left[42{,}5-\sqrt{42{,}5^2-\frac{2(287\,200)}{0{,}90(0{,}85)(280)(100)}}\right].
+\]
+
+\parrafoTesis{La tabla~\ref{tab:r14} compara los momentos obtenidos con las presiones redondeadas y los que figuran en el cálculo del módulo. La diferencia en Y fue 0,006~tf\,m por franja. La dirección Y exigió la mayor área por flexión.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r14}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Momento último y acero de flexión por franja de un metro}
+\tituloTabla{\thetable}{Momento último y acero de flexión por franja de un metro}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.35cm}>{\RaggedLeft\arraybackslash}p{2.85cm}>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}X@{}}
+\toprule
+\textbf{Eje} & \textbf{\(q_{\max,u}\) (kgf/cm²)} & \textbf{\(M_u\) calculado} & \textbf{\(M_u\) registrado} & \textbf{\(A_s\) (cm²/m)}\\
+\midrule
+X & 3,59 & 2,872 & 2,87 & 1,7944\\
+Y & 3,63 & 2,904 & 2,91 & 1,8145\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con momentos en \(\mathrm{tf\,m}\) y área obtenida a partir del momento calculado}
+\endgroup
+\end{table}
+
+\apartadoPlan{Corte unidireccional y punzonamiento}
+
+\parrafoTesis{El peralte utilizado en el ejemplo se obtuvo restando 7,5~cm a los 50~cm de espesor. La sección de corte simple a 42,5~cm de la cara del apoyo queda 2,5~cm fuera de la base. El valor de corte consignado corresponde al vuelo íntegro de 0,40~m y al ancho total de 1,50~m. En efecto, \(10(3{,}63)(1{,}50)(0{,}40)=21{,}78\)~tf, frente a las 21,80~tf registradas. Por tanto, esa demanda representa la resultante desde la cara del apoyo.}
+
+\parrafoTesis{En punzonamiento, la distancia \(d/2\) fue 0,2125~m. El lado del contorno crítico resultó de \(0{,}70+0{,}425=1{,}125\)~m y su perímetro fue 4,50~m. Al descontar la reacción interior, el área exterior fue \(2{,}25-1{,}125^2=0{,}984375\)~m². Con la presión redondeada de Y se obtuvieron 35,73~tf. Para comparar las razones de utilización de la tabla~\ref{tab:r15} se mantuvieron las demandas y resistencias nominales registradas.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r15}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Cocientes de corte con demanda y resistencia nominal constantes}
+\tituloTabla{\thetable}{Cocientes de corte con demanda y resistencia nominal constantes}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{3cm}@{}}
+\toprule
+\textbf{Mecanismo} & \textbf{\(V_u\) (tf)} & \textbf{\(V_c\) (tf)} & \textbf{\(\eta\) con \(\phi=0{,}75\)} & \textbf{\(\eta\) con \(\phi=0{,}85\)}\\
+\midrule
+Corte simple & 21,80 & 56,54 & 0,5141 & 0,4536\\
+Punzonamiento & 35,77 & 339,22 & 0,1406 & 0,1241\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con el factor del ejemplo y el de la E.060 (MVCS, 2009, art. 9.3.2.3)}
+\endgroup
+\end{table}
+
+\parrafoTesis{Para el punzonamiento se obtuvo \(35{,}77/(0{,}75\times339{,}22)=0{,}1406\). El cambio de factor aisló su influencia aritmética. La transferencia de momento puede producir una distribución no uniforme de esfuerzo en el perímetro. La razón anterior resume la fuerza cortante total del ejemplo y no acredita por sí sola esa transferencia (ACI Committee 318, 2019).}
+
+\apartadoPlan{Refuerzo mínimo y separación de barras}
+
+\parrafoTesis{La diferencia decisiva para el acero se produjo al seleccionar la altura de la sección. El ejemplo empleó \(0{,}0018(100)(42{,}5)=7{,}65\)~cm²/m. Para el espesor uniforme de 50~cm y el acero de grado 420, el control sobre la sección bruta dio \(0{,}0018(100)(50)=9{,}00\)~cm²/m por dirección (MVCS, 2009, arts. 9.7.2 y 10.5.4). Ambos valores excedieron las áreas por flexión de la tabla~\ref{tab:r14}.}
+
+\parrafoTesis{Para una barra de 5/8 de pulgada se usó el área nominal de 199~mm². A 200~mm de separación, el aporte por capa fue \(199/200=0{,}995\)~mm²/mm, equivalente a 9,95~cm²/m. La cifra de 1,18~mm²/mm de los cuadros de armado no se reproduce con ese diámetro y ese paso. La tabla~\ref{tab:r16} compara el aporte nominal con el mayor valor entre la referencia de cada fila y 0,900~mm²/mm.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r16}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Control de área por capa para barras de 5/8 de pulgada}
+\tituloTabla{\thetable}{Control de área por capa para barras de 5/8 de pulgada}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.52cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.28cm}>{\RaggedLeft\arraybackslash}p{1.77cm}>{\RaggedLeft\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{1.8cm}@{}}
+\toprule
+\textbf{Sector} & \textbf{Tipo} & \textbf{Reporte} & \textbf{Control} & \textbf{Paso (mm)} & \textbf{Aporte} & \textbf{Margen}\\
+\midrule
+2 & Z1 & 1,100 & 1,100 & 180 & 1,106 & 0,006\\
+2 & Z2 & 1,040 & 1,040 & 180 & 1,106 & 0,066\\
+2 & Z2 & 1,100 & 1,100 & 180 & 1,106 & 0,006\\
+3 & Z4 & 0,990 & 0,990 & 200 & 0,995 & 0,005\\
+3 & Z5 & 0,990 & 0,990 & 200 & 0,995 & 0,005\\
+3 & Z7 & 1,020 & 1,020 & 180 & 1,106 & 0,086\\
+3 & Corrida & 1,000 & 1,000 & 180 & 1,106 & 0,106\\
+7 & Z8 & 0,900 & 0,900 & 200 & 0,995 & 0,095\\
+8 & Z3 & 0,100 & 0,900 & 200 & 0,995 & 0,095\\
+9 & Z4 & 0,990 & 0,990 & 200 & 0,995 & 0,005\\
+9 & Z5 & 1,010 & 1,010 & 180 & 1,106 & 0,096\\
+9 & Z6 & 1,100 & 1,100 & 180 & 1,106 & 0,006\\
+10 & Z8 & 1,100 & 1,100 & 180 & 1,106 & 0,006\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio. Áreas por unidad de ancho en mm²/mm. Los pasos corresponden a la comparación de alternativas}
+\endgroup
+\end{table}
+
+\parrafoTesis{En ocho de las trece filas, 0,995~mm²/mm fue inferior al control. En la demanda más alta, 1,10~mm²/mm, el paso límite por área resultó \(199/1{,}10=180{,}91\)~mm. Con 180~mm se obtuvieron 1,106~mm²/mm. Este ajuste satisface el control de área de esas ocho filas. La distribución entre caras, el desarrollo de las barras y la posición de sus centros condicionan el detalle de cada zapata. Las dos filas Z2 del sector 2 se conservaron por separado porque tienen exigencias diferentes.}
+
+\FloatBarrier
+\subtituloPlan{Pedestales y transferencia en la junta}
+
+\apartadoPlan{Conjunto Z8 y PD2 del sector 7}
+
+\parrafoTesis{La zapata Z8 del sector 7 mide 1,60~m por lado y tiene un espesor de 0,50~m. El pedestal mide 0,65 por 0,45~m y tiene 1,00~m de altura. La figura~\ref{fig:r20} muestra los vuelos que resultan de centrar el pedestal. En X se obtuvieron \((1{,}60-0{,}65)/2=0{,}475\)~m y en Y, \((1{,}60-0{,}45)/2=0{,}575\)~m.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Planta y corte de la zapata Z8 con pedestal PD2}\label{fig:r20}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig20_z8_pd2.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. La altura conjunta de 1,50 m se mide desde la cara inferior de la zapata. La posición de las barras es esquemática.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Identificación de la sección de transferencia}
+
+\parrafoTesis{El rótulo interior de la figura~\ref{fig:r21} identifica PD2. Las dimensiones coinciden con la geometría de 650 por 450~mm del sector 7. El pie original y el cuadro de refuerzo emplean la denominación PD3 y el cuadro considera un área de 487\,500~mm². El producto de las dos cotas del dibujo es 292\,500~mm². Se adoptó este último valor para el detalle PD2 y se cuantificó el efecto de la otra lectura con el mismo número de barras.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Sección y distribución de las barras longitudinales del pedestal del sector 7}\label{fig:r21}
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig21_pedestal_sector07.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Detalle original de la sección identificada como PD2 dentro del dibujo. Las cotas exteriores se expresan en metros.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Acero que atraviesa la junta}
+
+\parrafoTesis{La ecuación~\eqref{eq:junta} establece el control de área para la transferencia entre los elementos de concreto vaciados en obra (MVCS, 2009, art. 15.8.2.1). Las diez barras de 199~mm² proporcionan 1\,990~mm². Para PD2 se obtuvo}
+
+\[
+\begin{aligned}
+A_{s,\min}&=0{,}005(650)(450)=1\,462{,}5\ \mathrm{mm^2},\\
+\rho&=1\,990/292\,500=0{,}006803,\\
+A_s-A_{s,\min}&=1\,990-1\,462{,}5=527{,}5\ \mathrm{mm^2}.
+\end{aligned}
+\]
+
+\parrafoTesis{La tabla~\ref{tab:r17} muestra que el cambio de área bruta invierte el signo del saldo. En el sector 9, la misma área bruta de 487\,500~mm² se combina con barras de 284~mm². Esta diferencia impide trasladar su resultado al pedestal del sector 7.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r17}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Área de acero longitudinal y saldo en la junta}
+\tituloTabla{\thetable}{Área de acero longitudinal y saldo en la junta}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.24cm}>{\RaggedLeft\arraybackslash}p{2.18cm}>{\RaggedLeft\arraybackslash}p{1.84cm}>{\RaggedLeft\arraybackslash}p{2.1cm}>{\RaggedLeft\arraybackslash}p{2.06cm}@{}}
+\toprule
+\textbf{Caso} & \textbf{\(A_g\) (mm²)} & \textbf{Barras} & \textbf{\(A_s\) (mm²)} & \textbf{Mínimo (mm²)} & \textbf{Saldo (mm²)}\\
+\midrule
+S07 PD2 & 292 500 & 10 \(\times\) 199 & 1 990 & 1 462,5 & 527,5\\
+S07, contraste & 487 500 & 10 \(\times\) 199 & 1 990 & 2 437,5 & \ensuremath{-}447,5\\
+S08 & 292 500 & 10 \(\times\) 199 & 1 990 & 1 462,5 & 527,5\\
+S09 & 487 500 & 10 \(\times\) 284 & 2 840 & 2 437,5 & 402,5\\
+S10 & 490 000 & 10 \(\times\) 284 & 2 840 & 2 450,0 & 390,0\\
+S14, 70 × 70 & 490 000 & 12 \(\times\) 284 & 3 408 & 2 450,0 & 958,0\\
+S14, 110 × 70 & 770 000 & 16 \(\times\) 284 & 4 544 & 3 850,0 & 694,0\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio. La columna de barras indica cantidad por área unitaria en mm². En S14 la sección se expresa en cm}
+\endgroup
+\end{table}
+
+\parrafoTesis{En el sector 14 las secciones de 70 por 70 y 110 por 70~cm presentaron saldos de 958 y 694~mm², respectivamente. El resultado se limita al área longitudinal de cada tipo. La continuidad a través de la junta exige además que las barras alcancen su desarrollo a ambos lados. Las dos secciones se mantuvieron como tipos sin asignarlas indistintamente a las trece posiciones de la figura~\ref{fig:r15}.}
+
+\FloatBarrier
+\subtituloPlan{Placas base, pernos y transferencia de cortante}
+
+\apartadoPlan{Geometría de las conexiones}
+
+\parrafoTesis{La planta de la placa, la disposición de los pernos y el espesor de acero determinaron cuatro configuraciones de apoyo. La tabla~\ref{tab:r18} distingue la longitud total del perno de la profundidad de taladro. En las cuatro familias el diámetro nominal fue de una pulgada y la especificación del anclaje fue F1554 grado 36.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r18}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Dimensiones de placas y anclajes por familia}
+\tituloTabla{\thetable}{Dimensiones de placas y anclajes por familia}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.84cm}>{\RaggedLeft\arraybackslash}p{1.84cm}>{\RaggedLeft\arraybackslash}p{1.86cm}>{\RaggedLeft\arraybackslash}p{1.67cm}>{\RaggedLeft\arraybackslash}p{1.89cm}>{\RaggedLeft\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{Familia} & \textbf{Largo (cm)} & \textbf{Ancho (cm)} & \textbf{Espesor (mm)} & \textbf{Pernos} & \textbf{Taladro (cm)} & \textbf{Longitud (cm)}\\
+\midrule
+CVI\_3 & 101,32 & 65,65 & 25 & 16 & 55 & 60,5\\
+CVI\_4 & 101,07 & 64,65 & 30 & 17 & 55 & 61,0\\
+CVI\_5 & 101,32 & 60,65 & 25 & 16 & 55 & 60,5\\
+CVI\_9 & 100,56 & 60,40 & 25 & 16 & 55 & 60,5\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\parrafoTesis{En CVI\_4, la huella de acero fue \(1{,}0107(0{,}6465)=0{,}65342\)~m². Con 30~mm de espesor, el volumen bruto fue 0,01960~m³. Los diecisiete pernos de 0,61~m sumaron 10,37~m de longitud. La figura~\ref{fig:r22} permite distinguir el perfil de columna B1 de la diagonal D1 y muestra la distribución de pernos alrededor de ambos elementos.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Vista tridimensional y planta de la placa BP1 de la conexión CVI\_4}\label{fig:r22}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig22_cvi4_placa_anclajes.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Vistas originales del modelo de conexión. La planta representa el patrón de pernos de esta familia.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Compatibilidad geométrica de los anclajes}
+
+\parrafoTesis{El detalle PD7 de la figura~\ref{fig:r23} especifica una placa A36 de 550 por 350~mm, con un espesor de \(0{,}75(25{,}4)=19{,}05\)~mm. La separación global de los pernos mide 450 por 250~mm. En una disposición centrada, la distancia del eje extremo al borde de la placa es de 50~mm en cada dirección. Esta distancia se refiere al acero. El borde libre del concreto depende de las dimensiones del pedestal (Fuchs et al., 1995).}
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación del detalle PD7 con la ficha de seis anclajes}\label{fig:r23}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig23_pd7_fijaciones.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Detalle del proyecto y comparación propia. Los dos paneles se leen de forma independiente. La numeración de la derecha pertenece al sistema local de la ficha.\par\endgroup
+\end{figure}
+
+\parrafoTesis{En la ficha, las posiciones longitudinales de \(-225\), 0 y 225~mm forman dos intervalos de 225~mm. El dibujo incluye dos cotas parciales de 230~mm cuya suma excede en 10~mm la cota global. La diferencia de longitud es más restrictiva. La profundidad efectiva de 516,51~mm excede en 76,51~mm la longitud total de 440~mm. La tabla~\ref{tab:r19} contrasta el patrón de la ficha con los cinco sectores donde se reproduce.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r19}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre detalles sectoriales y ficha de seis anclajes}
+\tituloTabla{\thetable}{Correspondencia entre detalles sectoriales y ficha de seis anclajes}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.7cm}>{\RaggedRight\arraybackslash}p{4.2cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Sector} & \textbf{Detalle} & \textbf{Resultado del contraste}\\
+\midrule
+2 & Seis posiciones & La cantidad por sí sola no identifica la geometría completa.\\
+7 & Seis de 5/8 de pulgada & La longitud total de 440 mm es insuficiente para la profundidad de la ficha.\\
+8 & Seis posiciones & La disposición del refuerzo no identifica el diámetro del anclaje.\\
+9 & Seis de una pulgada & Los 570 mm de longitud superan 516,51 mm. La coincidencia del patrón sigue indeterminada.\\
+10 & Cuatro de una pulgada & El patrón de 450 por 450 mm difiere de las seis posiciones de la ficha.\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los registros del proyecto}
+\endgroup
+\end{table}
+
+\apartadoPlan{Compresión, tracción y cortante}
+
+\parrafoTesis{En la combinación LE2 de CVI\_4, B1 presentó un axial de \(-851{,}83\)~kN, con componentes de cortante de \(-0{,}46\) y 15,40~kN. Su resultante transversal fue 15,407~kN. En ese mismo estado, D1 aportó un axial local de \(-559{,}02\)~kN. La inclinación de D1 obliga a proyectar las fuerzas antes de construir el equilibrio de la placa de la ecuación~\eqref{eq:placa}. La suma directa de ambos axiales locales no representa la reacción vertical.}
+
+\parrafoTesis{Para la compresión se distinguió el contacto bajo la placa del control de aplastamiento del bloque. Para la tracción se separó la resistencia del acero de los mecanismos que involucran al concreto. En CVI\_4 la transferencia transversal se modeló con un perfil tubular de 150 por 150~mm, pared de 10~mm y longitud de 200~mm. La verificación de la llave se mantuvo separada del aporte de fricción para evitar contabilizar dos veces la misma demanda (Gomez et al., 2011; Kanvinde et al., 2024).}
+
+\FloatBarrier
+\subtituloPlan{Verificación integrada de los resultados}
+
+\apartadoPlan{Presiones y asentamientos de servicio}
+
+\parrafoTesis{Para cada sector se conservaron los controles de presión y asiento como series independientes. La tabla~\ref{tab:r20} muestra la mayor demanda de cada serie y el elemento que la produjo. El margen se calculó con las referencias de los cuadros sectoriales, 1,49~kgf/cm² para presión y 8,46~mm para asiento. La presión y el asiento máximos se seleccionaron por separado.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r20}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Máximos y márgenes de las 26 comprobaciones de servicio}
+\tituloTabla{\thetable}{Máximos y márgenes de las 26 comprobaciones de servicio}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.55cm}>{\RaggedLeft\arraybackslash}p{1.45cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}p{1.85cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}X@{}}
+\toprule
+\textbf{Sector} & \textbf{Casos} & \textbf{Tipo} & \textbf{Presión} & \textbf{Margen} & \textbf{Tipo} & \textbf{Asiento} & \textbf{Margen}\\
+\midrule
+2 & 6 & Z1 & 1,08 & 0,41 & Z1 & 4,04 & 4,42\\
+3 & 8 & Z5 & 1,49 & 0,00 & Z5 & 6,30 & 2,16\\
+7 & 2 & Z8 & 0,50 & 0,99 & Z8 & 1,82 & 6,64\\
+8 & 2 & Z3 & 0,76 & 0,73 & Z3 & 3,00 & 5,46\\
+9 & 6 & Z6 & 1,30 & 0,19 & Z6 & 5,49 & 2,97\\
+10 & 2 & Z8 & 1,21 & 0,28 & Z8 & 4,90 & 3,56\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio. Presión y margen de presión en kgf/cm². Asiento y margen de asiento en mm}
+\endgroup
+\end{table}
+
+\parrafoTesis{En la zapata Z5 del sector 3 coincidieron la mayor presión y el mayor asiento. El margen de presión fue \(1{,}49-1{,}49=0{,}00\)~kgf/cm² a la precisión publicada, mientras que el de asiento fue \(8{,}46-6{,}30=2{,}16\)~mm. De los 26 controles, 25 dieron una diferencia positiva y uno quedó en igualdad. Los 8,46~mm proceden del cálculo geotécnico reproducido en el apartado~\ref{sec:asientoIV}. Su utilización como referencia en esos cuadros no establece una tolerancia diferencial entre dos apoyos.}
+
+\parrafoTesis{En el sector 8 la fila de presión rotulada Z1 se asoció a Z3 por la tipología de la planta y la identificación del asiento. En el sector 9 Z6 concentró los dos máximos. Las presiones de 1,30 y 1,21~kgf/cm² de los sectores 9 y 10 se situaron por debajo tanto del límite tabulado de 1,49 como de la referencia sísmica de 2,50~kgf/cm² de sus descripciones. La elección entre esas dos cifras altera el margen, aunque conserva el sentido de la comparación.}
+
+\apartadoPlan{Comprobaciones de concreto y de junta}
+
+\parrafoTesis{El sector 7 permitió seguir la misma clave desde la planta hasta la junta. La presión de 0,50~kgf/cm² dejó un margen de 0,99~kgf/cm² y el asiento de 1,82~mm dejó 6,64~mm. La capa inferior de Z8 aportó 0,995~mm²/mm frente al mínimo de 0,900~mm²/mm. En PD2, el saldo de 527,5~mm² se obtuvo con la sección acotada. Las tres comprobaciones corresponden a magnitudes distintas y se conservaron por separado.}
+
+\apartadoPlan{Acero, soldaduras y anclajes por mecanismo}
+
+\parrafoTesis{En las uniones metálicas se dividió cada demanda entre la capacidad del mismo mecanismo y en la misma unidad, según la ecuación~\eqref{eq:razon}. Para el acero del anclaje de CVI\_3, la demanda fue 104,80~kN y la capacidad 109,47~kN. El saldo fue 4,67~kN y la utilización alcanzó \(100(104{,}80/109{,}47)=95{,}73\,\%\). La tabla~\ref{tab:r21} reúne los siete mecanismos por familia.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r21}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Utilización de las conexiones por mecanismo resistente}
+\tituloTabla{\thetable}{Utilización de las conexiones por mecanismo resistente}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}@{}}
+\toprule
+\textbf{Mecanismo} & \textbf{CVI\_3} & \textbf{CVI\_4} & \textbf{CVI\_5} & \textbf{CVI\_9}\\
+\midrule
+Acero del anclaje & 95,73 & 97,89 & 65,74 & 78,48\\
+Extracción & 9,47 & 8,61 & 4,85 & 5,78\\
+Desprendimiento lateral & 50,01 & 50,59 & 28,90 & 34,91\\
+Soldadura de aporte & 76,20 & 85,42 & 67,48 & 71,21\\
+Soldadura en metal base & 87,94 & 98,29 & 76,87 & 81,48\\
+Aplastamiento del bloque & 36,59 & 29,00 & 11,26 & 27,71\\
+Llave de corte & 40,99 & 71,20 & 47,89 & 91,83\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio en porcentaje. El aplastamiento se contrastó en MPa y los demás mecanismos en kN}
+\endgroup
+\end{table}
+
+\parrafoTesis{La figura~\ref{fig:r24} permite identificar el mecanismo de mayor utilización de cada familia. En CVI\_3 gobernó el acero del anclaje. En CVI\_4 y CVI\_5 gobernó el metal base en la soldadura y en CVI\_9, la llave de corte.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Utilización de la resistencia disponible en las cuatro familias de conexión}\label{fig:r24}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig24_utilizacion_uniones.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. El trazo vertical discontinuo representa el 100 \% de la capacidad.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Alcance de la comprobación conjunta}
+
+\parrafoTesis{El mayor cociente entre los 28 controles fue 98,29\,\% en CVI\_4, apenas 1,71 puntos porcentuales por debajo del límite. En esa misma conexión el acero del anclaje alcanzó 97,89\,\%. La proximidad de ambos valores hace relevante conservar la geometría y la combinación que originaron cada demanda. El cotejo de las fichas de la tabla~\ref{tab:r19} impide extender estos resultados a un patrón distinto por la sola coincidencia del diámetro o del material.}
+
+\FloatBarrier
+\subtituloPlan{Especificaciones y metrados del sistema}
+
+\apartadoPlan{Especificaciones por componente}
+
+\parrafoTesis{El criterio de medición se vinculó con la magnitud que se puede reconocer en planta o sección. La superficie en contacto con el encofrado se obtuvo a partir del perímetro y la altura. El concreto se midió por volumen y el acero por masa, conforme al tratamiento de partidas de edificaciones del MVCS (2010). La tabla~\ref{tab:r22} relaciona las propiedades del caso con el control que permite identificar cada partida.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r22}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Especificaciones y controles de medición}
+\tituloTabla{\thetable}{Especificaciones y controles de medición}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.04cm}>{\RaggedRight\arraybackslash}p{5.32cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Componente} & \textbf{Especificación del caso} & \textbf{Criterio de comprobación}\\
+\midrule
+Fondo de apoyo & Estrato a la profundidad de desplante & Relacionar eje, cota del fondo y perfil de exploración.\\
+Relleno & Espesor mínimo de 0,20 m & Verificar al menos el 95\,\% de la densidad seca máxima del Proctor modificado.\\
+Solado & Concreto de 100 kgf/cm² y 0,10 m & Medir la extensión en planta en m².\\
+Zapata & Acero de 4 200 kgf/cm² & Separar diámetro, paso, cara y dirección antes de obtener kg.\\
+Pedestal & Concreto de 280 kgf/cm² & Medir volumen sobre la cara superior de la zapata y superficie lateral.\\
+Viga VC1 & Sección de 0,30 por 0,70 m & Excluir el volumen común con los apoyos al medir la longitud libre.\\
+Placa y pernos & Acero A36 en PD7 y pernos de 5/8 de pulgada & Cotejar patrón, diámetro, longitud y borde con el detalle de la familia.\\
+Mortero & Capa de apoyo de la placa & Verificar espesor, superficie rugosa y limpieza del contacto.\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia con las especificaciones del caso y los criterios de metrado del MVCS (2010)}
+\endgroup
+\end{table}
+
+\parrafoTesis{La junta de los modelos metálicos tiene 30~mm. La partida de mortero emplea 50~mm y su descripción menciona dos pulgadas, equivalentes a 50,8~mm. Con el espesor de la partida, los 5,74~m³ representan \(5{,}74/0{,}05=114{,}80\)~m². Sobre esa misma huella se obtendrían 3,444~m³ a 30~mm y 5,83184~m³ a 50,8~mm. La valorización mantuvo los 50~mm del presupuesto y el examen de la conexión conservó los 30~mm de su modelo.}
+
+\apartadoPlan{Recuento de zapatas en planta}
+
+\parrafoTesis{La figura~\ref{fig:r25} identifica las alineaciones utilizadas en los sectores 7, 8 y 10. Cada huella se contó una vez en la planta seleccionada. El cambio de color asociado a la presión no modifica el número de elementos.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Distribución de las zapatas por alineación en los sectores 7, 8 y 10}\label{fig:r25}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig25_recuento_zapatas.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Plantas de presión del proyecto con recuento propio. Los códigos de zapata se interpretan dentro de cada sector.\par\endgroup
+\end{figure}
+
+\parrafoTesis{El sector 7 aportó dos líneas de diez zapatas. El sector 8 presentó nueve elementos en cada línea exterior y once en cada interior. En el sector 10 se contaron once por línea exterior y ocho por interior. De esta manera se obtuvieron \(20+40+38=98\) unidades en las tres plantas.}
+
+\apartadoPlan{Cantidades por unidad y por sector}
+
+\parrafoTesis{Para una Z8 del sector 7, el área fue \(1{,}60^2=2{,}56\)~m², el volumen bruto fue \(2{,}56(0{,}50)=1{,}28\)~m³ y el área de las cuatro caras verticales fue \(4(1{,}60)(0{,}50)=3{,}20\)~m². Se aplicó la misma operación a las dimensiones locales antes de multiplicar por la cantidad de cada fila de la tabla~\ref{tab:r23}.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r23}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Cantidades geométricas de las zapatas identificadas en planta}
+\tituloTabla{\thetable}{Cantidades geométricas de las zapatas identificadas en planta}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.75cm}>{\RaggedRight\arraybackslash}p{1.4cm}>{\RaggedLeft\arraybackslash}p{2.05cm}>{\RaggedLeft\arraybackslash}p{2.6cm}>{\RaggedLeft\arraybackslash}p{2.7cm}>{\RaggedLeft\arraybackslash}X@{}}
+\toprule
+\textbf{Sector} & \textbf{Tipo} & \textbf{Unidades} & \textbf{Base (m²)} & \textbf{Volumen (m³)} & \textbf{Laterales (m²)}\\
+\midrule
+7 & Z8 & 20 & 51,20 & 25,60 & 64,00\\
+8 & Z3 & 40 & 57,60 & 28,80 & 96,00\\
+10 & Z8 & 38 & 152,00 & 76,00 & 152,00\\
+Total &  & 98 & 260,80 & 130,40 & 312,00\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio a partir de las dimensiones de la base y el recuento por alineación}
+\endgroup
+\end{table}
+
+\parrafoTesis{El sector 10 reunió 38 de las 98 zapatas y 76,00 de los 130,40~m³ de concreto. Su participación en el volumen resultó de 58,28\,\%, aunque representó el 38,78\,\% de las unidades. La diferencia se explica por el lado de 2,00~m. Para el acero, la aplicación de la ecuación~\eqref{eq:masa} requiere longitudes desarrolladas y cantidades por diámetro. Por esa razón, los 260,80~m² de base no se convirtieron directamente en kilogramos de refuerzo.}
+
+\FloatBarrier
+\subtituloPlan{Costos referenciales del sistema}
+
+\apartadoPlan{Valorización de una unidad Z8 con pedestal PD2}
+
+\parrafoTesis{Con precios de diciembre de 2025 se valorizaron seis partidas para la unidad del sector 7. El solado se midió sobre la huella de la base. El pedestal aportó \(0{,}65(0{,}45)(1{,}00)=0{,}2925\)~m³ y \(2(0{,}65+0{,}45)(1{,}00)=2{,}20\)~m² de caras laterales. La tabla~\ref{tab:r24} conserva las cantidades antes de redondear los importes a céntimos.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r24}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Valorización parcial del conjunto Z8 y PD2 del sector 7}
+\tituloTabla{\thetable}{Valorización parcial del conjunto Z8 y PD2 del sector 7}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{1.77cm}>{\RaggedLeft\arraybackslash}p{2.22cm}>{\RaggedLeft\arraybackslash}p{2.36cm}>{\RaggedLeft\arraybackslash}p{2.47cm}@{}}
+\toprule
+\textbf{Partida} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio (S/)} & \textbf{Importe (S/)}\\
+\midrule
+Solado de Z8 & m² & 2,5600 & 27,39 & 70,12\\
+Encofrado de Z8 & m² & 3,2000 & 75,51 & 241,63\\
+Desencofrado de Z8 & m² & 3,2000 & 18,53 & 59,30\\
+Concreto de PD2 & m³ & 0,2925 & 469,09 & 137,21\\
+Encofrado de PD2 & m² & 2,2000 & 107,31 & 236,08\\
+Desencofrado de PD2 & m² & 2,2000 & 12,98 & 28,56\\
+Subtotal &  &  &  & 772,90\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio con precios unitarios del proyecto, diciembre de 2025}
+\endgroup
+\end{table}
+
+\parrafoTesis{La ecuación~\eqref{eq:costo} dio \(2{,}56(27{,}39)=70{,}12\) soles para el solado y \(0{,}2925(469{,}09)=137{,}21\) soles para el concreto del pedestal. El subtotal de S/ 772,90 excluye el concreto de la zapata aislada, el acero y la conexión metálica. La partida de concreto para zapatas corridas no se trasladó a la unidad aislada.}
+
+\apartadoPlan{Conciliación del costo directo}
+
+\parrafoTesis{De las 135 partidas estructurales se seleccionaron doce asignadas a zapatas, pedestales y vigas de cimentación, además de tres partidas asociadas. El código 02.04.01.04 tenía una descripción de pavimento rígido. Se incorporó al acero de zapatas por su ubicación en el presupuesto, su especificación y el cierre del subtotal. La partida de pavimento del cerco, de S/ 5\,306,94, se mantuvo fuera de la selección.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r25}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Costo directo referencial de las partidas seleccionadas}
+\tituloTabla{\thetable}{Costo directo referencial de las partidas seleccionadas}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{3.3cm}>{\RaggedLeft\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Grupo} & \textbf{Partidas} & \textbf{Importe (S/)} & \textbf{Porcentaje}\\
+\midrule
+Zapatas & 4 & 825 591,98 & 68,16\\
+Pedestales & 4 & 227 276,13 & 18,76\\
+Vigas de cimentación & 4 & 39 645,53 & 3,27\\
+Excavación, solado y mortero & 3 & 118 695,45 & 9,80\\
+Total & 15 & 1 211 209,09 & 100,00\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Cálculo propio sobre las quince partidas seleccionadas. Los porcentajes se redondearon de forma independiente}
+\endgroup
+\end{table}
+
+\parrafoTesis{La suma de las tres familias fue S/ 1\,092\,513,64. Las partidas asociadas aportaron S/ 69\,774,93 de excavación, S/ 47\,669,83 de solado y S/ 1\,250,69 de mortero. El importe de este último también se obtiene al multiplicar 114,80~m² por el precio equivalente de \(217{,}89(0{,}05)=10{,}8945\) soles por metro cuadrado. La figura~\ref{fig:r26} compara los importes de la tabla~\ref{tab:r25}.}
+
+\begin{figure}[htbp]
+\centering
+\caption{Composición del costo directo de las partidas seleccionadas}\label{fig:r26}
+\includegraphics[width=1\linewidth,height=.67\textheight,keepaspectratio]{figuras/capitulo_iv/fig26_costo_directo.pdf}
+\par\begingroup\small\raggedright\setlength{\parskip}{0pt}\emph{Nota.} Elaboración propia. Las partidas asociadas comprenden excavación manual, solado y mortero de apoyo.\par\endgroup
+\end{figure}
+
+\apartadoPlan{Alcance del importe referencial}
+
+\parrafoTesis{El monto de S/ 1\,211\,209,09 corresponde a las quince partidas. El recuento de 98 huellas se restringe a tres plantas y el subtotal de S/ 772,90 representa seis operaciones de una sola unidad. Sumar esas cantidades al presupuesto duplicaría partidas. Tampoco se atribuyó el importe global de perfiles metálicos a las placas y los anclajes, que requieren una identificación económica por familia.}
+
+\FloatBarrier
+\subtituloPlan{Integración del diseño y resultados por objetivo}
+
+\apartadoPlan{Correspondencia de los componentes}
+
+\parrafoTesis{La tabla~\ref{tab:r26} reúne las decisiones de diseño según el elemento al que se aplica el cálculo. El módulo 01 permite seguir la carga desde el plano de apoyo hasta la distribución de presiones. El sector 7 permite relacionar una zapata con su pedestal y su metrado. Las uniones conservan la identificación de la familia metálica que originó sus demandas.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r26}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre acciones, geometría y producto de ingeniería}
+\tituloTabla{\thetable}{Correspondencia entre acciones, geometría y producto de ingeniería}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.1cm}>{\RaggedRight\arraybackslash}p{5.55cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Caso} & \textbf{Entrada y operación} & \textbf{Resultado y alcance}\\
+\midrule
+Módulo 01 & Carga vertical y momentos de servicio sobre 2,25 m² & Seis distribuciones de presión. Figuras~\ref{fig:r16} y~\ref{fig:r17}.\\
+Módulo 01 & Franja de un metro y perímetro de 4,50 m & Control de flexión y corte. Tablas~\ref{tab:r14} y~\ref{tab:r15}.\\
+Sector 7 & Sección de 650 por 450 mm y diez barras & Saldo de junta de 527,5 mm² en PD2. Figura~\ref{fig:r20}.\\
+Familias CVI & Cuatro patrones y siete controles por unión & Máxima utilización de 98,29 \% en CVI\_4. Figura~\ref{fig:r24}.\\
+Sector 14 & Seis paños y dos órdenes de luces & Reparto gravitacional en trece posiciones. Tabla~\ref{tab:r10}.\\
+Sectores 7, 8 y 10 & Conteo por línea y dimensión local & Volumen bruto de 130,40 m³. Tabla~\ref{tab:r23}.\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de los resultados por configuración}
+\endgroup
+\end{table}
+
+\apartadoPlan{Representación del sistema}
+
+\parrafoTesis{Las plantas y cortes del módulo 01 y del conjunto Z8 con PD2 distinguen el desplante respecto del terreno de la altura conjunta de los elementos. La comparación entre las figuras~\ref{fig:r22} y~\ref{fig:r23} muestra dos formas de conexión con cantidades, longitudes y diámetros distintos. Por ello, el detalle PD7 se mantuvo separado tanto de la sección PD2 como de la familia CVI\_4.}
+
+\apartadoPlan{Resultados de las hipótesis específicas}
+
+\parrafoTesis{El contraste se efectuó sobre la magnitud que cada hipótesis permitía comprobar. Un margen positivo en una sección solo se extendió a otro componente cuando coincidieron su identificación y sus condiciones de carga. El resultado de cada objetivo específico se examinó a la luz de la hipótesis formulada en el capítulo II. La tabla~\ref{tab:r27} distingue el resultado por objetivo de la continuidad exigida al sistema completo.}
+
+\begin{table}[htbp]
+\begingroup
+\setstretch{1.05}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:r27}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Contraste de las hipótesis de diseño por objetivo}
+\tituloTabla{\thetable}{Contraste de las hipótesis de diseño por objetivo}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{2.5cm}>{\RaggedRight\arraybackslash}p{5.6cm}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Hipótesis} & \textbf{Evidencia obtenida} & \textbf{Resultado del contraste}\\
+\midrule
+Primera & Cinco perfiles y 165 combinaciones de geometría y terreno. & Se caracteriza el apoyo por punto. La presión por corte se distingue del límite de deformación.\\
+Segunda & 203 vectores locales y ocho repartos verticales del sector 14. & Respaldo parcial. Los esfuerzos de extremo no equivalen a las seis reacciones de cada nudo.\\
+Tercera & Seis estados del módulo y 26 controles sectoriales. & Respaldo en los casos comparados. Z5 del sector 3 iguala el límite de presión.\\
+Cuarta & Sección PD2, placa PD7 y cuatro familias metálicas. & Respaldo parcial por componente. La ficha de seis posiciones resulta incompatible con PD7.\\
+Quinta & Control de área, corte, asiento y 28 razones de utilización. & Se identifican los mecanismos críticos y ocho filas que requieren mayor área por capa.\\
+Sexta & 98 huellas y quince partidas delimitadas. & Correspondencia demostrada para los lotes y el alcance económico seleccionados.\\
+General & Seguimiento de la demanda y resistencia por configuración. & Respaldo parcial. La continuidad completa entre unión y terreno se limita a las interfaces identificadas.\\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Elaboración propia mediante contraste técnico de las hipótesis}
+\endgroup
+\end{table}
+
+\apartadoPlan{Alcance de la solución}
+
+\parrafoTesis{Para los dos primeros objetivos, la comparación de capacidades identificó a C-02 como el punto de menor resistencia por corte a geometría constante. La comparación de acciones situó la mayor compresión y el mayor momento en dos filas distintas del sector 3. Estos resultados establecen qué datos del terreno y de la estructura intervienen en el cálculo, pero la proximidad de una calicata a un sector no basta para asignarle todos sus apoyos.}
+
+\parrafoTesis{Para el tercer objetivo, la condición más sensible del módulo fue la compresión mínima en SX. Para el cuarto, la diferencia entre los 440 mm del perno PD7 y los 516,51 mm de la ficha mostró que la coincidencia en el número de anclajes no asegura la compatibilidad vertical. En ambos casos la identificación del estado crítico dependió de conservar las dimensiones y las acciones de una sola configuración.}
+
+\parrafoTesis{En el quinto objetivo, el control de servicio de Z5 y la utilización de CVI\_4 exigieron lecturas distintas. La primera comparación se hizo contra una presión en el terreno y la segunda contra una resistencia de la unión. En el sexto objetivo, la agrupación por tipo y por sector explicó la diferencia entre la cantidad de zapatas y el volumen que aportó cada grupo. Esta correspondencia delimitó el uso del metrado geométrico frente al presupuesto por partidas.}
+
+\parrafoTesis{La hipótesis general obtuvo respaldo parcial. El análisis permitió dimensionar la base del módulo 01, identificar el refuerzo que controla por área y cuantificar la transferencia mínima de la junta PD2. También permitió distinguir qué mecanismo agota primero la capacidad de cada familia CVI. La unión de estos resultados en un detalle único exige que el vector de reacción, la placa, el patrón de anclajes, el pedestal y la zapata correspondan al mismo eje y combinación. En el sector 7, por ejemplo, el área de junta es suficiente para la sección dibujada, pero esa comprobación no resuelve la incompatibilidad de longitudes observada en PD7.}
+
+\FloatBarrier
 
 \seccionFinal{REFERENCIAS BIBLIOGRÁFICAS}
 \iniciarReferencias
