@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155mm" height="99.355mm" viewBox="0 0 1000 641"><defs><pattern id="hat" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="#faeee2"/><path d="M-3 3L3 -3M0 12L12 0M9 15L15 9" stroke="#b76937" stroke-width="2"/></pattern></defs>
+<text x="10" y="29" text-anchor="start" font-family="Liberation Sans" font-size="25" font-weight="700" fill="#006b70" transform="rotate(0,10,29)">A   Franja y punzonamiento</text>
+<text x="526" y="29" text-anchor="start" font-family="Liberation Sans" font-size="25" font-weight="700" fill="#006b70" transform="rotate(0,526,29)">B   Corte en una dirección</text>
+<rect x="66" y="104" width="402" height="402" fill="#e5eff2" stroke="#182d40" stroke-width="2" stroke-dasharray="none"/>
+<rect x="133" y="398.8" width="268" height="107.2" fill="url(#hat)" stroke="#994716" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="116.25" y="154.25" width="301.5" height="301.5" fill="none" stroke="#006b70" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="173.2" y="211.2" width="187.6" height="187.6" fill="#c4e5e3" stroke="#182d40" stroke-width="2" stroke-dasharray="none"/>
+<rect x="142" y="411" width="250" height="34" fill="#ffffff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="267" y="436" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="700" fill="#994716" transform="rotate(0,267,436)">Franja de 100 cm</text>
+<text x="267" y="295" text-anchor="middle" font-family="Liberation Sans" font-size="23" font-weight="700" fill="#182d40" transform="rotate(0,267,295)">Apoyo</text>
+<text x="267" y="330" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,267,330)">70 × 70</text>
+<path d="M66 100 L66 78" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M61 91 L71 79" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M468 100 L468 78" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M463 91 L473 79" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M66 85 L468 85" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="267.0" y="77" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,267.0,77)">150</text>
+<path d="M116.25 462 L116.25 552" stroke="#006b70" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M111.25 551 L121.25 539" stroke="#006b70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M417.75 462 L417.75 552" stroke="#006b70" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M412.75 551 L422.75 539" stroke="#006b70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M116.25 545 L417.75 545" stroke="#006b70" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="267.0" y="537" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#006b70" transform="rotate(0,267.0,537)">112,5</text>
+<path d="M62 104 L35 104" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M37 110 L47 98" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M62 506 L35 506" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M37 512 L47 500" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M42 104 L42 506" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="33" y="305.0" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(-90,33,305.0)">150</text>
+<path d="M360.8 240 L417.75 240" stroke="#994716" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M360.8 234 L360.8 246" stroke="#994716" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M417.75 234 L417.75 246" stroke="#994716" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="389" y="226" text-anchor="middle" font-family="Liberation Sans" font-size="20" font-weight="700" fill="#994716" transform="rotate(0,389,226)">d/2</text>
+<path d="M505 56 L505 562" stroke="#bac9cf" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<rect x="570" y="223" width="360" height="120" fill="#e5eff2" stroke="#182d40" stroke-width="2" stroke-dasharray="none"/>
+<rect x="666" y="125" width="168" height="98" fill="#c4e5e3" stroke="#182d40" stroke-width="2" stroke-dasharray="none"/>
+<path d="M570 325 L930 325" stroke="#006b70" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M834 125 L834 366" stroke="#435b6c" stroke-width="1.8" stroke-dasharray="7 5" fill="none"/>
+<path d="M936 106 L936 370" stroke="#994716" stroke-width="2.5" stroke-dasharray="8 4" fill="none"/>
+<path d="M834 217 L834 85" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M829 98 L839 86" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M930 217 L930 85" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M925 98 L935 86" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M834 92 L930 92" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="882.0" y="84" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,882.0,84)">40</text>
+<path d="M834 215 L834 167" stroke="#994716" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M829 180 L839 168" stroke="#994716" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M936 215 L936 167" stroke="#994716" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M931 180 L941 168" stroke="#994716" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M834 174 L936 174" stroke="#994716" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="885.0" y="166" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#994716" transform="rotate(0,885.0,166)">42,5</text>
+<path d="M567 223 L541 223" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M543 229 L553 217" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M567 343 L541 343" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M543 349 L553 337" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M548 223 L548 343" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="539" y="283.0" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(-90,539,283.0)">50</text>
+<path d="M941 223 L984 223" stroke="#006b70" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M972 229 L982 217" stroke="#006b70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M941 325 L984 325" stroke="#006b70" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M972 331 L982 319" stroke="#006b70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M977 223 L977 325" stroke="#006b70" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="968" y="274.0" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#006b70" transform="rotate(-90,968,274.0)">42,5</text>
+<path d="M570 349 L570 396" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M565 395 L575 383" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M930 349 L930 396" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M925 395 L935 383" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M570 389 L930 389" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="750.0" y="381" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,750.0,381)">150</text>
+<text x="530" y="440" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="700" fill="#182d40" transform="rotate(0,530,440)">Vuelo desde la cara del apoyo</text>
+<text x="530" y="477" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,530,477)">(150 − 70) / 2 = 40 cm</text>
+<text x="530" y="519" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="700" fill="#182d40" transform="rotate(0,530,519)">Peralte del ejemplo</text>
+<text x="530" y="553" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,530,553)">d = 50 − 7,5 = 42,5 cm</text>
+<path d="M10 575 L990 575" stroke="#bac9cf" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="10" y="605" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="700" fill="#006b70" transform="rotate(0,10,605)">Contorno a d/2 = 21,25 cm. El perímetro de punzonamiento mide 4 × 112,5 = 450 cm.</text>
+<text x="10" y="633" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="700" fill="#994716" transform="rotate(0,10,633)">El plano a d se ubica 2,5 cm fuera del borde de la zapata. Cotas en centímetros.</text>
+</svg>

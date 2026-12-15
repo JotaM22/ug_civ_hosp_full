@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155mm" height="83.7mm" viewBox="0 0 1000 540"><defs><pattern id="hat" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="#faeee2"/><path d="M-3 3L3 -3M0 12L12 0M9 15L15 9" stroke="#b76937" stroke-width="2"/></pattern></defs>
+<text x="10" y="29" text-anchor="start" font-family="Liberation Sans" font-size="25" font-weight="700" fill="#006b70" transform="rotate(0,10,29)">A   Pedestal del sector 7</text>
+<text x="435" y="29" text-anchor="start" font-family="Liberation Sans" font-size="25" font-weight="700" fill="#006b70" transform="rotate(0,435,29)">B   Comprobación del refuerzo longitudinal</text>
+<rect x="71" y="145" width="312" height="216" fill="#e5eff2" stroke="#182d40" stroke-width="2" stroke-dasharray="none"/>
+<path d="M71 140 L71 106" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M66 119 L76 107" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M383 140 L383 106" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M378 119 L388 107" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M71 113 L383 113" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="227.0" y="105" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,227.0,105)">650</text>
+<path d="M67 145 L35 145" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M37 151 L47 139" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M67 361 L35 361" stroke="#435b6c" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<path d="M37 367 L47 355" stroke="#435b6c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M42 145 L42 361" stroke="#435b6c" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="33" y="253.0" text-anchor="middle" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(-90,33,253.0)">450</text>
+<rect x="95" y="170" width="264" height="166" fill="none" stroke="#435b6c" stroke-width="2" stroke-dasharray="7 4"/>
+<circle cx="104" cy="181" r="7" fill="#006b70"/>
+<circle cx="104" cy="325" r="7" fill="#006b70"/>
+<circle cx="186" cy="181" r="7" fill="#006b70"/>
+<circle cx="186" cy="325" r="7" fill="#006b70"/>
+<circle cx="268" cy="181" r="7" fill="#006b70"/>
+<circle cx="268" cy="325" r="7" fill="#006b70"/>
+<circle cx="350" cy="181" r="7" fill="#006b70"/>
+<circle cx="350" cy="325" r="7" fill="#006b70"/>
+<circle cx="104" cy="253" r="7" fill="#006b70"/>
+<circle cx="350" cy="253" r="7" fill="#006b70"/>
+<rect x="132" y="250" width="190" height="6" fill="#435b6c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="129" y="210" width="7" height="86" fill="#435b6c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="319" y="210" width="7" height="86" fill="#435b6c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="227" y="408" text-anchor="middle" font-family="Liberation Sans" font-size="23" font-weight="700" fill="#182d40" transform="rotate(0,227,408)">10 barras de Ø 5/8″</text>
+<text x="227" y="444" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,227,444)">10 × 199 = 1 990 mm²</text>
+<path d="M412 60 L412 455" stroke="#bac9cf" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<rect x="432" y="70" width="558" height="51" fill="#e5eff2" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="443" y="103" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="700" fill="#182d40" transform="rotate(0,443,103)">Magnitud</text>
+<text x="750" y="103" text-anchor="middle" font-family="Liberation Sans" font-size="20" font-weight="700" fill="#182d40" transform="rotate(0,750,103)">Detalle PD2</text>
+<text x="913" y="103" text-anchor="middle" font-family="Liberation Sans" font-size="20" font-weight="700" fill="#182d40" transform="rotate(0,913,103)">Área tabulada</text>
+<text x="443" y="155" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#182d40" transform="rotate(0,443,155)">Área bruta (mm²)</text>
+<text x="750" y="155" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,750,155)">292 500</text>
+<text x="913" y="155" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,913,155)">487 500</text>
+<rect x="432" y="174" width="558" height="51" fill="#e5eff2" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="443" y="207" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#182d40" transform="rotate(0,443,207)">Acero (mm²)</text>
+<text x="750" y="207" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,750,207)">1 990</text>
+<text x="913" y="207" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,913,207)">1 990</text>
+<text x="443" y="259" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#182d40" transform="rotate(0,443,259)">Cuantía calculada</text>
+<text x="750" y="259" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,750,259)">0,6803 %</text>
+<text x="913" y="259" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,913,259)">0,4082 %</text>
+<rect x="432" y="278" width="558" height="51" fill="#e5eff2" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="443" y="311" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#182d40" transform="rotate(0,443,311)">Mínimo (mm²)</text>
+<text x="750" y="311" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,750,311)">1 462,5</text>
+<text x="913" y="311" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,913,311)">2 437,5</text>
+<text x="443" y="363" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="700" fill="#182d40" transform="rotate(0,443,363)">Saldo (mm²)</text>
+<text x="750" y="363" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="700" fill="#006b70" transform="rotate(0,750,363)">+527,5</text>
+<text x="913" y="363" text-anchor="middle" font-family="Liberation Sans" font-size="22" font-weight="700" fill="#994716" transform="rotate(0,913,363)">−447,5</text>
+<text x="437" y="418" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,437,418)">Área mínima = 0,005 × área bruta.</text>
+<text x="437" y="451" text-anchor="start" font-family="Liberation Sans" font-size="22" font-weight="400" fill="#182d40" transform="rotate(0,437,451)">Saldo = acero dispuesto − área mínima.</text>
+<path d="M10 474 L990 474" stroke="#bac9cf" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="10" y="501" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,10,501)">El detalle identifica PD2. Su pie de figura y el cálculo del refuerzo indican PD3.</text>
+<text x="10" y="530" text-anchor="start" font-family="Liberation Sans" font-size="21" font-weight="400" fill="#435b6c" transform="rotate(0,10,530)">La comparación conserva las diez barras y cambia únicamente el área bruta. Cotas en mm.</text>
+</svg>
