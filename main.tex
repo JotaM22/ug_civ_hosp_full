@@ -220,7 +220,7 @@
 
 \parrafoTesis{La ubicación de la transición entre el acero y el concreto distingue ese almacén del sistema que se estudia en el IREN Sur. En el primero, los soportes verticales de concreto reciben la cubierta metálica en su parte superior. En el segundo, la transición objeto de estudio se concentra al pie de la columna metálica. Esta diferencia modifica el cuerpo libre que debe aislarse para calcular el momento en la cimentación y explica por qué es necesario identificar la altura a la que se entrega cada reacción.}
 
-\parrafoTesis{Los antecedentes nacionales permiten distinguir tres decisiones previas al dimensionamiento. La primera es reconocer el sistema resistente en cada eje. La segunda consiste en localizar los apoyos que reciben las diagonales. La tercera es definir el plano de transición entre materiales. Estas decisiones orientan la selección de las reacciones que se emplean en el cálculo de zapatas y en el diseño de la unión.}
+\parrafoTesis{Los estudios nacionales señalan tres decisiones previas al cálculo. La primera es reconocer el sistema resistente en cada eje. La segunda consiste en localizar los apoyos que reciben las diagonales. La tercera es definir el plano de transición entre materiales. Estas decisiones orientan la selección de las reacciones que se emplean en el cálculo de zapatas y en el diseño de la unión.}
 
 \apartadoPlan{Antecedentes locales}
 
@@ -814,33 +814,38 @@
 \iniciotablaHorizontal
 \fontsize{9.5}{11.5}\selectfont
 \renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabularx}{\linewidth}{|>{\RaggedRight\arraybackslash}p{2.65cm}|>{\RaggedRight\arraybackslash}p{3.15cm}|>{\RaggedRight\arraybackslash}p{3.4cm}|>{\RaggedRight\arraybackslash}p{2.88cm}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{2.8cm}|>{\RaggedRight\arraybackslash}p{2.75cm}|}
+\newlength{\anchoIndicador}
+\setlength{\anchoIndicador}{\dimexpr\linewidth-17.63cm-14\tabcolsep-8\arrayrulewidth\relax}
+\noindent\begin{tabular}{|>{\RaggedRight\arraybackslash}p{2.65cm}|>{\RaggedRight\arraybackslash}p{3.15cm}|>{\RaggedRight\arraybackslash}p{3.4cm}|>{\RaggedRight\arraybackslash}p{2.88cm}|>{\RaggedRight\arraybackslash}p{\anchoIndicador}|>{\RaggedRight\arraybackslash}p{2.8cm}|>{\RaggedRight\arraybackslash}p{2.75cm}|}
 \hline
 \textbf{Variable} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicador} & \textbf{Escala y unidad} & \textbf{Instrumento}\\ \hline
-\multirow[t]{5}{=}{\RaggedRight Diseño del sistema de cimentación y anclaje estructural.} &
-\multirow[t]{5}{=}{\RaggedRight Proceso de definición de los elementos que transmiten las acciones de la estructura metálica al suelo a través de la conexión de base, el pedestal y la zapata (Kanvinde et al., 2024; MVCS, 2009, 2018).} &
-\multirow[t]{5}{=}{\RaggedRight Se identifican las condiciones del terreno y las acciones por apoyo. Se determinan las dimensiones y los detalles de conexión, se comparan las demandas con los límites aplicables y se cuantifican las partidas resultantes.} &
+Diseño del sistema de cimentación y anclaje estructural. &
+Proceso de definición de los elementos que transmiten las acciones de la estructura metálica al suelo a través de la conexión de base, el pedestal y la zapata (Kanvinde et al., 2024; MVCS, 2009, 2018). &
+Se identifican las condiciones del terreno y las acciones por apoyo. Se determinan las dimensiones y los detalles de conexión, se comparan las demandas con los límites aplicables y se cuantifican las partidas resultantes. &
+\multicolumn{4}{@{}l@{}|}{\ignorespaces
+\begin{tabular}[t]{>{\RaggedRight\arraybackslash}p{2.88cm}|>{\RaggedRight\arraybackslash}p{\anchoIndicador}|>{\RaggedRight\arraybackslash}p{2.8cm}|>{\RaggedRight\arraybackslash}p{2.75cm}}
 Condiciones geotécnicas &
 \celdaIndicadores{\item Clasificación del suelo.\item Presión admisible.\item Profundidad del nivel freático.} &
 Nominal (SUCS). Razón (kPa, m). &
-Ficha de análisis geotécnico.\\ \cline{4-7}
-& & & Cargas y reacciones estructurales &
+Ficha de análisis geotécnico.\\ \hline
+Cargas y reacciones estructurales &
 \celdaIndicadores{\item Cargas actuantes.\item Combinaciones de carga.\item Reacciones en apoyos.} &
 Nominal (caso). Razón (kN, kN/m², kN·m). &
-Ficha de análisis estructural.\\ \cline{4-7}
-& & & Dimensionamiento de cimentaciones &
+Ficha de análisis estructural.\\ \hline
+Dimensionamiento de cimentaciones &
 \celdaIndicadores{\item Tipo de cimentación.\item Dimensiones de zapatas.\item Presión de contacto y asiento.} &
 Nominal (tipo). Razón (m, kPa, mm). &
-Hoja de cálculo de cimentaciones.\\ \cline{4-7}
-& & & Interfaz acero-concreto &
+Hoja de cálculo de cimentaciones.\\ \hline
+Interfaz acero-concreto &
 \celdaIndicadores{\item Sección del pedestal.\item Planta y espesor de placa.\item Cantidad, diámetro y embebido de los pernos.} &
 Razón (mm, unidades). &
-Hoja de cálculo de anclajes.\\ \cline{4-7}
-& & & Documentación técnica y económica &
+Hoja de cálculo de anclajes.\\ \hline
+Documentación técnica y económica &
 \celdaIndicadores{\item Especificaciones técnicas.\item Metrados por partida.\item Costo referencial.} &
 Nominal (partida). Razón (m³, m², kg, unidades, S/). &
-Ficha de metrados y costos.\\ \hline
-\end{tabularx}
+Ficha de metrados y costos.\\
+\end{tabular}}\\ \hline
+\end{tabular}
 \fuenteTabla{Elaboración propia a partir de MVCS (2009, 2010, 2018, 2019) y Kanvinde et al. (2024)}
 \endgroup
 \paginaHorizontalCentro
@@ -865,7 +870,7 @@ Ficha de metrados y costos.\\ \hline
 \parrafoTesis{El sector permitió ubicar los elementos en la edificación. Dentro de cada sector se tomó como unidad de análisis el apoyo, entendido como el conjunto formado por la base de la columna, la placa, los pernos, el pedestal y la zapata en contacto con el terreno. Cuando un detalle describía una familia de conexiones sin identificar un eje particular, la evaluación se conservó en el nivel de esa familia. Esta distinción permitió separar los elementos físicos de los registros utilizados para estudiarlos (Tamayo y Tamayo, 2001).}
 
 \apartadoPlan{Muestra}
-\parrafoTesis{Se revisaron los 14 sectores para establecer la configuración del sistema y localizar la información disponible. La memoria de cimentaciones contenía apartados específicos para los sectores 1 al 13. La cobertura de esta fuente fue, por tanto, de \(13/14 \times 100 = 92{,}86\,\%\). El sector 14 se mantuvo en el análisis de la configuración metálica y del comportamiento sísmico. El recuento de sectores expresa la cobertura documental y no equivale a un tamaño de muestra de apoyos.}
+\parrafoTesis{Se revisaron los 14 sectores para establecer la configuración del sistema y localizar la información disponible. La memoria de cimentaciones contenía apartados específicos para los sectores 1 al 13. La cobertura de esta fuente fue, por tanto, de \(13/14 \times 100 = 92{,}86\)\%. El sector 14 se mantuvo en el análisis de la configuración metálica y del comportamiento sísmico. El recuento de sectores expresa la cobertura documental y no equivale a un tamaño de muestra de apoyos.}
 
 \parrafoTesis{Para las verificaciones particulares se seleccionaron los registros que permitían identificar el elemento o la familia, la magnitud evaluada, su unidad y el criterio de comparación. La selección fue intencional y específica para cada comprobación. En consecuencia, el número de casos analizados varió con el tipo de evidencia requerido y las conclusiones se circunscribieron a los elementos y configuraciones examinados (Hernández Sampieri et al., 2014, cap. 8).}
 
@@ -1721,7 +1726,7 @@ CVI\_9 & 100,56 & 60,40 & 25 & 16 & 55 & 60,5\\
 
 \apartadoPlan{Acero, soldaduras y anclajes por mecanismo}
 
-\parrafoTesis{En las uniones metálicas se dividió cada demanda entre la capacidad del mismo mecanismo y en la misma unidad, según la ecuación~\eqref{eq:razon}. Para el acero del anclaje de CVI\_3, la demanda fue 104,80~kN y la capacidad 109,47~kN. El saldo fue 4,67~kN y la utilización alcanzó \(100(104{,}80/109{,}47)=95{,}73\,\%\). La tabla~\ref{tab:r21} reúne los siete mecanismos por familia.}
+\parrafoTesis{En las uniones metálicas se dividió cada demanda entre la capacidad del mismo mecanismo y en la misma unidad, según la ecuación~\eqref{eq:razon}. Para el acero del anclaje de CVI\_3, la demanda fue 104,80~kN y la capacidad 109,47~kN. El saldo fue 4,67~kN y la utilización alcanzó \(100(104{,}80/109{,}47)=95{,}73\)\%. La tabla~\ref{tab:r21} reúne los siete mecanismos por familia.}
 
 \begin{table}[htbp]
 \begingroup
