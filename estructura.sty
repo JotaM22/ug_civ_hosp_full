@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estructura}[2026/10/29 Semantica del informe de tesis]
+\newcounter{tituloPlan}
+\newcounter{subtituloPlan}[tituloPlan]
+\newcounter{apartadoPlan}[subtituloPlan]
+\renewcommand{\thetituloPlan}{\arabic{tituloPlan}}
+\renewcommand{\thesubtituloPlan}{\thetituloPlan.\arabic{subtituloPlan}}
+\renewcommand{\theapartadoPlan}{\thesubtituloPlan.\arabic{apartadoPlan}}
+\newcommand{\encabezadoGeneralidades}{\section*{I. GENERALIDADES}}
+\newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
+\newcommand{\rotuloPlan}[1]{\subsection*{#1}}
+\newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+\newcommand{\subtituloPlanConTabla}[1]{%
+  \subtituloPlan{#1}%
+  \par\nobreak\vspace{12pt}%
+}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+\newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
+\newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
+\newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
+\newcommand{\rotuloTablaGeneral}[2]{\tituloManualTabla{#1. #2}}
+\newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
+\newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
+\newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+\newcommand{\parrafoTesis}[1]{\par #1\par}
+
+\newcommand{\hojaBlanca}{\clearpage\null\clearpage}
+\newcommand{\preliminar}[1]{\clearpage\phantomsection
+  \addcontentsline{toc}{section}{#1}\encabezadoCentrado{#1}}
+\newcommand{\resumenReservado}[1]{\preliminar{#1}\clearpage}
+\newcounter{finIndice}
+\makeatletter
+\newcommand{\indiceInforme}[3]{%
+  \clearpage\setcounter{finIndice}{\value{page}}\addtocounter{finIndice}{#3}%
+  \phantomsection\pdfbookmark[1]{#1}{indice.#2}%
+  \encabezadoCentrado{#1}%
+  \begin{estiloIndice}\@starttoc{#2}\end{estiloIndice}\clearpage
+  \loop\ifnum\value{page}<\value{finIndice}\null\clearpage\repeat}
+\makeatother
+\newcommand{\capituloInforme}[1]{%
+  \clearpage\refstepcounter{tituloPlan}%
+  \addcontentsline{toc}{section}{\protect\numberline{\Roman{tituloPlan}.}#1}%
+  \encabezadoInforme{\Roman{tituloPlan}.\quad #1}}
+\renewcommand{\subtituloPlan}[1]{%
+  \refstepcounter{subtituloPlan}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubtituloPlan.}#1}%
+  \encabezadoInforme{\thesubtituloPlan.\quad #1}}
+\renewcommand{\apartadoPlan}[1]{%
+  \refstepcounter{apartadoPlan}%
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\theapartadoPlan.}#1}%
+  \encabezadoInforme{\theapartadoPlan.\quad #1}}
+\newcommand{\seccionFinal}[1]{%
+  \clearpage\phantomsection\addcontentsline{toc}{section}{#1}\encabezadoCentrado{#1}}
