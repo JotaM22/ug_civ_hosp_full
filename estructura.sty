@@ -61,3 +61,22 @@
   \encabezadoInforme{\theapartadoPlan.\quad #1}}
 \newcommand{\seccionFinal}[1]{%
   \clearpage\phantomsection\addcontentsline{toc}{section}{#1}\encabezadoCentrado{#1}}
+
+\newcounter{anexoInforme}
+\newenvironment{indiceAnexos}
+  {\par\begingroup\small\setstretch{1.1}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}}
+  {\par\endgroup}
+\newcommand{\grupoAnexos}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+\newcommand{\entradaAnexo}[2]{%
+  \noindent\hyperref[#1]{\makebox[2cm][l]{Anexo~\ref*{#1}}#2\dotfill\pageref*{#1}}\par}
+\newcommand{\inicioAnexo}[2]{%
+  \clearpage\refstepcounter{anexoInforme}\label{#1}%
+  \def\nombreAnexo{#2}%
+  \pdfbookmark[2]{Anexo \theanexoInforme. #2}{ficha.#1}}
+\newcommand{\hojaAnexo}[4]{%
+  \ifnum#3>1\relax\clearpage\fi
+  \begingroup\setstretch{1.05}\setlength{\parskip}{0pt}%
+  \noindent\textbf{Anexo~\theanexoInforme}\hfill\small Hoja #3 de #4\par
+  \noindent\textit{\nombreAnexo}\par\medskip
+  \noindent\makebox[\linewidth][c]{\includegraphics[page=#2,width=\linewidth,height=.90\textheight,keepaspectratio]{anexos/#1.pdf}}\par
+  \endgroup}
