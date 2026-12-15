@@ -9,3 +9,17 @@
 \newcommand{\tablaSinSangria}{\par\noindent\ignorespaces}
 
 \newcommand{\celdaIndicadores}[1]{\begingroup\setlength{\parskip}{0pt}\begin{itemize}[leftmargin=1.1em,label=--,itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]#1\end{itemize}\endgroup}
+
+\newcommand{\formatoTablaInforme}{%
+  \setstretch{1.10}\small
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.46}%
+  \setlength{\extrarowheight}{1pt}%
+  \setlength{\aboverulesep}{.55em}%
+  \setlength{\belowrulesep}{.55em}%
+}
+\newcommand{\formatoMatrizInforme}{%
+  \renewcommand{\arraystretch}{1.48}%
+  \setlength{\extrarowheight}{1.5pt}%
+}
+\newcommand{\cabeceraDoble}[2]{\textbf{#1}\newline\textbf{#2}}

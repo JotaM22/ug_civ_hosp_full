@@ -844,7 +844,7 @@
 \tituloTabla{\thetable}{Matriz de operacionalización de la variable}
 \iniciotablaHorizontal
 \fontsize{9.5}{11.5}\selectfont
-\renewcommand{\arraystretch}{1.15}
+\formatoMatrizInforme
 \newlength{\anchoIndicador}
 \setlength{\anchoIndicador}{\dimexpr\linewidth-17.63cm-14\tabcolsep-8\arrayrulewidth\relax}
 \noindent\begin{tabular}{|>{\RaggedRight\arraybackslash}p{2.65cm}|>{\RaggedRight\arraybackslash}p{3.15cm}|>{\RaggedRight\arraybackslash}p{3.4cm}|>{\RaggedRight\arraybackslash}p{2.88cm}|>{\RaggedRight\arraybackslash}p{\anchoIndicador}|>{\RaggedRight\arraybackslash}p{2.8cm}|>{\RaggedRight\arraybackslash}p{2.75cm}|}
@@ -913,8 +913,7 @@ Ficha de metrados y costos.\\
 \refstepcounter{table}\label{tab:cobertura-metodo}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Cobertura de los registros empleados en el análisis}
 \tituloTabla{\thetable}{Cobertura de los registros empleados en el análisis}
-\small
-\renewcommand{\arraystretch}{1.24}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.55cm}>{\RaggedRight\arraybackslash}p{3.45cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Componente} & \textbf{Base de análisis} & \textbf{Criterio de recuento}\\
@@ -1010,10 +1009,10 @@ Metrado geométrico & 98 huellas de zapata & Recuento en planta limitado a los s
 \refstepcounter{table}\label{tab:r3}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre sectores, registros y componentes}
 \tituloTabla{\thetable}{Correspondencia entre sectores, registros y componentes}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{2.25cm}>{\RaggedLeft\arraybackslash}p{2.35cm}>{\RaggedLeft\arraybackslash}p{2.48cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
-\textbf{Sector} & \textbf{Filas de carga} & \textbf{Vectores distintos} & \textbf{Controles de servicio} & \textbf{Referencia de análisis}\\
+\textbf{Sector} & \cabeceraDoble{Filas}{de carga} & \cabeceraDoble{Vectores}{distintos} & \cabeceraDoble{Controles}{de servicio} & \textbf{Referencia de análisis}\\
 \midrule
 1 & 15 & 10 & 0 & Módulo 01, ejemplo\\
 2 & 0 & 0 & 6 & Z1, Z2 y Z3\\
@@ -1056,13 +1055,13 @@ Metrado geométrico & 98 huellas de zapata & Recuento en planta limitado a los s
 \refstepcounter{table}\label{tab:r4}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Propiedades de los materiales y parámetros de cálculo}
 \tituloTabla{\thetable}{Propiedades de los materiales y parámetros de cálculo}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{4.6cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{2.9cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Magnitud} & \textbf{Valor} & \textbf{Unidad} & \textbf{Aplicación}\\
 \midrule
 Resistencia del concreto & 280 & kgf/cm² & Zapata y pedestal\\
-Fluencia del acero & 4 200 & kgf/cm² & Flexión de la zapata\\
+Fluencia del acero & 4~200 & kgf/cm² & Flexión de la zapata\\
 Peso unitario del concreto & 2,40 & tf/m³ & Losa y zapata\\
 Peso unitario del relleno & 1,80 & tf/m³ & Suelo sobre la base\\
 Sobrecarga & 0,25 & tf/m² & Superficie tributaria\\
@@ -1097,10 +1096,10 @@ Coeficiente de Poisson & 0,30 & Adimensional & Deformación elástica\\
 \refstepcounter{table}\label{tab:r5}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Propiedades de la arena limosa con grava por punto de exploración}
 \tituloTabla{\thetable}{Propiedades de la arena limosa con grava por punto de exploración}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{2.9cm}@{}}
 \toprule
-\textbf{Punto} & \textbf{Intervalo (m)} & \textbf{Densidad (g/cm³)} & \textbf{\(c\) (kgf/cm²)} & \textbf{\(\varphi\) (grados)}\\
+\textbf{Punto} & \cabeceraDoble{Intervalo}{(m)} & \cabeceraDoble{Densidad}{(g/cm³)} & \cabeceraDoble{\(c\)}{(kgf/cm²)} & \cabeceraDoble{\(\varphi\)}{(grados)}\\
 \midrule
 C-01 & 0,32 a 2,85 & 1,91 & 0,02 & 29,72\\
 C-02 & 0,32 a 2,10 & 1,86 & 0,02 & 28,98\\
@@ -1153,10 +1152,10 @@ s_i=\frac{6{,}23(100)(1-0{,}30^2)(1{,}12)}{750}=0{,}8466\ \mathrm{cm}.
 \refstepcounter{table}\label{tab:r6}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Presiones y asientos elásticos a 1,50 m de desplante}
 \tituloTabla{\thetable}{Presiones y asientos elásticos a 1,50 m de desplante}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2.1cm}>{\RaggedLeft\arraybackslash}p{2.5cm}>{\RaggedLeft\arraybackslash}p{2.5cm}@{}}
 \toprule
-\textbf{Punto} & \textbf{\(q\) inicial} & \textbf{\(s_i\) (mm)} & \textbf{\(q_a\) a 1 m} & \textbf{\(s_i(q_a)\) (mm)} & \textbf{\(q_u/3\) a 1,50 m}\\
+\textbf{Punto} & \textbf{\(q\) inicial} & \cabeceraDoble{\(s_i\)}{(mm)} & \cabeceraDoble{\(q_a\)}{a 1 m} & \cabeceraDoble{\(s_i(q_a)\)}{(mm)} & \cabeceraDoble{\(q_u/3\)}{a 1,50 m}\\
 \midrule
 C-01 & 6,96 & 9,46 & 2,32 & 3,15 & 2,509\\
 C-02 & 6,23 & 8,47 & 2,08 & 2,83 & 2,239\\
@@ -1186,7 +1185,7 @@ C-05 & 6,83 & 9,28 & 2,28 & 3,10 & 2,438\\
 \refstepcounter{table}\label{tab:r7}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Combinaciones agrupadas por estado y destino}
 \tituloTabla{\thetable}{Combinaciones agrupadas por estado y destino}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.55cm}>{\RaggedRight\arraybackslash}p{6.45cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Serie} & \textbf{Expresión} & \textbf{Aplicación}\\
@@ -1219,7 +1218,7 @@ Servicio 1 a 4 & \(\mathrm{CM}+\mathrm{CV}\pm S_i\) & Contacto sísmico\\
 \refstepcounter{table}\label{tab:r8}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Vectores concurrentes seleccionados por magnitud de la solicitación}
 \tituloTabla{\thetable}{Vectores concurrentes seleccionados por magnitud de la solicitación}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{1.32cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{1.55cm}>{\RaggedLeft\arraybackslash}p{1.65cm}>{\RaggedLeft\arraybackslash}p{1.38cm}>{\RaggedLeft\arraybackslash}p{1.7cm}>{\RaggedLeft\arraybackslash}p{1.55cm}@{}}
 \toprule
 \textbf{Caso} & \textbf{Sector} & \textbf{\(F_1\)} & \textbf{\(F_2\)} & \textbf{\(F_3\)} & \textbf{\(M_1\)} & \textbf{\(M_2\)} & \textbf{\(M_3\)}\\
@@ -1257,10 +1256,10 @@ Flexión & 3 & \ensuremath{-}572,851 & \ensuremath{-}0,118 & 24,983 & 0,000 & 54
 \refstepcounter{table}\label{tab:r9}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Masa acumulada y factores de ajuste del cortante basal}
 \tituloTabla{\thetable}{Masa acumulada y factores de ajuste del cortante basal}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{2.55cm}>{\RaggedLeft\arraybackslash}p{2.55cm}@{}}
 \toprule
-\textbf{Sector} & \textbf{Modos} & \textbf{X (\%)} & \textbf{Y (\%)} & \textbf{Factor X} & \textbf{Factor Y}\\
+\textbf{Sector} & \textbf{Modos} & \cabeceraDoble{X}{(\%)} & \cabeceraDoble{Y}{(\%)} & \textbf{Factor X} & \textbf{Factor Y}\\
 \midrule
 1 & 12 & 99,18 & 99,84 & 1,00000 & 1,00310\\
 2 & 12 & 98,90 & 98,35 & 1,00084 & 1,00000\\
@@ -1309,10 +1308,10 @@ Flexión & 3 & \ensuremath{-}572,851 & \ensuremath{-}0,118 & 24,983 & 0,000 & 54
 \refstepcounter{table}\label{tab:r10}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Equilibrio vertical y reacción del apoyo C4 en las ocho configuraciones}
 \tituloTabla{\thetable}{Equilibrio vertical y reacción del apoyo C4 en las ocho configuraciones}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.4cm}>{\RaggedRight\arraybackslash}p{2.25cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.98cm}>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{1.86cm}>{\RaggedLeft\arraybackslash}p{1.65cm}@{}}
 \toprule
-\textbf{Luces} & \textbf{Reparto} & \textbf{Uso} & \textbf{Área (m²)} & \textbf{Carga (tf)} & \textbf{Suma (tf)} & \textbf{C4 (tf)}\\
+\textbf{Luces} & \textbf{Reparto} & \textbf{Uso} & \cabeceraDoble{Área}{(m²)} & \cabeceraDoble{Carga}{(tf)} & \cabeceraDoble{Suma}{(tf)} & \cabeceraDoble{C4}{(tf)}\\
 \midrule
 A & Esquinas & Piso & 229,343 & 149,073 & 149,073 & 26,075\\
 A & Esquinas & Cubierta & 229,343 & 8,999 & 8,999 & 1,574\\
@@ -1343,10 +1342,10 @@ B & Continuo & Cubierta & 220,639 & 8,658 & 8,658 & 1,837\\
 \refstepcounter{table}\label{tab:r11}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Geometría de las bases de cimentación identificadas}
 \tituloTabla{\thetable}{Geometría de las bases de cimentación identificadas}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.19cm}>{\RaggedLeft\arraybackslash}p{2.25cm}>{\RaggedLeft\arraybackslash}p{2.12cm}>{\RaggedLeft\arraybackslash}p{2.25cm}@{}}
 \toprule
-\textbf{Sector} & \textbf{Tipo} & \textbf{Largo (m)} & \textbf{Ancho (m)} & \textbf{Altura (m)} & \textbf{Área (m²)}\\
+\textbf{Sector} & \textbf{Tipo} & \cabeceraDoble{Largo}{(m)} & \cabeceraDoble{Ancho}{(m)} & \cabeceraDoble{Altura}{(m)} & \cabeceraDoble{Área}{(m²)}\\
 \midrule
 Mód. 01 & Ejemplo & 1,50 & 1,50 & 0,50 & 2,25\\
 2 & Z1 & 2,00 & 2,00 & 0,50 & 4,00\\
@@ -1396,10 +1395,10 @@ q_{\min}&=\frac{1}{10}\left(\frac{26{,}2705}{2{,}25}-\frac{1{,}50}{0{,}5625}-\fr
 \refstepcounter{table}\label{tab:r12}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Presiones de contacto y margen del módulo 01}
 \tituloTabla{\thetable}{Presiones de contacto y margen del módulo 01}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.36cm}>{\RaggedLeft\arraybackslash}p{1.78cm}>{\RaggedLeft\arraybackslash}p{1.08cm}>{\RaggedLeft\arraybackslash}p{1.08cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.32cm}>{\RaggedLeft\arraybackslash}p{1.59cm}@{}}
+\formatoTablaInforme
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.46cm}>{\RaggedLeft\arraybackslash}p{1.78cm}>{\RaggedLeft\arraybackslash}p{1.26cm}>{\RaggedLeft\arraybackslash}p{1.26cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.37cm}>{\RaggedLeft\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{1.59cm}@{}}
 \toprule
-\textbf{Caso} & \textbf{Peso extra} & \textbf{\(P\)} & \textbf{\(M_x\)} & \textbf{\(M_y\)} & \textbf{\(q_{\min}\)} & \textbf{\(q_{\max}\)} & \textbf{Tope} & \textbf{Margen}\\
+\textbf{Caso} & \cabeceraDoble{Peso}{extra} & \textbf{\(P\)} & \textbf{\(M_x\)} & \textbf{\(M_y\)} & \textbf{\(q_{\min}\)} & \textbf{\(q_{\max}\)} & \textbf{Tope} & \textbf{Margen}\\
 \midrule
 Estático & 0,00 & 26,2705 & 1,50 & 2,50 & 0,456 & 1,879 & 2,130 & 0,251\\
 SX & 0,00 & 24,2705 & 1,50 & 4,50 & 0,012 & 2,145 & 2,769 & 0,624\\
@@ -1432,10 +1431,10 @@ SY & 2,70 & 33,2743 & 4,50 & 0,19 & 0,645 & 2,313 & 2,769 & 0,456\\
 \refstepcounter{table}\label{tab:r13}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Clasificación de los 54 casos de sensibilidad}
 \tituloTabla{\thetable}{Clasificación de los 54 casos de sensibilidad}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.4cm}>{\RaggedLeft\arraybackslash}p{2.75cm}>{\RaggedLeft\arraybackslash}p{2.6cm}>{\RaggedLeft\arraybackslash}p{3.2cm}@{}}
 \toprule
-\textbf{Caso} & \textbf{Adición (tf)} & \textbf{Dentro del tope} & \textbf{Sobre el tope} & \textbf{Contacto incompleto}\\
+\textbf{Caso} & \cabeceraDoble{Adición}{(tf)} & \cabeceraDoble{Dentro}{del tope} & \cabeceraDoble{Sobre}{el tope} & \cabeceraDoble{Contacto}{incompleto}\\
 \midrule
 Estático & 0,00 & 9 & 0 & 0\\
 SX & 0,00 & 6 & 0 & 3\\
@@ -1502,10 +1501,10 @@ A_s=\frac{0{,}85(280)(100)}{4\,200}
 \refstepcounter{table}\label{tab:r14}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Momento último y acero de flexión por franja de un metro}
 \tituloTabla{\thetable}{Momento último y acero de flexión por franja de un metro}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.35cm}>{\RaggedLeft\arraybackslash}p{2.85cm}>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}p{3.2cm}>{\RaggedLeft\arraybackslash}X@{}}
 \toprule
-\textbf{Eje} & \textbf{\(q_{\max,u}\) (kgf/cm²)} & \textbf{\(M_u\) calculado} & \textbf{\(M_u\) registrado} & \textbf{\(A_s\) (cm²/m)}\\
+\textbf{Eje} & \cabeceraDoble{\(q_{\max,u}\)}{(kgf/cm²)} & \cabeceraDoble{\(M_u\)}{calculado} & \cabeceraDoble{\(M_u\)}{registrado} & \cabeceraDoble{\(A_s\)}{(cm²/m)}\\
 \midrule
 X & 3,59 & 2,872 & 2,87 & 1,7944\\
 Y & 3,63 & 2,904 & 2,91 & 1,8145\\
@@ -1527,10 +1526,10 @@ Y & 3,63 & 2,904 & 2,91 & 1,8145\\
 \refstepcounter{table}\label{tab:r15}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Cocientes de corte con demanda y resistencia nominal constantes}
 \tituloTabla{\thetable}{Cocientes de corte con demanda y resistencia nominal constantes}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{1.9cm}>{\RaggedLeft\arraybackslash}p{2.15cm}>{\RaggedLeft\arraybackslash}p{3cm}>{\RaggedLeft\arraybackslash}p{3cm}@{}}
 \toprule
-\textbf{Mecanismo} & \textbf{\(V_u\) (tf)} & \textbf{\(V_c\) (tf)} & \textbf{\(\eta\) con \(\phi=0{,}75\)} & \textbf{\(\eta\) con \(\phi=0{,}85\)}\\
+\textbf{Mecanismo} & \cabeceraDoble{\(V_u\)}{(tf)} & \cabeceraDoble{\(V_c\)}{(tf)} & \cabeceraDoble{\(\eta\) con}{\(\phi=0{,}75\)} & \cabeceraDoble{\(\eta\) con}{\(\phi=0{,}85\)}\\
 \midrule
 Corte simple & 21,80 & 56,54 & 0,5141 & 0,4536\\
 Punzonamiento & 35,77 & 339,22 & 0,1406 & 0,1241\\
@@ -1554,10 +1553,10 @@ Punzonamiento & 35,77 & 339,22 & 0,1406 & 0,1241\\
 \refstepcounter{table}\label{tab:r16}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Control de área por capa para barras de 5/8 de pulgada}
 \tituloTabla{\thetable}{Control de área por capa para barras de 5/8 de pulgada}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.52cm}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.28cm}>{\RaggedLeft\arraybackslash}p{1.77cm}>{\RaggedLeft\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{1.75cm}>{\RaggedLeft\arraybackslash}p{1.8cm}@{}}
 \toprule
-\textbf{Sector} & \textbf{Tipo} & \textbf{Reporte} & \textbf{Control} & \textbf{Paso (mm)} & \textbf{Aporte} & \textbf{Margen}\\
+\textbf{Sector} & \textbf{Tipo} & \textbf{Reporte} & \textbf{Control} & \cabeceraDoble{Paso}{(mm)} & \textbf{Aporte} & \textbf{Margen}\\
 \midrule
 2 & Z1 & 1,100 & 1,100 & 180 & 1,106 & 0,006\\
 2 & Z2 & 1,040 & 1,040 & 180 & 1,106 & 0,066\\
@@ -1625,18 +1624,18 @@ A_s-A_{s,\min}&=1\,990-1\,462{,}5=527{,}5\ \mathrm{mm^2}.
 \refstepcounter{table}\label{tab:r17}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Área de acero longitudinal y saldo en la junta}
 \tituloTabla{\thetable}{Área de acero longitudinal y saldo en la junta}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2.24cm}>{\RaggedLeft\arraybackslash}p{2.18cm}>{\RaggedLeft\arraybackslash}p{1.84cm}>{\RaggedLeft\arraybackslash}p{2.1cm}>{\RaggedLeft\arraybackslash}p{2.06cm}@{}}
 \toprule
-\textbf{Caso} & \textbf{\(A_g\) (mm²)} & \textbf{Barras} & \textbf{\(A_s\) (mm²)} & \textbf{Mínimo (mm²)} & \textbf{Saldo (mm²)}\\
+\textbf{Caso} & \cabeceraDoble{\(A_g\)}{(mm²)} & \textbf{Barras} & \cabeceraDoble{\(A_s\)}{(mm²)} & \cabeceraDoble{Mínimo}{(mm²)} & \cabeceraDoble{Saldo}{(mm²)}\\
 \midrule
-S07 PD2 & 292 500 & 10 \(\times\) 199 & 1 990 & 1 462,5 & 527,5\\
-S07, contraste & 487 500 & 10 \(\times\) 199 & 1 990 & 2 437,5 & \ensuremath{-}447,5\\
-S08 & 292 500 & 10 \(\times\) 199 & 1 990 & 1 462,5 & 527,5\\
-S09 & 487 500 & 10 \(\times\) 284 & 2 840 & 2 437,5 & 402,5\\
-S10 & 490 000 & 10 \(\times\) 284 & 2 840 & 2 450,0 & 390,0\\
-S14, 70 × 70 & 490 000 & 12 \(\times\) 284 & 3 408 & 2 450,0 & 958,0\\
-S14, 110 × 70 & 770 000 & 16 \(\times\) 284 & 4 544 & 3 850,0 & 694,0\\
+S07 PD2 & 292~500 & 10 \(\times\) 199 & 1~990 & 1~462,5 & 527,5\\
+S07, contraste & 487~500 & 10 \(\times\) 199 & 1~990 & 2~437,5 & \ensuremath{-}447,5\\
+S08 & 292~500 & 10 \(\times\) 199 & 1~990 & 1~462,5 & 527,5\\
+S09 & 487~500 & 10 \(\times\) 284 & 2~840 & 2~437,5 & 402,5\\
+S10 & 490~000 & 10 \(\times\) 284 & 2~840 & 2~450,0 & 390,0\\
+S14, 70 × 70 & 490~000 & 12 \(\times\) 284 & 3~408 & 2~450,0 & 958,0\\
+S14, 110 × 70 & 770~000 & 16 \(\times\) 284 & 4~544 & 3~850,0 & 694,0\\
 \bottomrule
 \end{tabularx}
 \fuenteTabla{Cálculo propio. La columna de barras indica cantidad por área unitaria en mm². En S14 la sección se expresa en cm}
@@ -1658,10 +1657,10 @@ S14, 110 × 70 & 770 000 & 16 \(\times\) 284 & 4 544 & 3 850,0 & 694,0\\
 \refstepcounter{table}\label{tab:r18}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Dimensiones de placas y anclajes por familia}
 \tituloTabla{\thetable}{Dimensiones de placas y anclajes por familia}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X*{7}{>{\RaggedLeft\arraybackslash}p{1.76cm}}@{}}
 \toprule
-\textbf{Familia} & \textbf{Largo (cm)} & \textbf{Ancho (cm)} & \textbf{Espesor (mm)} & \textbf{Pernos} & \textbf{Diám. (pulg)} & \textbf{Taladro (cm)} & \textbf{Perno (cm)}\\
+\textbf{Familia} & \cabeceraDoble{Largo}{(cm)} & \cabeceraDoble{Ancho}{(cm)} & \cabeceraDoble{Espesor}{(mm)} & \textbf{Pernos} & \cabeceraDoble{Diám.}{(pulg)} & \cabeceraDoble{Taladro}{(cm)} & \cabeceraDoble{Perno}{(cm)}\\
 \midrule
 CVI\_3 & 101,32 & 65,65 & 25 & 16 & 1 & 55 & 60,5\\
 CVI\_4 & 101,07 & 64,65 & 30 & 17 & 1 & 55 & 61,0\\
@@ -1701,7 +1700,7 @@ CVI\_9 & 100,56 & 60,40 & 25 & 16 & 7/8 & 55 & 60,5\\
 \refstepcounter{table}\label{tab:r19}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre detalles sectoriales y ficha de seis anclajes}
 \tituloTabla{\thetable}{Correspondencia entre detalles sectoriales y ficha de seis anclajes}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.7cm}>{\RaggedRight\arraybackslash}p{4.2cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Sector} & \textbf{Detalle} & \textbf{Resultado del contraste}\\
@@ -1736,8 +1735,8 @@ CVI\_9 & 100,56 & 60,40 & 25 & 16 & 7/8 & 55 & 60,5\\
 \refstepcounter{table}\label{tab:r20}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Máximos y márgenes de las 26 comprobaciones de servicio}
 \tituloTabla{\thetable}{Máximos y márgenes de las 26 comprobaciones de servicio}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.55cm}>{\RaggedLeft\arraybackslash}p{1.45cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}p{1.85cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{1.8cm}>{\RaggedLeft\arraybackslash}X@{}}
+\formatoTablaInforme
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.62cm}>{\RaggedLeft\arraybackslash}p{1.62cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{1.85cm}>{\RaggedRight\arraybackslash}p{1.42cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}X@{}}
 \toprule
 \textbf{Sector} & \textbf{Casos} & \textbf{Tipo} & \textbf{Presión} & \textbf{Margen} & \textbf{Tipo} & \textbf{Asiento} & \textbf{Margen}\\
 \midrule
@@ -1771,7 +1770,7 @@ CVI\_9 & 100,56 & 60,40 & 25 & 16 & 7/8 & 55 & 60,5\\
 \refstepcounter{table}\label{tab:r21}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Utilización de las conexiones por mecanismo resistente}
 \tituloTabla{\thetable}{Utilización de las conexiones por mecanismo resistente}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{2cm}@{}}
 \toprule
 \textbf{Mecanismo} & \textbf{CVI\_3} & \textbf{CVI\_4} & \textbf{CVI\_5} & \textbf{CVI\_9}\\
@@ -1815,7 +1814,7 @@ Llave de corte & 40,99 & 71,20 & 47,89 & 91,83\\
 \refstepcounter{table}\label{tab:r22}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Especificaciones y controles de medición}
 \tituloTabla{\thetable}{Especificaciones y controles de medición}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.04cm}>{\RaggedRight\arraybackslash}p{5.32cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Componente} & \textbf{Especificación del caso} & \textbf{Criterio de comprobación}\\
@@ -1823,7 +1822,7 @@ Llave de corte & 40,99 & 71,20 & 47,89 & 91,83\\
 Fondo de apoyo & Estrato a la profundidad de desplante & Relacionar eje, cota del fondo y perfil de exploración.\\
 Relleno & Espesor mínimo de 0,20 m & Verificar al menos el 95\,\% de la densidad seca máxima del Proctor modificado.\\
 Solado & Concreto de 100 kgf/cm² y 0,10 m & Medir la extensión en planta en m².\\
-Zapata & Acero de 4 200 kgf/cm² & Separar diámetro, paso, cara y dirección antes de obtener kg.\\
+Zapata & Acero de 4~200 kgf/cm² & Separar diámetro, paso, cara y dirección antes de obtener kg.\\
 Pedestal & Concreto de 280 kgf/cm² & Medir volumen sobre la cara superior de la zapata y superficie lateral.\\
 Viga VC1 & Sección de 0,30 por 0,70 m & Excluir el volumen común con los apoyos al medir la longitud libre.\\
 Placa y pernos & Acero A36 en PD7 y pernos de 5/8 de pulgada & Cotejar patrón, diámetro, longitud y borde con el detalle de la familia.\\
@@ -1859,10 +1858,10 @@ Mortero & Capa de apoyo de la placa & Verificar espesor, superficie rugosa y lim
 \refstepcounter{table}\label{tab:r23}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Cantidades geométricas de las zapatas identificadas en planta}
 \tituloTabla{\thetable}{Cantidades geométricas de las zapatas identificadas en planta}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{1.75cm}>{\RaggedRight\arraybackslash}p{1.4cm}>{\RaggedLeft\arraybackslash}p{2.05cm}>{\RaggedLeft\arraybackslash}p{2.6cm}>{\RaggedLeft\arraybackslash}p{2.7cm}>{\RaggedLeft\arraybackslash}X@{}}
 \toprule
-\textbf{Sector} & \textbf{Tipo} & \textbf{Unidades} & \textbf{Base (m²)} & \textbf{Volumen (m³)} & \textbf{Laterales (m²)}\\
+\textbf{Sector} & \textbf{Tipo} & \textbf{Unidades} & \cabeceraDoble{Base}{(m²)} & \cabeceraDoble{Volumen}{(m³)} & \cabeceraDoble{Laterales}{(m²)}\\
 \midrule
 7 & Z8 & 20 & 51,20 & 25,60 & 64,00\\
 8 & Z3 & 40 & 57,60 & 28,80 & 96,00\\
@@ -1889,10 +1888,10 @@ Total &  & 98 & 260,80 & 130,40 & 312,00\\
 \refstepcounter{table}\label{tab:r24}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Valorización parcial del conjunto Z8 y PD2 del sector 7}
 \tituloTabla{\thetable}{Valorización parcial del conjunto Z8 y PD2 del sector 7}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{1.77cm}>{\RaggedLeft\arraybackslash}p{2.22cm}>{\RaggedLeft\arraybackslash}p{2.36cm}>{\RaggedLeft\arraybackslash}p{2.47cm}@{}}
 \toprule
-\textbf{Partida} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio (S/)} & \textbf{Importe (S/)}\\
+\textbf{Partida} & \textbf{Unidad} & \textbf{Cantidad} & \cabeceraDoble{Precio}{(S/)} & \cabeceraDoble{Importe}{(S/)}\\
 \midrule
 Solado de Z8 & m² & 2,5600 & 27,39 & 70,12\\
 Encofrado de Z8 & m² & 3,2000 & 75,51 & 241,63\\
@@ -1919,16 +1918,16 @@ Subtotal &  &  &  & 772,90\\
 \refstepcounter{table}\label{tab:r25}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Costo directo referencial de las partidas seleccionadas}
 \tituloTabla{\thetable}{Costo directo referencial de las partidas seleccionadas}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedLeft\arraybackslash}p{2cm}>{\RaggedLeft\arraybackslash}p{3.3cm}>{\RaggedLeft\arraybackslash}p{2.6cm}@{}}
 \toprule
-\textbf{Grupo} & \textbf{Partidas} & \textbf{Importe (S/)} & \textbf{Porcentaje}\\
+\textbf{Grupo} & \textbf{Partidas} & \cabeceraDoble{Importe}{(S/)} & \textbf{Porcentaje}\\
 \midrule
-Zapatas & 4 & 825 591,98 & 68,16\\
-Pedestales & 4 & 227 276,13 & 18,76\\
-Vigas de cimentación & 4 & 39 645,53 & 3,27\\
-Excavación, solado y mortero & 3 & 118 695,45 & 9,80\\
-Total & 15 & 1 211 209,09 & 100,00\\
+Zapatas & 4 & 825~591,98 & 68,16\\
+Pedestales & 4 & 227~276,13 & 18,76\\
+Vigas de cimentación & 4 & 39~645,53 & 3,27\\
+Excavación, solado y mortero & 3 & 118~695,45 & 9,80\\
+Total & 15 & 1~211~209,09 & 100,00\\
 \bottomrule
 \end{tabularx}
 \fuenteTabla{Cálculo propio sobre las quince partidas seleccionadas. Los porcentajes se redondearon de forma independiente}
@@ -1961,7 +1960,7 @@ Total & 15 & 1 211 209,09 & 100,00\\
 \refstepcounter{table}\label{tab:r26}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Correspondencia entre acciones, geometría y producto de ingeniería}
 \tituloTabla{\thetable}{Correspondencia entre acciones, geometría y producto de ingeniería}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.1cm}>{\RaggedRight\arraybackslash}p{5.55cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Caso} & \textbf{Entrada y operación} & \textbf{Resultado y alcance}\\
@@ -1992,7 +1991,7 @@ Sectores 7, 8 y 10 & Conteo por línea y dimensión local & Volumen bruto de 130
 \refstepcounter{table}\label{tab:r27}
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Contraste de las hipótesis de diseño por objetivo}
 \tituloTabla{\thetable}{Contraste de las hipótesis de diseño por objetivo}
-\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\formatoTablaInforme
 \noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{2.5cm}>{\RaggedRight\arraybackslash}p{5.6cm}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Hipótesis} & \textbf{Evidencia obtenida} & \textbf{Resultado del contraste}\\
