@@ -1,6 +1,18 @@
 % !TeX program = xelatex
 \documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
 \usepackage{estilos}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\tikzset{
+  pieza/.style={draw=black,fill=black!9,line width=.7pt},
+  metal/.style={draw=black,fill=black!40,line width=.8pt},
+  guia/.style={dashed,draw=black!65,thin},
+  fuerza/.style={-{Stealth[length=2.2mm]},draw=blue!55!black,line width=.85pt},
+  cota/.style={{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]},thin}}
+\captionsetup[figure]{position=above,justification=raggedright,singlelinecheck=false,labelfont=bf,labelsep=newline,textfont=it,skip=6pt}
+\newcommand{\notaEsquema}[1]{\par\begingroup\setlength{\parskip}{0pt}\small\raggedright\emph{Nota.} Elaboración propia a partir de #1. Esquema sin escala.\par\endgroup}
+\urldef\enlaceACI\url{https://www.concrete.org/store/productdetail.aspx?ItemID=318U19&Language=English&Units=US_Units}
 \usepackage{tablas}
 \usepackage{estructura}
 
@@ -115,13 +127,14 @@
 
 \parrafoTesis{En la estructura metálica modular arriostrada del establecimiento, el problema de diseño se concentra en los apoyos. En cada uno de ellos, la fuerza axial, el cortante y el momento que llegan a la base de la columna deben transmitirse al pedestal de concreto y, a través de la zapata, al terreno. Para definir las dimensiones de estos elementos es necesario distinguir las acciones que se emplean al evaluar el comportamiento del suelo de las que se utilizan para comprobar la resistencia del concreto armado (Ministerio de Vivienda, Construcción y Saneamiento [MVCS], 2009, numerales 15.2 y 15.8).}
 
+\subtituloPlan{Realidad problemática}
 \parrafoTesis{Esta distinción tiene una consecuencia directa en la elección del área de apoyo. Una zapata puede ofrecer suficiente seguridad frente a la falla por corte del suelo y, aun así, producir un asentamiento mayor que el admisible. Por ello, la norma E.050 establece que se adopte la menor de las presiones que resultan de evaluar ambos criterios (MVCS, 2018, art. 22). En el caso del IREN Sur, la comparación requiere asociar las condiciones del terreno con la profundidad de desplante y las dimensiones de la zapata en estudio.}
 
 \parrafoTesis{En la unión de la columna con el pedestal, la forma en que se transmite el cortante depende del detalle constructivo. Gomez et al. (2011) estudiaron experimentalmente tres mecanismos en bases de columnas de acero. Examinaron la fricción entre la placa y el mortero de nivelación, la flexión y el corte de los pernos de anclaje, así como el apoyo de una llave de corte contra el concreto. Esta distinción permite identificar qué componente recibe la fuerza horizontal en cada configuración y qué resistencia corresponde verificar.}
 
 \parrafoTesis{Por consiguiente, el diseño de cada apoyo exige conservar la relación entre las fuerzas y los momentos que actúan simultáneamente. Si el mayor cortante y la mayor compresión proceden de combinaciones distintas, reunir ambos máximos en una sola comprobación puede atribuir a la unión una fuerza de compresión que no acompaña al cortante estudiado. De ahí que el diseño requiera identificar, para cada combinación de carga, las solicitaciones concurrentes desde la placa base hasta la superficie de contacto de la zapata con el suelo.}
 
-\apartadoPlan{Formulación del problema}
+\subtituloPlan{Formulación del problema}
 \parrafoTesis{¿Cómo diseñar el sistema de cimentación y anclaje estructural para una estructura metálica modular arriostrada en la infraestructura hospitalaria de contingencia del IREN Sur, Arequipa, 2025?}
 
 \subtituloPlan{Objetivos de la investigación}
@@ -138,15 +151,747 @@
   \item Elaborar las especificaciones técnicas, los metrados y los costos referenciales del sistema de cimentación y anclaje estructural.
 \end{listaTrasTitulo}
 
+\subtituloPlan{Justificación del estudio}
+
+\parrafoTesis{En una edificación modular, la repetición de columnas y vigas facilita la fabricación de piezas semejantes. En la cimentación, en cambio, dos columnas de igual sección pueden requerir apoyos distintos. Una de ellas puede recibir la componente vertical de una diagonal de arriostramiento, mientras que la otra recoge principalmente las cargas de los pisos. La diferencia afecta tanto la presión que la zapata transmite al terreno como la tracción que debe resistir la unión con el pedestal. El estudio se justifica por la necesidad de establecer cuándo es posible repetir un detalle de cimentación y qué condiciones obligan a modificarlo (Kanvinde et al., 2024; Sabelli et al., 2013).}
+
+\apartadoPlan{Relevancia social}
+
+\parrafoTesis{La atención oncológica del IREN Sur debe continuar durante la construcción del nuevo establecimiento. La infraestructura de contingencia se integra a ese proceso porque permite trasladar la prestación de servicios a ambientes destinados a recibirlos mientras se ejecuta la obra principal (Autoridad Nacional de Infraestructura, 2026). Esta finalidad define el interés social de estudiar los apoyos de la estructura que alberga dichos ambientes.}
+
+\parrafoTesis{Una diferencia de nivel entre dos apoyos adquiere importancia por la deformación que impone a los elementos que los unen. En una edificación de uso hospitalario interesa distinguir ese fenómeno del descenso uniforme de un conjunto de zapatas. La evaluación del asentamiento relativo permite examinar la compatibilidad entre el terreno y la estructura, dentro del alcance de las comprobaciones de servicio previstas por la norma E.050 (MVCS, 2018, arts. 19 y 22). La contribución de la tesis a la finalidad asistencial se circunscribe a este ámbito de la ingeniería civil.}
+
+\apartadoPlan{Justificación técnica}
+
+\parrafoTesis{La decisión de aumentar la superficie de una zapata ilustra el alcance técnico del problema. Al conservar la fuerza vertical, el incremento de área reduce la presión media. Si las dimensiones del pedestal permanecen fijas, también aumenta el vuelo de la zapata y cambia el momento que debe resistir el refuerzo en la cara del pedestal. El beneficio geotécnico de ampliar la base debe examinarse junto con la respuesta del concreto armado (Kimmerling, 2002; MVCS, 2009, cap. 15).}
+
+\parrafoTesis{El mismo razonamiento se aplica al anclaje. Alejar los pernos del eje de la columna puede aumentar el brazo interno que equilibra el momento. En un pedestal de sección fija, ese desplazamiento acerca los pernos al borde libre del concreto. El diseño exige entonces comprobar si la posición elegida admite el desarrollo de la resistencia del anclaje y permite colocar las barras longitudinales y los estribos. Esta relación entre geometría y resistencia explica la conveniencia de estudiar la placa, los pernos y el pedestal en un mismo detalle (ACI Committee 318, 2019, cap. 17; Fuchs et al., 1995).}
+
+\apartadoPlan{Aporte académico y metodológico}
+
+\parrafoTesis{El aporte académico consiste en explicar cómo cambia la función de un mismo dato durante el diseño. El momento en el extremo de una columna es una solicitación de la conexión. Trasladado al plano de desplante, interviene en la excentricidad de la resultante y en la distribución de presiones. Para comparar ambas magnitudes se requiere conocer el punto de referencia de cada una y las fuerzas que actúan entre los dos planos (Kanvinde et al., 2024; Kimmerling, 2002).}
+
+\parrafoTesis{Con ese propósito, el estudio organiza las verificaciones por apoyo, combinación y sección de cálculo. Esta forma de presentar el diseño permite reconstruir la elección de una dimensión desde la propiedad del suelo o la solicitación que la condiciona. También permite reconocer cuándo dos resultados que parecen incompatibles responden a condiciones distintas, como ocurre al comparar una presión de servicio con una presión obtenida para dimensionar el refuerzo.}
+
+\apartadoPlan{Utilidad económica}
+
+\parrafoTesis{El costo de una cimentación depende de las cantidades asociadas a cada decisión geométrica. Un aumento del peralte puede modificar el volumen de concreto, la superficie encofrada y la longitud de anclaje disponible. La incidencia en el movimiento de tierras depende, a su vez, de si se conserva la cota superior de la zapata o la de desplante. La norma de metrados establece unidades y reglas propias para estos trabajos, lo cual permite describir sus efectos por separado (MVCS, 2010).}
+
+\parrafoTesis{La utilidad económica de la propuesta reside en vincular las cantidades de obra con los detalles que las originan. Así se puede explicar qué comprende el costo referencial de una familia de apoyos, identificar las partidas compartidas por varios elementos y delimitar el alcance de una comparación económica entre configuraciones que satisfacen los mismos requisitos técnicos.}
+
+\capituloInforme{MARCO DE REFERENCIA}
+
+\subtituloPlan{Antecedentes}
+
+\parrafoTesis{Los antecedentes se organizan según la escala del problema que resuelven. Los estudios experimentales y numéricos permiten examinar los mecanismos de transferencia en la base de una columna. Los trabajos peruanos muestran cómo se configura la estructura que genera las reacciones. Las investigaciones de Arequipa aportan criterios para interpretar la variación espacial del terreno y la incidencia económica de la elección del sistema metálico.}
+
+\apartadoPlan{Antecedentes internacionales}
+
+\parrafoTesis{Fuchs et al. (1995) estudiaron la resistencia del concreto en fijaciones sometidas a tracción y cortante. Su propuesta, conocida como método de diseño por capacidad del concreto o CCD, comprende pernos con cabeza colocados antes del vaciado y anclajes instalados posteriormente. Los autores compararon las predicciones del método con las disposiciones del código ACI 349-85 y con una base de aproximadamente 1200 ensayos realizados en Europa y Estados Unidos. La comparación incluyó anclajes individuales, grupos y fijaciones situadas a diferentes distancias del borde.}
+
+\parrafoTesis{Una contribución del trabajo fue explicar por qué la resistencia de un grupo depende del concreto disponible alrededor de las fijaciones. Cuando dos anclajes están suficientemente próximos, las superficies potenciales de rotura interfieren entre sí. Cerca de un borde, parte de la superficie que podría desarrollarse en un bloque de grandes dimensiones queda fuera del elemento. Los autores obtuvieron una correspondencia favorable entre el método CCD y los ensayos dentro del dominio estudiado, que comprendía concreto sin fisurar y carga monotónica (Fuchs et al., 1995).}
+
+\parrafoTesis{Esta delimitación resulta importante para los pedestales del IREN Sur. Un detalle puede indicar el diámetro y la cantidad de pernos sin expresar cuánta superficie del concreto participa en la resistencia del grupo. Para interpretar la ficha de una conexión se requiere reconstruir en planta la posición de las fijaciones y los límites del pedestal. La extensión a condiciones de fisuración o solicitación sísmica exige, además, comprobar las disposiciones aplicables a esas situaciones (ACI Committee 318, 2019).}
+
+\parrafoTesis{Ožbolt et al. (2007) abordaron otra cuestión de escala. Investigaron el comportamiento de anclajes individuales con cabeza sometidos a tracción con profundidades de embebido de hasta 1500~mm, intervalo para el cual los autores identificaron escasez de evidencia experimental. Emplearon un modelo tridimensional de elementos finitos con una formulación de microplanos para estudiar la formación del cono de rotura en el concreto.}
+
+\parrafoTesis{Para los anclajes profundos con cabeza pequeña, los autores encontraron concordancia entre la capacidad calculada y la expresión basada en la mecánica de fractura elástica lineal que evaluaron. La investigación estudió el efecto de la profundidad en una fijación individual. El paso a un pedestal con varias fijaciones introduce otras condiciones geométricas, entre ellas la separación entre ejes y la proximidad de las caras laterales (Ožbolt et al., 2007).}
+
+\parrafoTesis{En el detalle de un pedestal interesa, por tanto, separar la longitud total del perno de la profundidad a la que se transmite la tracción al concreto. Una parte de la longitud total atraviesa la placa y el mortero o sobresale por encima de la tuerca. La distinción adquiere especial importancia al comparar planos de secciones diferentes que emplean una misma denominación comercial de perno.}
+
+\parrafoTesis{Gomez et al. (2011) estudiaron la transferencia de cortante mediante siete ensayos a escala real de conexiones expuestas. Los especímenes permitieron examinar la fricción bajo la placa, la respuesta de las barras de anclaje y el apoyo de una llave de corte contra el concreto. La separación experimental de los mecanismos permitió observar qué partes de la conexión entraban en contacto a medida que progresaba el desplazamiento lateral.}
+
+\parrafoTesis{Los tres ensayos destinados al estudio de la fricción dieron un coeficiente de 0,46 para las superficies investigadas. Ese resultado caracteriza la interfaz ensayada. Su aplicación a otra base depende del acabado, de la presencia del mortero y de la fuerza normal disponible en la combinación analizada. Para el diseño del IREN Sur, el aporte del estudio consiste en distinguir las condiciones necesarias para movilizar cada mecanismo antes de asignarle una fracción del cortante (Gomez et al., 2011).}
+
+\parrafoTesis{Los tres trabajos examinan aspectos complementarios de una conexión. Fuchs et al. (1995) relacionaron la resistencia con los límites geométricos del concreto. Ožbolt et al. (2007) estudiaron la profundidad a la que actúa la fijación. Gomez et al. (2011) mostraron que el recorrido de la fuerza horizontal depende del contacto entre los componentes. En conjunto, estos resultados sustentan la lectura simultánea de la planta del pedestal, la sección del anclaje y la combinación de acciones que solicita la base.}
+
+\apartadoPlan{Antecedentes nacionales}
+
+\parrafoTesis{Melgar Romero (2022) desarrolló el análisis y diseño de un atrio escolar con configuración de nave industrial. En una dirección empleó pórticos ordinarios resistentes a momento y en la perpendicular dispuso pórticos ordinarios concéntricamente arriostrados. El pórtico principal tenía una luz entre ejes de 18,35~m, una altura de 10,25~m y una separación de 4,50~m respecto del pórtico siguiente.}
+
+\parrafoTesis{La coexistencia de sistemas resistentes diferentes en una misma estructura permite entender por qué la identificación del eje de análisis forma parte del diseño de cimentaciones. La base de una columna situada en la intersección de esos sistemas recibe solicitaciones que obedecen a configuraciones distintas. Al trasladar este criterio al presente estudio, se conserva la dirección en la que actúa cada momento y se identifica la dimensión de la zapata sobre la que produce una variación de presión.}
+
+\parrafoTesis{Tamay Campos (2024) desarrolló el diseño sismorresistente de un policlínico de cuatro niveles para un terreno de 304~m² en la zona sísmica Z2. La propuesta empleó pórticos ordinarios concéntricamente arriostrados, perfiles de sección W en el marco, elementos tubulares en las diagonales y losas colaborantes en los entrepisos. El trabajo relacionó las características de una edificación de salud con la elección del sistema resistente de acero.}
+
+\parrafoTesis{El antecedente es pertinente por la función sanitaria del edificio y por la presencia de arriostramientos concéntricos. En un pórtico de este tipo, el punto en que termina la diagonal inferior ayuda a identificar los apoyos donde la acción lateral modifica de manera importante la fuerza axial. Para el caso de Arequipa interesa recuperar esa relación entre configuración y demanda. Los parámetros sísmicos, la clasificación del establecimiento y las condiciones de suelo deben establecerse para el emplazamiento estudiado (MVCS, 2019; Tamay Campos, 2024).}
+
+\parrafoTesis{Sanz Acosta (2025) analizó un almacén de 34 por 120~m, con columnas de concreto armado de 12~m de altura que trabajaban en voladizo y tijerales metálicos separados cada 8~m. El proyecto correspondió a una edificación de categoría B en zona sísmica 4, sobre un perfil S1 y con presencia de nieve. Su desarrollo articuló las disposiciones peruanas de cargas, diseño sismorresistente, concreto armado y estructuras metálicas.}
+
+\parrafoTesis{La ubicación de la transición entre el acero y el concreto distingue ese almacén del sistema que se estudia en el IREN Sur. En el primero, los soportes verticales de concreto reciben la cubierta metálica en su parte superior. En el segundo, la transición objeto de estudio se concentra al pie de la columna metálica. Esta diferencia modifica el cuerpo libre que debe aislarse para calcular el momento en la cimentación y explica por qué es necesario identificar la altura a la que se entrega cada reacción.}
+
+\parrafoTesis{Los antecedentes nacionales permiten distinguir tres decisiones previas al dimensionamiento. La primera es reconocer el sistema resistente en cada eje. La segunda consiste en localizar los apoyos que reciben las diagonales. La tercera es definir el plano de transición entre materiales. Estas decisiones orientan la selección de las reacciones que se emplean en el cálculo de zapatas y en el diseño de la unión.}
+
+\apartadoPlan{Antecedentes locales}
+
+\parrafoTesis{La escala local corresponde a Arequipa, donde se emplaza la infraestructura hospitalaria. Para caracterizar el contexto se consideran un estudio territorial del comportamiento dinámico del suelo y una investigación sobre selección de estructuras metálicas. Ambos aportan información sobre decisiones de diseño de la ciudad, aunque sus unidades de análisis son diferentes de un apoyo individual.}
+
+\parrafoTesis{Tavera (2014) desarrolló la zonificación sísmica y geotécnica de Arequipa Cercado mediante la integración de información geológica, geomorfológica, geotécnica, sísmica y geofísica. El estudio identificó dos tipos de suelo, S1 y S2, asociados a las zonas I y II de la zonificación presentada. Su aporte radica en mostrar la variabilidad del comportamiento dinámico dentro del área urbana examinada.}
+
+\parrafoTesis{La clasificación de un perfil para el análisis sísmico y la selección de una presión admisible para una zapata responden a preguntas distintas. El mapa de Tavera (2014) permite contextualizar el comportamiento del suelo en el ámbito de la ciudad. Para calcular la presión admisible se necesita conocer, además, la profundidad de apoyo, las dimensiones de la cimentación, el mecanismo de falla del terreno y la deformación tolerable. La asociación entre un perfil y una zapata exige información del emplazamiento y de la geometría particular (MVCS, 2018).}
+
+\parrafoTesis{Berrios Cuno (2022) comparó cuatro alternativas de naves industriales metálicas previstas para Arequipa. El estudio examinó los costos de fabricación y montaje, el tiempo de ejecución, las características del diseño, el mantenimiento y el uso de la estructura. La comparación permitió organizar la elección de la nave en función de las condiciones de servicio y de los requerimientos de fabricación y montaje.}
+
+\parrafoTesis{En el caso de una base metálica, la distinción entre fabricación y montaje tiene una consecuencia concreta. La placa se fabrica con un patrón de perforaciones y los anclajes se ubican con respecto a los ejes del pedestal. La coincidencia entre ambas geometrías condiciona la colocación de la columna. Por ello, las cantidades de acero de la placa y de los pernos adquieren sentido económico cuando se asocian con un detalle que defina las operaciones incluidas en el suministro y la instalación (Berrios Cuno, 2022; Kanvinde et al., 2024).}
+
+\parrafoTesis{La revisión de antecedentes delimita la contribución del estudio. Las investigaciones sobre conexiones explican la resistencia de las fijaciones, los proyectos peruanos permiten reconocer cómo llegan las acciones al apoyo y los estudios locales sitúan las decisiones de suelo y montaje en el contexto de Arequipa. La tesis vincula estas escalas mediante el diseño del conjunto formado por la zapata, el pedestal, la placa base y los pernos de anclaje de la estructura modular de contingencia.}
+
+\subtituloPlan{Marco teórico}
+
+\apartadoPlan{Funcionamiento del sistema de cimentación y anclaje}
+
+\parrafoTesis{La base de una columna metálica vincula elementos con propiedades mecánicas y dimensiones muy diferentes. En el extremo de la columna, las tensiones se distribuyen en las alas y el alma del perfil. Al llegar al pedestal, la fuerza de compresión se reparte sobre la zona de apoyo de la placa. Desde allí, el concreto y el refuerzo conducen las acciones hasta la zapata, cuya superficie permite movilizar la reacción del suelo. Cada transición modifica la distribución de tensiones y conserva el equilibrio del conjunto (Kanvinde et al., 2024; MVCS, 2009, cap. 15).}
+
+\parrafoTesis{La figura~\ref{fig:recorrido} representa tres planos de interés. En el primero se definen las acciones en la conexión entre columna y placa. El segundo corresponde a la unión del pedestal con la zapata. El tercero se ubica en el contacto con el suelo. Las distancias verticales entre los planos intervienen en el momento que produce una fuerza horizontal y explican por qué dos momentos expresados en las mismas unidades pueden diferir para un solo apoyo.}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Planos de transferencia en una base de columna}\label{fig:recorrido}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[pieza] (-3,0) rectangle (3,1);
+\draw[pieza] (-1.3,1) rectangle (1.3,3);
+\draw[metal] (-1,3) rectangle (1,3.18);
+\draw[metal] (-.42,3.18) rectangle (.42,4.7);
+\foreach \x in {-.8,.8}{\draw[very thick] (\x,3.4)--(\x,1.6)++(-.13,0)--++(.26,0);}
+\draw[fuerza] (0,5.6)--node[right] {$P$}(0,4.7);
+\draw[fuerza] (-2,4)--node[above] {$V$}(-.42,4);
+\foreach \y/\rot in {3/Placa base,1/Junta del pedestal,0/Plano de desplante}{
+\draw[guia] (0,\y)--(3.7,\y) node[right,black] {\rot};}
+\foreach \x in {-2.8,-2.1,...,2.8}{\draw[fuerza] (\x,-.65)--(\x,0);}
+\node at (0,-1){Reacción del terreno};
+\draw[cota] (-3.4,0)--node[left] {$h$}(-3.4,3);
+\end{tikzpicture}
+\notaEsquema{Kanvinde et al. (2024) y MVCS (2009)}
+\end{figure}
+
+\parrafoTesis{En un apoyo centrado y sometido únicamente a compresión, la resultante vertical puede coincidir con el centro geométrico de la base. La presencia de un momento desplaza esa resultante. En la conexión de acero, el desplazamiento puede reducir la superficie comprimida y movilizar los anclajes del lado opuesto. En el terreno, la distribución depende de la posición de la resultante respecto de las dimensiones de la zapata. Las dos superficies tienen dimensiones y mecanismos resistentes propios (Kanvinde et al., 2024; Kimmerling, 2002).}
+
+\parrafoTesis{Esta diferencia impide deducir la tracción de los pernos a partir de la presión mínima bajo la zapata. Por ejemplo, la placa puede experimentar levantamiento en uno de sus extremos mientras la zapata conserva toda su base comprimida. Entre ambos planos se incorporan el peso del concreto, el momento producido por el cortante y, cuando corresponde, el peso del relleno. La comprobación de cada contacto requiere aislar el cuerpo que actúa sobre él.}
+
+\apartadoPlan{Caracterización del terreno de fundación}
+
+\parrafoTesis{El reconocimiento del terreno comienza por establecer la posición y continuidad de los estratos. Una descripción de laboratorio caracteriza la muestra extraída. Para emplearla en el diseño se necesita ubicar la exploración en planta, reconocer la profundidad del intervalo ensayado y relacionarla con la cota del fondo de cimentación. Una misma profundidad medida desde superficies de terreno diferentes puede corresponder a materiales distintos (MVCS, 2018; Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{La figura~\ref{fig:perfil} muestra cómo una base puede descansar sobre el primer estrato sin que la profundidad del segundo sea uniforme entre las exploraciones A y B. La clasificación de los suelos emplea la distribución de tamaños de partículas y, cuando corresponde, las propiedades de plasticidad de la fracción fina. Dos materiales que comparten un símbolo de clasificación pueden presentar diferencias de densidad, estructura, humedad y resistencia. La clasificación orienta la elección de ensayos y la interpretación del perfil. El dimensionamiento requiere propiedades mecánicas asociadas con la condición que tendrá el material bajo la cimentación (Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{En un perfil estratificado interesa reconocer el material situado inmediatamente bajo la zapata y los estratos más profundos donde la carga todavía produce incrementos apreciables de esfuerzo. Una capa superior resistente puede limitar la deformación en la zona inmediata de apoyo mientras un estrato inferior más compresible contribuye al asentamiento. El ancho de la base influye en la profundidad a la que se distribuye el incremento de esfuerzo y, con ello, en los materiales relevantes para el análisis (Kimmerling, 2002).}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Cota de apoyo y continuidad de los estratos entre exploraciones}\label{fig:perfil}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[black!5] (0,0) rectangle (11,4);
+\fill[black!12] (0,0)--(0,1.8)--(11,1.1)--(11,0)--cycle;
+\draw (0,4)--(11,4) (0,1.8)--(11,1.1);
+\foreach \x/\rot in {1/A,10/B}{\draw[thick] (\x,4.1)--(\x,.15);\node[above] at (\x,4.1){\rot};}
+\draw[pieza] (4,2.8) rectangle (7,3.3);
+\draw[pieza] (5.1,3.3) rectangle (5.9,4.6);
+\draw[guia] (1,2.8)--(10,2.8);
+\draw[cota] (2,2.8)--node[right] {$D_f$}(2,4);
+\draw[cota] (4,2.48)--node[below] {$B$}(7,2.48);
+\node at (5.5,.64){Estrato inferior};
+\node at (8.4,3.42){Estrato superior};
+\node[above] at (8.4,4){Terreno};
+\end{tikzpicture}
+\notaEsquema{Samtani y Nowatzki (2006)}
+\end{figure}
+
+\parrafoTesis{El nivel de agua introduce una condición adicional. En un suelo saturado, parte del esfuerzo normal total se transmite a través del agua contenida en los poros. Si se denota por \(\sigma_n\) el esfuerzo normal total y por \(u\) la presión de poros, el esfuerzo normal efectivo \(\sigma'_n\) que interviene en el contacto entre partículas se expresa mediante la ecuación~\eqref{eq:efectivo} (Samtani \& Nowatzki, 2006, cap. 5).}
+\begin{equation}\label{eq:efectivo}
+  \sigma'_n=\sigma_n-u
+\end{equation}
+
+\parrafoTesis{Al aumentar la presión de poros bajo un esfuerzo total constante disminuye el esfuerzo efectivo. Esta relación explica por qué la interpretación de la resistencia requiere conocer el régimen de drenaje. También permite distinguir entre un registro de agua situado a cierta profundidad y una exploración en la que el agua no se alcanzó dentro del intervalo investigado. En el segundo caso, el dato disponible es el límite de observación de la exploración.}
+
+\apartadoPlan{Resistencia al corte y parámetros de cálculo}
+
+\parrafoTesis{La relación de Mohr y Coulomb aproxima la resistencia al corte mediante una ordenada al origen y un término que depende del esfuerzo normal. En esfuerzos efectivos, la ecuación~\eqref{eq:corte} emplea la cohesión efectiva \(c'\) y el ángulo de fricción efectiva \(\varphi'\). La resistencia \(\tau_f\), la cohesión y el esfuerzo normal se expresan en las mismas unidades de presión (Samtani \& Nowatzki, 2006, sección 5.5.1.3).}
+\begin{equation}\label{eq:corte}
+  \tau_f=c'+\sigma'_n\tan\varphi'
+\end{equation}
+
+\parrafoTesis{La elección de estos parámetros depende de la trayectoria de esfuerzos reproducida en el ensayo. En un triaxial consolidado no drenado, la muestra consolida antes de la aplicación del esfuerzo desviador y se limita el drenaje durante el corte. La medición de la presión de poros permite establecer los esfuerzos efectivos durante esa etapa. Si el registro se expresa en esfuerzos totales, la envolvente obtenida se interpreta en ese mismo marco (Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{Un ensayo de corte directo impone un plano de deslizamiento y relaciona el esfuerzo cortante movilizado con la carga normal aplicada. Al comparar sus resultados con los de un ensayo triaxial conviene examinar la procedencia de las muestras, su estado inicial y el intervalo de confinamiento. Una diferencia entre ángulos de fricción puede reflejar cambios de material o de condición de ensayo. Promediar los ángulos sin examinar esas condiciones eliminaría la distinción física entre ambos resultados (Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{En los cálculos geotécnicos también importa distinguir densidad de masa y peso unitario. La primera relaciona masa y volumen, mientras que el segundo expresa fuerza por unidad de volumen. Su relación es \(\gamma=\rho g\), donde \(\rho\) es la densidad y \(g\) la aceleración de la gravedad. Así, al multiplicar un peso unitario en \(\mathrm{kN/m^3}\) por una profundidad en metros se obtiene un esfuerzo en \(\mathrm{kN/m^2}\), equivalente a un kilopascal. El control dimensional permite reconocer errores antes de aplicar los factores de capacidad de carga.}
+
+\apartadoPlan{Capacidad de carga de las cimentaciones superficiales}
+
+\parrafoTesis{La capacidad última representa la presión asociada al desarrollo de un mecanismo de falla del terreno. En una formulación clásica para una cimentación corrida, con base horizontal, carga vertical centrada y suelo homogéneo, la resistencia se expresa mediante la suma de las contribuciones de la cohesión, la sobrecarga al nivel de desplante y el peso del suelo situado bajo la base. La ecuación~\eqref{eq:capacidad} presenta esa forma de referencia para un análisis drenado (Kimmerling, 2002, sección 5.2.2).}
+\begin{equation}\label{eq:capacidad}
+  q_{\mathrm{ult}}=c'N_c+q'_0N_q+\tfrac{1}{2}\gamma' B N_\gamma
+\end{equation}
+
+\parrafoTesis{En esta expresión, \(q'_0\) representa la sobrecarga efectiva al nivel de desplante, \(B\) el ancho de la base y \(\gamma'\) el peso unitario efectivo representativo de la zona involucrada en el mecanismo. Los factores \(N_c\), \(N_q\) y \(N_\gamma\) son adimensionales. El factor asociado a la sobrecarga multiplica un esfuerzo preexistente, mientras que el factor asociado al peso del terreno multiplica un término proporcional al ancho de la cimentación.}
+
+\parrafoTesis{La diferencia entre estos términos ofrece un procedimiento para interpretar un cuadro de capacidad portante. Si se mantiene fijo el ancho y se modifica la profundidad de desplante dentro de un mismo estrato, cambia la sobrecarga al nivel de la base. Al variar el ancho con la profundidad fija, cambia el término que contiene \(B\). La comparación de varias filas permite examinar si la posición de los coeficientes coincide con la función que cumplen en la expresión adoptada.}
+
+\parrafoTesis{La ecuación de referencia requiere adaptaciones para representar una zapata de longitud finita. La forma de la planta, la profundidad relativa, la inclinación de la carga y la proximidad de un talud pueden alterar el mecanismo resistente. Los factores de corrección y la definición de los coeficientes de capacidad deben proceder de una formulación compatible. En particular, una expresión que incorpora la forma de la zapata en sus coeficientes numéricos puede contener ya parte de la corrección que otra formulación introduce por separado (Kimmerling, 2002; MVCS, 2018, arts. 20 y 28 a 30).}
+
+\parrafoTesis{Otra distinción concierne a la presión bruta y la presión neta. La primera describe la presión total de contacto bajo la cimentación. La segunda expresa el incremento respecto del esfuerzo de referencia que existía antes de la excavación. Para obtener una comparación coherente, el tratamiento del peso del terreno retirado debe ser el mismo en el cálculo de la demanda y en la definición de la presión resistente. Esta distinción también afecta la estimación de deformaciones (Kimmerling, 2002).}
+
+\apartadoPlan{Presión admisible y condiciones de servicio}
+
+\parrafoTesis{La presión admisible reúne dos restricciones. La primera limita la proximidad a la falla por corte y la segunda controla la deformación compatible con la estructura. Sean \(q_{\mathrm{corte}}\) la presión obtenida después de aplicar el factor de seguridad correspondiente a la capacidad última y \(q_{\mathrm{asiento}}\) la que produce el asentamiento admisible. Para una misma geometría y una base de comparación común, la norma E.050 establece la selección expresada en la ecuación~\eqref{eq:adm} (MVCS, 2018, art. 22).}
+\begin{equation}\label{eq:adm}
+  q_{\mathrm{adm}}=\min\left(q_{\mathrm{corte}},q_{\mathrm{asiento}}\right)
+\end{equation}
+
+\parrafoTesis{La condición que gobierna puede cambiar con la dimensión de la cimentación. En un suelo donde el término asociado al ancho aumenta la capacidad última, una zapata más ancha puede admitir una mayor presión por resistencia al corte. Sin embargo, a igualdad de presión aplicada también puede comprometer una mayor profundidad de material deformable. La evaluación conjunta explica por qué un cuadro de presiones admisibles debe conservar la identificación de la geometría que origina cada valor (Kimmerling, 2002).}
+
+\parrafoTesis{La norma E.050 diferencia la seguridad mínima frente al corte para cargas estáticas de la que corresponde a la solicitación máxima de sismo o viento. Los valores mínimos son 3,0 y 2,5, respectivamente (MVCS, 2018, art. 21). Si se conserva la misma capacidad última y solo se modifica el divisor, la razón entre ambas presiones de referencia es \(3{,}0/2{,}5=1{,}20\). Esta relación aritmética tiene un ámbito preciso, pues presupone que gobierna el corte y que la capacidad última permanece constante.}
+
+\parrafoTesis{Un incremento de la presión admisible asociado a otra disposición o combinación necesita una justificación propia. Aplicar un multiplicador a una presión que ya incorpora un factor de seguridad reducido produciría dos modificaciones sucesivas. Para evitar esa superposición se identifica el valor de partida, el estado de carga que representa y el criterio que gobierna. La revisión del asentamiento conserva su propia condición de aceptación.}
+
+\apartadoPlan{Asentamientos y compatibilidad entre apoyos}
+
+\parrafoTesis{El desplazamiento vertical de una cimentación resulta de la deformación acumulada del suelo que recibe el incremento de esfuerzo. La respuesta inmediata depende de la rigidez del material y de la geometría del área cargada. Cuando la carga genera exceso de presión de poros en estratos saturados de baja permeabilidad, la disipación de ese exceso puede introducir una componente de consolidación que evoluciona con el tiempo (Kimmerling, 2002; Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{Una representación elástica simplificada permite reconocer cómo intervienen el ancho y la rigidez en el asiento inmediato. En la ecuación~\eqref{eq:asiento}, \(q_n\) es el incremento de presión, \(E_s\) el módulo de deformación del terreno, \(\nu\) la relación de Poisson e \(I_s\) un factor de influencia compatible con la geometría, la rigidez de la base y el punto donde se evalúa la deformación. La expresión corresponde a una idealización elástica de la respuesta del suelo (U.S. Army Corps of Engineers, 1990, cap. 3).}
+\begin{equation}\label{eq:asiento}
+  s_i=\frac{q_n B}{E_s}(1-\nu^2)I_s
+\end{equation}
+
+\parrafoTesis{Al expresar \(q_n\) y \(E_s\) en la misma unidad, su cociente es adimensional y el asiento conserva la unidad de longitud de \(B\). Esta propiedad permite revisar la conversión entre metros, centímetros y milímetros. También aclara una dificultad frecuente en la interpretación del ancho. Bajo presión fija el término \(q_n B\) crece con la dimensión de la zapata. Para una base cuadrada sometida a una fuerza vertical fija y centrada, en cambio, la presión media varía con el inverso del cuadrado del ancho.}
+
+\parrafoTesis{Si se considera únicamente el aporte de una fuerza \(P\) que permanece constante y se mantienen los demás parámetros del modelo, la sustitución de \(q_n=P/B^2\) conduce a una dependencia proporcional a \(P/B\). Los dos razonamientos describen condiciones de carga distintas. La diferencia importa al comparar un cuadro de asentamientos elaborado para una presión de referencia con una comprobación realizada para las cargas propias de cada apoyo.}
+
+\parrafoTesis{El asiento diferencial entre los apoyos \(i\) y \(j\) se obtiene a partir de sus desplazamientos verticales bajo un estado de servicio compatible. Para una separación horizontal \(L_{ij}\), la ecuación~\eqref{eq:distorsion} expresa la pendiente relativa en la aproximación de pequeños desplazamientos. Cuando existe una inclinación rígida del conjunto se distingue esa componente de la deformación angular que afecta a los elementos conectados (MVCS, 2018, art. 19).}
+\begin{equation}\label{eq:distorsion}
+  \Delta s_{ij}=|s_i-s_j|,\qquad \beta_{ij}\simeq\frac{\Delta s_{ij}}{L_{ij}}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Desplazamientos verticales y separación de apoyos}\label{fig:asientos}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[guia] (0,4)--(10,4) node[right,black]{Referencia};
+\draw[very thick] (1.5,3.2)--(8.5,1.4);
+\draw[guia] (1.5,3.2)--(10,3.2);
+\foreach \x/\y/\z in {1.5/3.2/i,8.5/1.4/j}{
+\draw[pieza] (\x-.85,\y-.4) rectangle (\x+.85,\y);
+\draw[cota] (\x,4)--node[left] {$s_{\z}$}(\x,\y);
+\draw[guia] (\x,\y-.4)--(\x,.15);}
+\draw[cota] (10,3.2)--node[right] {$\Delta s_{ij}$}(10,1.4);
+\draw[cota] (1.5,.35)--node[below] {$L_{ij}$}(8.5,.35);
+\end{tikzpicture}
+\notaEsquema{U.S. Army Corps of Engineers (1990)}
+\end{figure}
+
+\parrafoTesis{En la figura~\ref{fig:asientos}, la diferencia entre las dos cotas finales se distribuye sobre la distancia que separa los apoyos. Dos valores de asiento máximo calculados para zapatas independientes solo permiten formar una diferencia físicamente interpretable si corresponden a posiciones conocidas y a condiciones de carga compatibles. Un rango obtenido de ensayos en puntos de exploración describe la variación de las respuestas consideradas. Para evaluar la distorsión de un tramo de la estructura se necesita, además, identificar el par de apoyos y su separación efectiva (MVCS, 2018, art. 19).}
+
+\apartadoPlan{Acciones gravitacionales y transmisión por los arriostres}
+
+\parrafoTesis{La norma E.020 distingue las cargas permanentes de las asociadas a la ocupación y al uso de los ambientes. Las primeras incluyen el peso propio de los componentes que permanecen en su posición. En las segundas intervienen las personas y los elementos móviles propios de la actividad desarrollada. En una infraestructura hospitalaria, la clasificación de cada equipo requiere reconocer su ubicación, su forma de apoyo y su condición de instalación (MVCS, 2006, norma E.020).}
+
+\parrafoTesis{Una carga uniforme sobre un paño se convierte en una fuerza al multiplicarla por el área que contribuye al elemento estudiado. El reparto tributario parte de la dirección en que trabaja el piso y del trazado de vigas. En un tramo simplemente apoyado bajo carga uniforme, las dos reacciones son iguales por simetría. Cuando la viga continúa sobre varios apoyos, la compatibilidad de giros y desplazamientos interviene en el reparto. Dos modelos pueden conservar el peso total del paño y producir reacciones interiores diferentes (Baker \& Haynes, 2025, cap. 5).}
+
+\parrafoTesis{Para un conjunto de cargas verticales \(P_j\) aplicadas en coordenadas \((x_j,y_j)\), las reacciones verticales \(R_i\) de un modelo sin pares externos ni momentos de reacción deben satisfacer las tres condiciones de equilibrio de la ecuación~\eqref{eq:equilibrio}. Las fuerzas se expresan aquí como magnitudes positivas de sentidos opuestos. Las dos últimas igualdades comparan los primeros momentos respecto de los mismos ejes de referencia (Baker \& Haynes, 2025, caps. 4 y 5).}
+\begin{equation}\label{eq:equilibrio}
+  \sum_i R_i=\sum_j P_j,\quad \sum_i R_i x_i=\sum_j P_j x_j,\quad \sum_i R_i y_i=\sum_j P_j y_j
+\end{equation}
+
+\parrafoTesis{Estas igualdades se deducen del equilibrio del cuerpo libre. Si el sistema desarrolla momentos en la base, dichos pares se incluyen con su signo en las sumas correspondientes. La igualdad de las fuerzas y de sus momentos permite descubrir una omisión de peso o un desplazamiento de la resultante. Por sí sola deja indeterminada la distribución de las reacciones cuando existen más incógnitas que ecuaciones independientes.}
+
+\parrafoTesis{En un pórtico arriostrado, las diagonales transmiten una parte importante de la acción horizontal por fuerzas axiales. Una diagonal que forma un ángulo \(\theta\) con la horizontal desarrolla componentes \(N_b\cos\theta\) y \(N_b\sin\theta\) para una fuerza axial \(N_b\). Al intervenir en el equilibrio del nudo inferior, la componente vertical puede aumentar la compresión sobre un apoyo o reducirla, según el sentido de la acción y la disposición de las diagonales (Sabelli et al., 2013).}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Componentes de la fuerza axial de una diagonal en tracción}\label{fig:arriostre}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[line width=2pt] (0,0)--(0,4)--(5,4)--(5,0);
+\draw[line width=1.3pt] (0,0)--(5,4);
+\foreach \x in {0,5}{\draw[pieza] (\x-.65,-.38) rectangle (\x+.65,0);}
+\draw[fuerza] (5,4)--node[above] {$H$}(6.2,4);
+\draw[fuerza] (7,0)--node[below] {$N_b\cos\theta$}(11,0);
+\draw[fuerza] (7,0)--node[left] {$N_b\sin\theta$}(7,3.2);
+\draw[fuerza] (7,0)--node[above left] {$N_b$}(11,3.2);
+\draw[guia] (7,3.2)--(11,3.2)--(11,0);
+\draw (8.2,0) arc (0:38.66:1.2);\node at (8.57,.52){$\theta$};
+\end{tikzpicture}
+\notaEsquema{Sabelli et al. (2013)}
+\end{figure}
+
+\parrafoTesis{La descomposición de la figura~\ref{fig:arriostre} explica la sensibilidad de la base a la inversión de la demanda lateral. En el sentido que reduce la compresión también disminuye la fuerza normal que puede movilizar fricción bajo la placa. Esta condición vincula el análisis del pórtico con la elección del mecanismo de transferencia de cortante y con la verificación de tracción de los anclajes (Gomez et al., 2011; Sabelli et al., 2013).}
+
+\apartadoPlan{Respuesta sísmica y lectura de las fuerzas en la base}
+
+\parrafoTesis{La respuesta sísmica de la estructura se interpreta a partir de su distribución de masa, rigidez y resistencia. El análisis modal identifica formas de vibración y períodos asociados a las propiedades del sistema. La contribución de cada modo depende de la dirección en que se estudia el movimiento. Por ello, el período de un modo y la masa efectiva que moviliza cumplen funciones distintas en la interpretación del análisis (MVCS, 2019, art. 29).}
+
+\parrafoTesis{Para reconstruir los criterios del caso de 2025 se emplea la edición de la norma E.030 aplicable en ese período. En su numeral 29.1 se establece, para cada dirección, la inclusión de modos cuya suma de masas efectivas alcance al menos el 90\,\% de la masa total, considerando también los tres primeros modos predominantes en la dirección analizada (MVCS, 2019). El porcentaje se calcula acumulando las contribuciones de una misma dirección de análisis.}
+
+\parrafoTesis{La comprobación del cortante basal responde a otra pregunta. El numeral 29.4 de esa edición compara la fuerza cortante dinámica en el primer entrepiso con la obtenida mediante el procedimiento estático. Para estructuras regulares el mínimo es el 80\,\% del valor estático y para estructuras irregulares es el 90\,\%. Cuando corresponde incrementar las fuerzas, la norma distingue ese ajuste del tratamiento de los desplazamientos (MVCS, 2019).}
+
+\parrafoTesis{La igualdad numérica entre dos porcentajes puede inducir a confusión. La participación modal relaciona masas y permite examinar la representación dinámica del sistema. La comparación basal relaciona fuerzas y presupone una clasificación de regularidad. Un cociente favorable entre cortantes deja abierta la pregunta sobre cuántos modos se incluyeron. A su vez, una masa participante suficiente deja por determinar la magnitud de las acciones que llegan a cada apoyo.}
+
+\parrafoTesis{En mayo de 2026 el MVCS comunicó la actualización de la E.030 mediante la Resolución Ministerial N.º 183-2026-VIVIENDA (MVCS, 2026). El corte temporal de esta investigación corresponde al diseño de 2025. La identificación de la edición permite reproducir el significado de sus parámetros y distinguir esta lectura histórica de la evaluación normativa que correspondería a un proyecto desarrollado bajo disposiciones posteriores.}
+
+\apartadoPlan{Combinaciones de carga y reacciones concurrentes}
+
+\parrafoTesis{La combinación de carga define qué acciones participan en una comprobación y con qué factores. En el dimensionamiento de la superficie de apoyo se emplean las fuerzas y los momentos de servicio compatibles con la presión admisible. Para comprobar la resistencia de la zapata se determinan los efectos de las cargas amplificadas y de las reacciones que las equilibran. La norma E.060 separa ambos usos en las disposiciones de diseño de zapatas (MVCS, 2009, numeral 15.2).}
+
+\parrafoTesis{En un apoyo tridimensional, las acciones de una combinación \(k\) pueden representarse mediante el vector de la ecuación~\eqref{eq:vector}. Las tres primeras componentes son fuerzas y las tres restantes representan momentos respecto de un punto común. La identificación de los ejes y de la convención de signos completa la descripción de la solicitación (Baker \& Haynes, 2025, cap. 5).}
+\begin{equation}\label{eq:vector}
+  \mathbf{S}_k=(F_{x,k},F_{y,k},F_{z,k},M_{x,k},M_{y,k},M_{z,k})
+\end{equation}
+
+\parrafoTesis{La reacción que el apoyo ejerce sobre la columna y la fuerza que la columna transmite a la cimentación tienen sentidos opuestos. Antes de cambiar signos se identifica qué cuerpo se encuentra aislado en el diagrama. Una fuerza axial rotulada como negativa puede representar compresión en un elemento y corresponder a una reacción vertical positiva en el nudo de apoyo. El significado se conserva al declarar la convención utilizada para cada cuerpo libre.}
+
+\parrafoTesis{La transformación de ejes precede a la suma de esfuerzos. Si dos barras llegan al mismo nudo con orientaciones diferentes, sus fuerzas axiales están referidas a direcciones distintas. Cada vector se proyecta al sistema común antes de formar la resultante. La lectura de una fuerza interna en la diagonal permite conocer el aporte de esa barra. La reacción del apoyo comprende además los efectos de la columna, de otros elementos concurrentes y de las cargas aplicadas directamente en el nudo (Sabelli et al., 2013).}
+
+\parrafoTesis{Para trasladar una fuerza \(\mathbf F\) aplicada en \(A\) al punto \(O\), el momento en el nuevo punto se obtiene por equilibrio a partir del vector \(\mathbf r_{OA}\), que va desde \(O\) hasta \(A\). La ecuación~\eqref{eq:traslado} conserva el momento original y añade el par generado por el cambio de posición de la fuerza (Baker \& Haynes, 2025, cap. 4).}
+\begin{equation}\label{eq:traslado}
+  \mathbf M_O=\mathbf M_A+\mathbf r_{OA}\times\mathbf F
+\end{equation}
+
+\parrafoTesis{Si ambos puntos se encuentran sobre una misma vertical, una fuerza horizontal de magnitud \(V\) aplicada a una altura \(h\) origina un término de magnitud \(Vh\). Su signo depende del eje de giro. Cuando la línea de acción de la fuerza vertical también está desplazada, se suma la contribución de esa excentricidad. La expresión permite reconstruir el paso desde la coronación del pedestal hasta la base de la zapata sin perder el sentido de los momentos.}
+
+\parrafoTesis{La envolvente de resultados requiere otra distinción. El máximo valor de una componente entre varias combinaciones sirve para localizar un caso de interés. Para calcular una relación como \(M/P\) deben recuperarse ambas componentes del mismo estado. En las respuestas modales combinadas interesa además identificar si el procedimiento conserva los signos relativos o entrega valores máximos de respuesta. Esta diferencia condiciona la interpretación de la concurrencia entre solicitaciones (MVCS, 2019, art. 29).}
+
+\apartadoPlan{Selección de la cimentación superficial}
+
+\parrafoTesis{La zapata aislada permite estudiar un apoyo individual cuando existe espacio para desarrollar la superficie necesaria y la resultante puede ubicarse de manera compatible con el terreno. Una restricción de lindero, la proximidad de dos columnas o una excentricidad importante pueden hacer conveniente una zapata combinada o una disposición con viga de conexión. La elección cambia la forma en que se equilibra el sistema y las secciones donde se concentran los esfuerzos (Kimmerling, 2002; MVCS, 2018).}
+
+\parrafoTesis{Para una carga de servicio centrada, una primera estimación del área resulta de dividir la fuerza vertical de servicio \(P_s\) entre la presión admisible \(q_{\mathrm{adm}}\). La ecuación~\eqref{eq:area} se obtiene al despejar el área en la expresión de presión media. Supone una base en contacto completo, una presión uniforme y una definición compatible entre la carga y la presión de comparación.}
+\begin{equation}\label{eq:area}
+  A_0=\frac{P_s}{q_{\mathrm{adm}}}
+\end{equation}
+
+\parrafoTesis{El área inicial deja abierta la elección de la relación entre ancho y largo. Dos rectángulos de igual área pueden producir la misma presión media y tener respuestas muy distintas frente a un momento. La dimensión que se desarrolla en el sentido de variación de la presión determina el brazo disponible para equilibrarla. También influye en el vuelo de la zapata respecto de la cara del pedestal.}
+
+\parrafoTesis{Una vez elegidas las dimensiones preliminares se actualiza el peso de los elementos que forman parte del cuerpo libre. Para una zapata prismática se obtiene multiplicando su volumen por el peso unitario del concreto. La contribución del relleno se determina sobre el volumen que realmente ocupa, descontando los elementos que lo sustituyen. Si una reacción ya comprende el peso de algún componente, se conserva una sola vez en la suma de cargas.}
+
+\parrafoTesis{En las zapatas conectadas interesa precisar el papel resistente de la viga. Una viga concebida para transferir momentos entre apoyos modifica las reacciones verticales y las presiones de contacto. Una viga destinada principalmente a vincular cimentaciones puede responder a otra condición de diseño. Para seleccionar el modelo se examinan la continuidad del refuerzo, el contacto previsto con el terreno y la forma de conexión en los extremos (MVCS, 2009, cap. 15; Kimmerling, 2002).}
+
+\apartadoPlan{Distribución de presiones bajo carga excéntrica}
+
+\parrafoTesis{Considérese una zapata rectangular de ancho \(B\) paralelo al eje \(x\) y longitud \(L\) paralela al eje \(y\). El origen coincide con el centro de la planta y la fuerza vertical \(P\) es positiva en compresión. La excentricidad en la dirección \(x\) depende del momento alrededor del eje \(y\), mientras que la excentricidad en \(y\) depende del momento alrededor de \(x\). En magnitud, esta relación se expresa en la ecuación~\eqref{eq:excentricidad} (MVCS, 2018, art. 28).}
+\begin{equation}\label{eq:excentricidad}
+  |e_x|=\frac{|M_y|}{P},\qquad |e_y|=\frac{|M_x|}{P}
+\end{equation}
+
+\parrafoTesis{Para una distribución lineal sobre toda la base, la presión se representa mediante un plano. La integral de ese plano sobre el rectángulo debe ser igual a la fuerza vertical, y sus primeros momentos deben equilibrar los momentos aplicados. Por simetría del rectángulo respecto de sus ejes centrales, los términos lineales desaparecen al integrar la fuerza. De ahí que el término constante sea \(P/(BL)\).}
+
+\parrafoTesis{La contribución de cada momento en el borde se obtiene dividiendo su magnitud entre el módulo de sección de la superficie de apoyo. Al integrar el cuadrado de la distancia al eje se obtiene \(I_x=BL^3/12\) y \(I_y=LB^3/12\). El cociente de cada momento de inercia entre la distancia al borde correspondiente proporciona los módulos de la ecuación~\eqref{eq:modulos} (Baker \& Haynes, 2025).}
+\begin{equation}\label{eq:modulos}
+  W_x=\frac{BL^2}{6},\qquad W_y=\frac{LB^2}{6}
+\end{equation}
+
+\parrafoTesis{Las presiones extremas se localizan en los vértices de la superficie rectangular. La ecuación~\eqref{eq:presiones} se deduce al sumar las contribuciones en la esquina de mayor compresión y restarlas en la esquina opuesta. Para localizar cada vértice en el plano de cimentaciones se conservan los signos originales de ambos momentos (Kimmerling, 2002, sección 6.6).}
+\begin{equation}\label{eq:presiones}
+  q_{\max,\min}=\frac{P}{BL}\ \pm\left(\frac{|M_x|}{W_x}+\frac{|M_y|}{W_y}\right)
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Presiones de contacto bajo compresión y flexión uniaxial}\label{fig:presiones}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a/\b/\rot in {0/1.2/1.2/Centrada,4.4/.5/1.9/Excéntrica,8.8/0/2.4/Límite}{
+\begin{scope}[xshift=\x cm]
+\draw[pieza] (0,0) rectangle (3,.5);
+\draw[fill=blue!9] (0,0)--(0,-\a)--(3,-\b)--(3,0)--cycle;
+\foreach \u in {.3,.9,1.5,2.1,2.7}{\draw[fuerza] (\u,{-\a-(\b-\a)*\u/3})--(\u,0);}
+\draw[fuerza] ({1.5+(\b-\a)/4.8},1.55)--({1.5+(\b-\a)/4.8},.5);
+\node at (1.5,-2.9){\rot};
+\end{scope}}
+\end{tikzpicture}
+\notaEsquema{Kimmerling (2002)}
+\end{figure}
+
+\parrafoTesis{La figura~\ref{fig:presiones} ilustra la transición desde una distribución uniforme hasta el caso límite en que la presión de un borde se anula. El contacto completo requiere que el mínimo de la distribución sea mayor o igual que cero. Al sustituir las excentricidades y dividir por la presión media positiva se obtiene la ecuación~\eqref{eq:nucleo}. Para flexión en una sola dirección se recupera el límite del tercio central. En flexión biaxial, las dos componentes consumen una misma reserva de compresión.}
+\begin{equation}\label{eq:nucleo}
+  \frac{6|e_x|}{B}+\frac{6|e_y|}{L}\leq 1
+\end{equation}
+
+\parrafoTesis{Una comprobación separada de los dos tercios centrales puede resultar insuficiente. Si ambas excentricidades alcanzan al mismo tiempo el límite uniaxial, cada término del miembro izquierdo vale uno y la suma excede la unidad. La región de contacto completo en planta tiene forma de rombo, con vértices sobre los ejes a distancias \(B/6\) y \(L/6\) del centro. Esta consecuencia geométrica se aprecia en la figura~\ref{fig:nucleo}.}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Núcleo central de una base rectangular bajo flexión biaxial}\label{fig:nucleo}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (-4,-2.4) rectangle (4,2.4);
+\draw[fill=blue!12,thick] (-1.333,0)--(0,.8)--(1.333,0)--(0,-.8)--cycle;
+\draw[->] (-4.3,0)--(4.6,0) node[right] {$x$};
+\draw[->] (0,-2.65)--(0,2.9) node[above] {$y$};
+\draw[cota] (-4,-2.85)--node[below] {$B$}(4,-2.85);
+\draw[cota] (-4.45,-2.4)--node[left] {$L$}(-4.45,2.4);
+\draw (1.333,0)--(2,.75) node[right] {$B/6$};
+\draw (0,.8)--(-.8,1.6) node[left] {$L/6$};
+\draw (0,-.8)--(.9,-1.6) node[right]{Núcleo};
+\end{tikzpicture}
+\notaEsquema{MVCS (2018) y Kimmerling (2002)}
+\end{figure}
+
+\parrafoTesis{Si la expresión lineal produce una presión mínima negativa, el modelo exige una tracción que la interfaz suelo-zapata sin adherencia no puede transmitir. La solución exige encontrar una zona comprimida cuya resultante equilibre la carga y los momentos. Reemplazar las presiones negativas por cero manteniendo las restantes modificaría la integral de la presión y, por tanto, rompería el equilibrio (Kimmerling, 2002).}
+
+\parrafoTesis{Para capacidad portante bajo una carga excéntrica, la E.050 introduce dimensiones efectivas que se reducen en dos veces la excentricidad correspondiente. La ecuación~\eqref{eq:efectiva} sitúa el centro de la superficie reducida sobre la línea de acción de la fuerza vertical. Ambas dimensiones deben ser positivas para que la representación tenga sentido geométrico (MVCS, 2018, art. 28).}
+\begin{equation}\label{eq:efectiva}
+  B'=B-2|e_x|,\qquad L'=L-2|e_y|,\qquad A'=B'L'
+\end{equation}
+
+\parrafoTesis{La presión uniforme equivalente \(P/A'\) sirve para representar el efecto de la excentricidad en el análisis de capacidad. La presión máxima de borde, en cambio, caracteriza un extremo de la distribución adoptada para el contacto. Kimmerling (2002) distingue expresamente la aproximación del área efectiva de las distribuciones triangulares y trapezoidales que se emplean para estudiar la respuesta estructural. La selección de la magnitud que se compara con un límite debe atender al significado de ese límite.}
+
+\apartadoPlan{Flexión y disposición del refuerzo en zapatas}
+
+\parrafoTesis{Una vez definida la planta por condiciones de servicio, la zapata se estudia como un elemento de concreto armado que recibe una carga concentrada a través del pedestal y una reacción distribuida en la base. Para una franja que sobresale de la cara del pedestal, el momento en la sección de arranque se obtiene sumando los momentos de las fuerzas exteriores situadas del lado del vuelo (MVCS, 2009, numeral 15.4).}
+
+\parrafoTesis{La ubicación de la sección depende del elemento que apoya directamente en la zapata. Cuando se trata de un pedestal de concreto, la sección crítica se ubica en su cara. Cuando una columna descansa sobre la zapata mediante una plancha de acero, la norma sitúa la sección a mitad de la distancia entre la cara de la columna y el borde de la plancha. La presencia de una placa en la coronación de un pedestal no cambia por sí misma la sección de arranque de la zapata bajo ese pedestal (MVCS, 2009, numeral 15.4.2).}
+
+\parrafoTesis{Sea \(a_v\) la longitud del vuelo, \(b_f\) el ancho de la franja y \(q_u(x)\) la reacción neta amplificada por unidad de área, definida con respecto a las cargas incluidas en el cuerpo libre. La ecuación~\eqref{eq:flexion} presenta el equilibrio para la franja y su reducción cuando la presión es uniforme. La coordenada \(x\) se mide desde la sección de arranque.}
+\begin{equation}\label{eq:flexion}
+  M_u=b_f\int_0^{a_v}q_u(x)x\,\mathrm dx,\qquad M_u=\frac{q_u b_f a_v^2}{2}\quad\text{si }q_u\text{ es uniforme}
+\end{equation}
+
+\parrafoTesis{La expresión permite reconocer por qué el vuelo interviene al cuadrado. Al crecer la longitud aumenta tanto la fuerza que recibe la franja como el brazo de su resultante. Si la presión crece hacia el extremo libre, el centro de la carga se aleja de la cara del pedestal. En ese caso se integra la distribución o se descompone el trapecio en un rectángulo y un triángulo con sus respectivos centroides (Baker \& Haynes, 2025).}
+
+\parrafoTesis{Para una sección rectangular con refuerzo a tracción que alcanza la fluencia, el equilibrio interno iguala la fuerza del acero con la resultante del bloque equivalente de concreto. La ecuación~\eqref{eq:armado} expresa la profundidad \(a_c\) de ese bloque y el momento nominal \(M_n\). Intervienen el área de refuerzo \(A_s\), el esfuerzo de fluencia \(f_y\), la resistencia especificada del concreto \(f'_c\), el ancho \(b_f\) y el peralte efectivo \(d\) (MVCS, 2009, caps. 9 y 10).}
+\begin{equation}\label{eq:armado}
+  a_c=\frac{A_s f_y}{0{,}85f'_c b_f},\qquad M_n=A_s f_y\left(d-\frac{a_c}{2}\right)
+\end{equation}
+
+\parrafoTesis{La condición de resistencia compara \(M_u\) con \(\phi M_n\), donde \(\phi\) es el factor de reducción correspondiente. La elección del refuerzo también considera la cuantía mínima, el espaciamiento y la longitud de desarrollo. Para comparar cantidades se emplea un mismo ancho de referencia. El acero total de una zapata se convierte en área por unidad de ancho antes de contrastarlo con la demanda de una franja unitaria (MVCS, 2009, numerales 10.5.4 y 15.4 a 15.6).}
+
+\parrafoTesis{Los dos sentidos de la malla inferior ocupan niveles diferentes. La capa que descansa sobre los separadores tiene su centro más próximo a la cara inferior, mientras que la capa perpendicular se sitúa sobre la primera. La distancia desde la fibra comprimida hasta el centro del acero de tracción cambia en consecuencia. El peralte efectivo se determina por dirección, a partir del recubrimiento y de los diámetros colocados.}
+
+\parrafoTesis{En una zapata rectangular armada en dos direcciones, la distribución del refuerzo corto requiere distinguir la banda central de las zonas exteriores. La E.060 establece el reparto en función de la relación entre la dimensión larga y la corta. Esto exige comprobar simultáneamente el área total y la posición de las barras. La suma de áreas de una malla, por sí sola, deja sin resolver la concentración del refuerzo en la franja que recibe el pedestal (MVCS, 2009, numeral 15.4.4).}
+
+\apartadoPlan{Corte unidireccional y punzonamiento}
+
+\parrafoTesis{El corte unidireccional se examina mediante una sección que atraviesa el ancho de la zapata. En la situación habitual de una base apoyada sobre el suelo y cargada por un pedestal interior, se considera la reacción exterior a la sección situada a un peralte efectivo de la cara del apoyo, de acuerdo con las condiciones previstas en los capítulos 11 y 15 de la E.060. La ubicación se revisa en ambos sentidos porque los vuelos y los peraltes pueden diferir (MVCS, 2009).}
+
+\parrafoTesis{El punzonamiento corresponde a la transferencia de una fuerza concentrada a través de una superficie que rodea al apoyo. Para un pedestal rectangular interior, sin aberturas próximas y con suficiente espacio hasta los bordes, el contorno básico se traza a \(d/2\) de las caras. Si las dimensiones del pedestal son \(c_x\) y \(c_y\), el rectángulo resultante tiene lados \(c_x+d\) y \(c_y+d\). La ecuación~\eqref{eq:perimetro} expresa su perímetro y el área encerrada (MVCS, 2009, numeral 11.12).}
+\begin{equation}\label{eq:perimetro}
+  b_0=2(c_x+c_y+2d),\qquad A_i=(c_x+d)(c_y+d)
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Secciones críticas de una zapata con pedestal interior, en planta}\label{fig:cortes}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (0,0) rectangle (7,5);
+\draw[pieza] (2.5,1.8) rectangle (4.5,3.2);
+\draw[blue!65!black,dashed,thick] (2,1.3) rectangle (5,3.7);
+\draw[very thick] (5.5,0)--(5.5,5);
+\draw[cota] (4.5,2.5)--node[above] {$d$}(5.5,2.5);
+\draw[cota] (3.5,3.2)--(3.5,3.7);
+\draw (3.5,3.7)--(3,4.45) node[left] {$d/2$};
+\draw (5.5,4.5)--(7.5,4.5) node[right]{Corte unidireccional};
+\draw (5,3.7)--(7.5,3.3) node[right]{Punzonamiento};
+\draw (4.5,1.8)--(7.5,1.5) node[right]{Cara del pedestal};
+\end{tikzpicture}
+\notaEsquema{MVCS (2009, caps. 11 y 15)}
+\end{figure}
+
+\parrafoTesis{La figura~\ref{fig:cortes} distingue la sección recta del contorno cerrado. En el cuerpo libre encerrado por el perímetro crítico, la reacción ascendente del terreno compensa parte de la acción vertical que llega por el pedestal. Si \(P_u\) reúne las cargas descendentes amplificadas interiores y \(q_u\) representa la reacción ascendente compatible, la fuerza que cruza el contorno se obtiene mediante la ecuación~\eqref{eq:punzon}. El equilibrio exige incluir cada peso en un solo término.}
+\begin{equation}\label{eq:punzon}
+  V_u=P_u-\int_{A_i}q_u(x,y)\,\mathrm dA
+\end{equation}
+
+\parrafoTesis{El cociente \(V_u/(b_0d)\) expresa una tensión cortante media. Cuando la conexión transmite un momento desbalanceado, la tensión puede variar a lo largo del contorno y el máximo local adquiere relevancia. Asimismo, la proximidad de una cara libre puede impedir que el perímetro interior se desarrolle por completo. Estas situaciones requieren identificar la geometría efectiva de la sección y el efecto del momento transferido (MVCS, 2009, numeral 11.12).}
+
+\parrafoTesis{El aumento del peralte modifica la comprobación por dos vías. Incrementa el área de la sección resistente y aleja el contorno de las caras del pedestal, de modo que cambia también la reacción del terreno encerrada. Esta relación explica la conveniencia de recalcular la demanda cada vez que se modifica el espesor. En una revisión por etapas, conservar el cortante de un espesor anterior mientras se actualiza únicamente la resistencia introduciría una incompatibilidad geométrica.}
+
+\apartadoPlan{Pedestal de concreto y junta con la zapata}
+
+\parrafoTesis{El pedestal recibe una distribución localizada de presiones bajo la placa y las fuerzas transmitidas por los anclajes. En la sección inferior debe equilibrar la resultante de esas acciones, el peso propio y el momento adicional que produce el cortante al recorrer la altura del elemento. El análisis de la sección considera la fuerza axial junto con la flexión en los ejes que correspondan (MVCS, 2009, caps. 10 y 15).}
+
+\parrafoTesis{La elección del ancho del pedestal involucra tres contornos. El primero corresponde a la superficie de concreto disponible para apoyar la placa. El segundo queda definido por el recubrimiento y la posición de los estribos. El tercero corresponde al patrón de anclajes, incluidas sus cabezas o dispositivos de anclaje. La compatibilidad se verifica en planta y en elevación porque dos piezas que aparecen separadas en la superficie pueden interferir dentro del pedestal (ACI Committee 318, 2019; Kanvinde et al., 2024).}
+
+\parrafoTesis{En la junta entre el pedestal y la zapata se distingue la resistencia del concreto por apoyo de las fuerzas que requieren barras desarrolladas a ambos lados. Para pedestales y columnas construidos en obra, el numeral 15.8.2.1 de la E.060 establece un área mínima de refuerzo que atraviesa la junta, vinculada al área bruta \(A_g\) del elemento soportado. La ecuación~\eqref{eq:junta} recoge esa condición para el ámbito indicado (MVCS, 2009).}
+\begin{equation}\label{eq:junta}
+  A_{s,\mathrm{junta}}\geq 0{,}005 A_g
+\end{equation}
+
+\parrafoTesis{Para una sección rectangular de lados \(c_x\) y \(c_y\), el área bruta es su producto. La cuantía se obtiene dividiendo entre esa área la suma de las secciones de las barras que efectivamente cruzan la interfaz. Una discrepancia en la identificación del tipo de pedestal puede cambiar el denominador y, con ello, la interpretación de la misma cantidad de acero. La sección de referencia debe coincidir con la que figura en el detalle del armado.}
+
+\parrafoTesis{El cumplimiento de este mínimo es una comprobación parcial. La transferencia de una tracción requiere que la barra desarrolle su fuerza dentro de los elementos conectados. La profundidad de la zapata, el recubrimiento inferior y la geometría del doblez limitan el espacio disponible. Para el cortante en una junta de construcción también interesa la condición de la superficie y el refuerzo que la atraviesa (MVCS, 2009, caps. 11, 12 y 15).}
+
+\apartadoPlan{Placa base y distribución de la compresión}
+
+\parrafoTesis{La placa base amplía la superficie sobre la que el perfil metálico entrega la compresión al pedestal. La carga entra a la placa por la sección de la columna y las uniones que la vinculan con ella. La reacción se distribuye en la cara inferior a través del mortero de nivelación. La diferencia entre la zona por la que ingresa la fuerza y aquella por la que sale produce flexión en la plancha (Fisher \& Kloiber, 2006; Kanvinde et al., 2024).}
+
+\parrafoTesis{En una base sometida a compresión centrada, la división de la fuerza entre el área de la placa permite obtener una presión media de referencia. La resistencia local del concreto depende de la superficie cargada y de la geometría disponible alrededor de ella. La E.060 regula el aplastamiento del concreto en superficies de apoyo. El área que participa en la distribución debe quedar contenida en el elemento que recibe la carga (MVCS, 2009, numeral 10.17).}
+
+\parrafoTesis{Para comprender el efecto del espesor puede aislarse una franja de placa que sobresale del contorno resistente del perfil. Bajo una presión uniforme \(p\), el momento por unidad de ancho en la raíz de un vuelo ideal de longitud \(m\) es \(p m^2/2\), por equilibrio de la franja. Una placa de mayor área puede reducir la presión media y al mismo tiempo aumentar el vuelo. El espesor depende del efecto conjunto de ambos cambios y del modelo de flexión de la plancha (Fisher \& Kloiber, 2006).}
+
+\parrafoTesis{Bajo flexocompresión, una parte de la base puede separarse del mortero y otra permanecer comprimida. Sea \(C\) la resultante ascendente del contacto, \(T\) la tracción total que los anclajes ejercen hacia abajo sobre la placa y \(P\) la compresión aplicada por la columna. Al tomar momentos respecto del centro de la columna con las resultantes en lados opuestos, se obtiene el equilibrio de la ecuación~\eqref{eq:placa}, donde \(z_c\) y \(z_t\) son las distancias positivas a las respectivas líneas de acción (Fisher \& Kloiber, 2006).}
+\begin{equation}\label{eq:placa}
+  C=P+T,\qquad |M|=Cz_c+Tz_t
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Equilibrio de una placa con tracción en una fila de anclajes}\label{fig:placa}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[metal] (-4,0) rectangle (4,.3);
+\draw[metal] (-.6,.3) rectangle (.6,1.5);
+\draw[fuerza] (0,2.8)--node[right] {$P$}(0,1.5);
+\draw[fuerza] (-3,1.8)--node[left] {$T$}(-3,.3);
+\draw[fill=black!9] (1,0) rectangle (4,-.55);
+\draw[fuerza] (2.5,-2)--node[right] {$C$}(2.5,-.55);
+\draw[fuerza] (1.25,1.45) arc (160:10:.9);
+\node at (2.2,2.4){$M$};
+\draw[guia] (-3,0)--(-3,-2.5) (0,0)--(0,-2.5) (2.5,-2)--(2.5,-2.5);
+\draw[cota] (-3,-2.3)--node[below] {$z_t$}(0,-2.3);
+\draw[cota] (0,-2.3)--node[below] {$z_c$}(2.5,-2.3);
+\end{tikzpicture}
+\notaEsquema{Fisher y Kloiber (2006)}
+\end{figure}
+
+\parrafoTesis{En la figura~\ref{fig:placa}, las fuerzas de tracción y compresión se sitúan a lados opuestos del eje de la columna. Estas dos ecuaciones dejan por definir la extensión del bloque comprimido, de la cual depende \(z_c\). El modelo de contacto proporciona la relación adicional necesaria para resolver la base. En el caso de una placa flexible, la deformación local puede modificar la distribución de esfuerzos entre las fijaciones. La elección de una idealización rígida o deformable debe ser compatible con la configuración de la conexión y con el nivel de detalle del análisis (Kanvinde et al., 2024).}
+
+\apartadoPlan{Anclajes sometidos a tracción}
+
+\parrafoTesis{Un anclaje con cabeza transmite la tracción de la placa al concreto mediante la barra y la superficie de apoyo de su extremo embebido. La resistencia del conjunto puede quedar gobernada por el acero del perno, la extracción localizada de la cabeza o la fractura de una región más extensa del concreto. En condiciones próximas a un borde también se examina el desprendimiento lateral cuando resulta aplicable (ACI Committee 318, 2019, cap. 17).}
+
+\parrafoTesis{La distinción entre los mecanismos explica el efecto limitado de aumentar el diámetro de la barra. Una mayor sección de acero puede elevar su resistencia a tracción, pero el borde libre del pedestal continúa restringiendo la superficie de concreto disponible. De forma semejante, aumentar la profundidad efectiva puede ampliar la superficie potencial de rotura hasta que la geometría del elemento o la interacción con otras fijaciones limite esa expansión (Fuchs et al., 1995; Ožbolt et al., 2007).}
+
+\parrafoTesis{El análisis del grupo requiere identificar las barras que se encuentran en tracción para el sentido de momento estudiado. Una disposición geométricamente simétrica puede tener una solicitación asimétrica. El reparto uniforme entre todas las barras solo representa estados en los que la compatibilidad de deformaciones, la rigidez y la posición de la resultante justifican esa distribución (ACI Committee 318, 2019; Kanvinde et al., 2024).}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\parskip}{0pt}
+\caption{Separación de pernos y distancias al borde en un grupo rectangular}\label{fig:pernos}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[pieza] (0,0) rectangle (8,5);
+\draw[fill=white,thick] (1,.6) rectangle (7,4.4);
+\foreach \x in {1.6,4,6.4}{\foreach \y in {1.15,3.85}{\draw[metal] (\x,\y) circle (.11);}
+\draw[guia] (\x,3.85)--(\x,5.8);}
+\draw[cota] (0,5.48)--node[above] {$c_1$}(1.6,5.48);
+\draw[cota] (1.6,5.48)--node[above] {$s$}(4,5.48);
+\draw[cota] (4,5.48)--node[above] {$s$}(6.4,5.48);
+\draw[cota] (6.4,5.48)--node[above] {$c_2$}(8,5.48);
+\draw (8,4.7)--(8.6,4.7) node[right]{Pedestal};
+\draw (7,2.5)--(8.6,2.5) node[right]{Placa};
+\draw (6.4,1.15)--(8.6,.5) node[right]{Anclaje};
+\end{tikzpicture}
+\notaEsquema{ACI Committee 318 (2019) y Fuchs et al. (1995)}
+\end{figure}
+
+\parrafoTesis{La geometría de la figura~\ref{fig:pernos} permite comprobar el cierre de cotas. Si una fila recta tiene \(n\) pernos uniformemente espaciados a una distancia \(s\), la separación entre el primero y el último es \((n-1)s\). Sumando las distancias extremas a los bordes de la cara se obtiene la dimensión correspondiente del pedestal. El cálculo geométrico permite distinguir entre una cota parcial, una separación entre ejes y el ancho total del grupo antes de emplear esas longitudes en la verificación resistente.}
+
+\parrafoTesis{Cuando la placa y el pedestal tienen dimensiones diferentes, la distancia desde un perno hasta el borde de la plancha interviene en el detalle de acero. La distancia al borde libre del concreto interviene en los mecanismos de falla del anclaje. Registrar ambas con una misma denominación puede conducir al empleo de una longitud ajena al mecanismo verificado. La identificación del material y del punto de medición resuelve esta ambigüedad.}
+
+\apartadoPlan{Transferencia del cortante e interacción de acciones}
+
+\parrafoTesis{La resistencia por fricción requiere una fuerza normal de contacto. En una idealización elemental, el límite de la fuerza tangencial por este mecanismo se expresa como \(\mu C\), donde \(\mu\) caracteriza la interfaz y \(C\) es la compresión efectiva disponible. La reducción del contacto durante la inversión sísmica obliga a estudiar la fuerza normal que coexiste con el cortante. Los ensayos de Gomez et al. (2011) muestran la importancia de identificar las superficies que realmente se encuentran en contacto.}
+
+\parrafoTesis{En una conexión que transmite cortante a través de las barras, la holgura entre el diámetro del perno y el agujero de la placa influye en el desplazamiento necesario para movilizar el apoyo. El espesor del mortero, la ubicación de las arandelas y la forma en que se restringe la barra condicionan la flexión local. En los especímenes estudiados por Gomez et al. (2011), la evaluación de las barras incorporó la concurrencia de tracción, cortante y flexión.}
+
+\parrafoTesis{Una llave de corte ofrece otro recorrido para la fuerza horizontal. La placa transmite el esfuerzo a la llave a través de su unión y esta se apoya contra el material circundante. El equilibrio exige verificar tanto la resistencia de la pieza metálica y su soldadura como la región de concreto que recibe el empuje. Para decidir si dos mecanismos pueden contribuir de manera simultánea se examina la deformación necesaria para movilizarlos y las restricciones del procedimiento adoptado (Gomez et al., 2011; Kanvinde et al., 2024).}
+
+\parrafoTesis{En los pernos sometidos a cortante interesa distinguir la rotura del acero, el desprendimiento del concreto hacia un borde y la falla por palanca. En presencia de tracción se revisa además la interacción prevista por el criterio de diseño. La dirección de la fuerza respecto de las caras libres determina qué borde puede limitar la resistencia. Un cambio de signo puede modificar el borde crítico aun cuando la magnitud del cortante permanezca constante (ACI Committee 318, 2019, cap. 17).}
+
+\parrafoTesis{Para informar una comprobación individual se define la razón de utilización \(\eta_j\) del mecanismo \(j\) mediante la ecuación~\eqref{eq:razon}. La demanda \(D_j\) y la resistencia de diseño \(R_{d,j}\) deben referirse al mismo estado límite, a la misma unidad y al mismo conjunto de fijaciones. Cuando el procedimiento emplea una resistencia nominal y un factor de reducción, este se incorpora una sola vez en el denominador (ACI Committee 318, 2019).}
+\begin{equation}\label{eq:razon}
+  \eta_j=\frac{D_j}{R_{d,j}},\qquad R_{d,j}>0
+\end{equation}
+
+\parrafoTesis{Una razón menor o igual que la unidad satisface la desigualdad individual considerada. La interacción entre tracción y corte constituye una condición adicional cuya expresión depende del procedimiento normativo. El valor máximo de las razones individuales permite localizar el mecanismo más exigido dentro de la serie evaluada, pero la conclusión sobre la conexión exige incluir también esa interacción, los requisitos geométricos y el detalle de transferencia hacia la cimentación.}
+
+\apartadoPlan{Compatibilidad constructiva y especificaciones}
+
+\parrafoTesis{El montaje de la columna exige que la geometría prevista en el diseño pueda reproducirse en obra. Las referencias de replanteo fijan el eje del pedestal y la orientación del patrón de pernos. En elevación se distinguen la cota del concreto, la cara inferior de la placa, su espesor y la proyección roscada necesaria para alojar los componentes de fijación. Estas dimensiones forman una cadena que puede revisarse antes del vaciado y durante el montaje (Fisher \& Kloiber, 2006; Kanvinde et al., 2024).}
+
+\parrafoTesis{El mortero de nivelación ocupa el espacio entre la placa y la coronación del pedestal y participa en la transmisión de compresión. Su espesor afecta la posición relativa de las piezas y la longitud de barra que queda entre la placa y el concreto. Una especificación útil vincula el material con el espesor previsto, la preparación de las superficies, la forma de colocación y el criterio de aceptación. La resistencia especificada del mortero y el espesor de la capa describen propiedades diferentes del detalle (Fisher \& Kloiber, 2006; Gomez et al., 2011).}
+
+\parrafoTesis{El refuerzo del pedestal, las barras de espera, los pernos y una eventual llave de corte comparten un volumen limitado. Una sección de montaje permite verificar si existe espacio suficiente para las cabezas de los pernos, el cierre de estribos y el paso del concreto entre piezas. Esta revisión complementa el cálculo de resistencia porque una disposición que obligue a desplazar barras durante la construcción modificaría la geometría considerada en el análisis (ACI Committee 318, 2019; MVCS, 2009).}
+
+\parrafoTesis{La especificación de una conexión debe guardar correspondencia con la familia estructural a la que pertenece. Un detalle que resuelve la transferencia horizontal por medio de una llave exige operaciones diferentes de otro que emplea una disposición de anclajes con arandelas soldadas. La denominación genérica de la placa resulta insuficiente para describir ambas soluciones. El detalle de fabricación proporciona la información necesaria para distinguirlas y para medir sus componentes.}
+
+\apartadoPlan{Metrados y formación del costo referencial}
+
+\parrafoTesis{La medición de la obra comienza con la definición de los límites de cada elemento. En una cimentación formada por zapata, pedestal y viga de conexión se identifican los planos en que termina un volumen y comienza el siguiente. La norma técnica peruana de metrados diferencia las partidas de movimiento de tierras, concreto simple y concreto armado, así como las unidades de medición del concreto, el encofrado y el acero de refuerzo (MVCS, 2010).}
+
+\parrafoTesis{Para una zapata prismática, el volumen geométrico es \(BLh_z\), donde \(h_z\) representa el espesor total. El peralte efectivo empleado en el cálculo de flexión excluye parte de ese espesor y, por tanto, tiene una finalidad distinta. En un pedestal de sección constante, el volumen se obtiene multiplicando el área bruta por la altura comprendida entre la cara superior de la zapata y el nivel de terminación del concreto. Los cambios de sección se miden por cuerpos geométricos separados.}
+
+\parrafoTesis{El encofrado se cuantifica mediante la superficie que efectivamente requiere molde. Dos zapatas de igual volumen pueden producir metrados de encofrado diferentes por la relación entre sus lados o por el procedimiento de excavación. La excavación, por su parte, se define por la geometría del corte en el terreno y las condiciones de trabajo. La superficie de concreto que queda en contacto con el suelo y el área de encofrado corresponden a conceptos de medición distintos (MVCS, 2010).}
+
+\parrafoTesis{Para el acero de refuerzo, el despiece distingue cada marca de barra, su diámetro, la longitud desarrollada y el número de piezas. Si \(n_i\) es el número de barras de la marca \(i\), \(\ell_i\) su longitud unitaria y \(m_i\) su masa por unidad de longitud, la masa total se obtiene por la suma de la ecuación~\eqref{eq:masa}. La longitud de cada pieza comprende la geometría de los dobleces y las prolongaciones que le corresponden en el detalle (MVCS, 2009, cap. 12; MVCS, 2010).}
+\begin{equation}\label{eq:masa}
+  m_s=\sum_{i=1}^{n}n_i\ell_i m_i
+\end{equation}
+
+\parrafoTesis{El metrado de una familia requiere conocer tanto la cantidad de piezas por unidad como el número de unidades que efectivamente comparten el detalle. La repetición de una sección de pedestal en varios planos puede representar vistas distintas de un mismo elemento. La identificación mediante sector y eje evita que las vistas de planta, corte y ampliación se cuenten como apoyos separados.}
+
+\parrafoTesis{Si \(Q_i\) es el metrado de una partida y \(p_i\) su precio unitario para una fecha y alcance definidos, el costo directo referencial del conjunto \(\mathcal P\) se expresa como la suma de sus parciales. La ecuación~\eqref{eq:costo} explicita la operación aritmética utilizada en la investigación. El producto de una cantidad en su unidad de obra y un precio en soles por esa unidad se expresa en soles.}
+\begin{equation}\label{eq:costo}
+  C_{\mathcal P}=\sum_{i\in\mathcal P} Q_i p_i
+\end{equation}
+
+\parrafoTesis{La definición de \(\mathcal P\) determina el significado del resultado. El subtotal de zapatas y pedestales representa un alcance diferente del que incorpora vigas de cimentación, excavación, solado y mortero. Cuando una partida de estructura metálica incluye la fabricación de placas, su incorporación adicional como suministro independiente duplicaría una parte del costo. La comparación económica requiere identificar qué trabajos cubre cada precio y conservar una misma fecha de referencia (Berrios Cuno, 2022; MVCS, 2010).}
+
+\subtituloPlan{Definición de términos básicos}
+
+\parrafoTesis{Los términos se agrupan por su función en el sistema. Esta organización distingue las propiedades de los materiales, los efectos de las cargas y los resultados que se emplean para decidir las dimensiones del apoyo.}
+
+\apartadoPlan{Terreno y comportamiento geotécnico}
+
+\parrafoTesis{El \emph{perfil estratigráfico} representa la secuencia de materiales identificados con la profundidad en una exploración o a lo largo de una sección interpretada. La \emph{clasificación SUCS} es la identificación de un suelo mediante el Sistema Unificado de Clasificación de Suelos, que considera el tamaño de las partículas y la plasticidad de los finos. El \emph{nivel freático} corresponde a la superficie en la que la presión del agua es igual a la atmosférica en un acuífero libre (Samtani \& Nowatzki, 2006).}
+
+\parrafoTesis{La \emph{capacidad portante última} es la presión asociada al mecanismo de falla por corte del terreno para una base y una solicitación determinadas. La \emph{presión admisible} es el límite que resulta de examinar seguridad y deformación. La \emph{presión de contacto} es la tensión normal transmitida a través de la superficie de apoyo y puede variar de un punto a otro de la planta (Kimmerling, 2002; MVCS, 2018).}
+
+\parrafoTesis{El \emph{asentamiento total} es el descenso de un punto de la cimentación respecto de su posición de referencia durante el intervalo considerado. El \emph{asentamiento diferencial} es la diferencia de descensos entre dos puntos para un mismo estado de comparación. La \emph{distorsión angular} caracteriza la deformación relativa en función de la distancia que separa los apoyos, teniendo en cuenta la posible inclinación del conjunto (MVCS, 2018; U.S. Army Corps of Engineers, 1990).}
+
+\apartadoPlan{Sistema resistente y acciones}
+
+\parrafoTesis{El \emph{sistema metálico arriostrado} está integrado por elementos de acero en los que las diagonales participan en la resistencia frente a acciones laterales. El \emph{acero estructural} comprende el material de perfiles, planchas y otros componentes resistentes de la estructura. El \emph{concreto armado} combina concreto y refuerzo dispuesto para que ambos materiales trabajen en conjunto mediante la adherencia y el anclaje de las barras (MVCS, 2006, norma E.090; MVCS, 2009; Sabelli et al., 2013).}
+
+\parrafoTesis{La \emph{carga muerta} corresponde al peso de los componentes permanentes. La \emph{carga viva} comprende las acciones gravitacionales variables derivadas del uso. La \emph{acción sísmica} representa los efectos del movimiento del terreno sobre la estructura. Una \emph{combinación de cargas} establece la participación y los factores de las acciones que se consideran conjuntamente en una comprobación (MVCS, 2006, norma E.020; MVCS, 2009, 2019).}
+
+\parrafoTesis{La \emph{fuerza axial} actúa en la dirección longitudinal del elemento. El \emph{cortante} es la componente de fuerza paralela a la sección transversal y el \emph{momento flector} es el par interno asociado a la flexión respecto de un eje de esa sección. La \emph{reacción de apoyo} es la acción que ejerce una restricción sobre el cuerpo aislado en el modelo de análisis (MVCS, 2009; Sabelli et al., 2013).}
+
+\apartadoPlan{Cimentación e interfaz entre materiales}
+
+\parrafoTesis{Una \emph{cimentación superficial} transmite las cargas al terreno mediante una base de apoyo que cumple las condiciones geométricas establecidas por la E.050. Una \emph{zapata aislada} recibe la acción de un apoyo individual y la distribuye sobre una superficie de terreno. El \emph{pedestal de concreto armado} es el elemento vertical de transición entre la base metálica y la zapata (MVCS, 2009, cap. 15; MVCS, 2018).}
+
+\parrafoTesis{La \emph{placa base} es la plancha que vincula el extremo de la columna con el apoyo. El \emph{perno de anclaje} es la fijación que transmite acciones desde esa unión hacia el concreto. La \emph{interfaz acero-concreto} comprende las superficies y piezas que participan en la transmisión de fuerzas entre ambos materiales. La \emph{transferencia de cargas} describe el recorrido de las fuerzas y los momentos a través de los componentes conectados (Fisher \& Kloiber, 2006; Kanvinde et al., 2024).}
+
+\parrafoTesis{La \emph{profundidad efectiva de embebido} se mide desde la superficie de referencia del concreto hasta la zona donde el anclaje transmite su tracción. La \emph{distancia al borde} se mide desde el eje del anclaje hasta la cara libre pertinente del concreto, mientras que la \emph{separación entre pernos} se mide entre sus ejes. La \emph{falla por cono de concreto} implica el desprendimiento de una región de concreto alrededor de una fijación o grupo sometido a tracción (ACI Committee 318, 2019; Fuchs et al., 1995).}
+
+\apartadoPlan{Documentación del diseño}
+
+\parrafoTesis{La \emph{verificación normativa} es la comparación documentada entre una condición de diseño y el requisito aplicable a esa condición. El \emph{metrado} expresa la cantidad de trabajo en la unidad establecida para su medición. Una \emph{partida presupuestal} agrupa una actividad definida por un alcance, una unidad de medida y un precio unitario. El \emph{costo referencial} reúne los parciales de las partidas incluidas en el alcance económico de la propuesta (MVCS, 2010).}
+
+\subtituloPlan{Marco conceptual}
+
+\parrafoTesis{El \emph{sistema de cimentación y anclaje estructural} se entiende en esta investigación como el conjunto de elementos que recibe las acciones de la estructura metálica y las transmite al suelo mediante la conexión de base, el pedestal y la zapata. La unidad que articula el diseño es el apoyo, identificado por su posición en la estructura y por la configuración de sus componentes. Esta definición reúne la interpretación de la conexión de acero con los criterios de diseño de cimentaciones superficiales (Kanvinde et al., 2024; MVCS, 2009, 2018).}
+
+\parrafoTesis{El modelo conceptual distingue las condiciones que recibe el diseñador de las decisiones que puede modificar. Entre las primeras se encuentran la estratigrafía, las propiedades resistentes del terreno y las solicitaciones de la estructura. Entre las segundas figuran la profundidad de desplante, las dimensiones de la zapata, el armado del pedestal, el espesor de la placa y la disposición de las fijaciones. Cada decisión modifica una o más comprobaciones y puede exigir que se revise una dimensión elegida previamente.}
+
+\parrafoTesis{La relación entre la dimensión del pedestal y la disposición de los anclajes ilustra ese proceso. Si aumenta la separación de las filas de pernos, puede aumentar el brazo disponible para equilibrar un momento. Si la sección del pedestal se mantiene, disminuyen las distancias a los bordes del concreto. Ampliar la sección permite recuperar esas distancias, pero también modifica el vuelo de la zapata, el perímetro de punzonamiento y el mínimo de acero que cruza la junta. La evaluación integrada permite reconocer las consecuencias de una decisión en elementos que se calculan mediante procedimientos distintos (ACI Committee 318, 2019; MVCS, 2009).}
+
+\parrafoTesis{El producto de ingeniería se expresa mediante dimensiones, disposiciones de refuerzo y detalles de conexión asociados a una condición de uso. La memoria de cálculo explica qué demanda determina cada decisión. Las especificaciones precisan las propiedades y las condiciones constructivas que la hacen posible. Los metrados y costos describen el alcance físico y económico del mismo conjunto de elementos. La correspondencia entre estas representaciones constituye el criterio de integración de la propuesta.}
+
+\subtituloPlan{Hipótesis}
+
+\parrafoTesis{Las hipótesis se formulan como proposiciones técnicas de diseño. Su contrastación consiste en relacionar las condiciones de entrada, el cálculo y el criterio de aceptación de cada componente. Por tratarse de una investigación aplicada de alcance descriptivo y propositivo, la evaluación se concentra en la solución de ingeniería definida para el caso.}
+
+\apartadoPlan{Hipótesis general}
+
+\parrafoTesis{El diseño del sistema de cimentación y anclaje estructural basado en los parámetros geotécnicos del emplazamiento, las acciones concurrentes en los apoyos y las verificaciones normativas permite establecer una solución técnicamente verificable para transmitir al terreno las cargas de la estructura metálica modular arriostrada de la infraestructura hospitalaria de contingencia del IREN Sur, Arequipa, 2025.}
+
+\apartadoPlan{Hipótesis específicas}
+
+\begin{listaTrasTitulo}
+  \item La identificación de los parámetros geotécnicos permite establecer las condiciones de apoyo y los límites de presión y deformación que requiere el diseño de las cimentaciones.
+  \item La determinación de las cargas y reacciones por combinación permite definir las solicitaciones que la estructura metálica transmite a los pedestales y las zapatas.
+  \item El dimensionamiento de las cimentaciones superficiales permite distribuir las cargas de servicio dentro de los límites de presión admisible y asentamiento correspondientes a cada condición de apoyo.
+  \item El diseño conjunto de los pedestales, las placas base y los pernos permite transmitir las fuerzas y los momentos de la columna mediante una disposición compatible con la geometría y resistencia de los componentes.
+  \item La comprobación de la capacidad portante, los asentamientos, la resistencia del concreto y del acero y los mecanismos de transferencia permite determinar el cumplimiento de los requisitos aplicables al sistema.
+  \item La elaboración de especificaciones técnicas, metrados y costos referenciales permite establecer la correspondencia entre los elementos diseñados, las cantidades de obra y el alcance económico de la propuesta.
+\end{listaTrasTitulo}
+
+\subtituloPlan{Variable e indicadores}
+
+\parrafoTesis{La variable principal es el diseño del sistema de cimentación y anclaje estructural. Conceptualmente, comprende las decisiones que transforman las condiciones de suelo y las solicitaciones de la estructura en una configuración de elementos capaces de transmitir las cargas al terreno. Su definición incorpora los criterios de contacto, resistencia y transferencia descritos para las cimentaciones superficiales y las bases de columnas metálicas (Kanvinde et al., 2024; MVCS, 2009, 2018).}
+
+\apartadoPlan{Operacionalización de la variable}
+
+\parrafoTesis{La variable se organiza en cinco dimensiones. Las condiciones geotécnicas y las cargas describen los datos de entrada. El dimensionamiento de las cimentaciones y la interfaz entre el acero y el concreto describen la solución física. La documentación técnica y económica expresa las condiciones de ejecución y las cantidades asociadas al diseño. La tabla~\ref{tab:operacion} relaciona cada dimensión con sus indicadores e instrumentos.}
+
+\parrafoTesis{El quinto objetivo específico se evalúa de forma transversal. En el terreno se contrastan presiones y asentamientos. En la zapata se comparan las demandas de flexión y corte con las resistencias correspondientes. En el pedestal y la conexión se examinan la transferencia por la junta y los mecanismos resistentes del grupo de anclajes. Cada comparación conserva la identificación del elemento, la combinación y la condición de diseño de la que procede.}
+
+\parrafoTesis{Las categorías de suelo y los tipos de cimentación se registran en escala nominal. Las dimensiones, las magnitudes de las fuerzas, las áreas y las cantidades de obra se expresan en unidades físicas. Para las fuerzas y los momentos se conserva además el sentido según el sistema de ejes declarado. La decisión de cumplimiento se registra por criterio de verificación, de modo que el resultado de una comprobación pueda interpretarse sin perder la magnitud de la demanda ni el límite utilizado.}
+
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\begingroup
+\setstretch{1}\setlength{\parskip}{0pt}
+\refstepcounter{table}\label{tab:operacion}
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Matriz de operacionalización de la variable}
+\tituloTabla{\thetable}{Matriz de operacionalización de la variable}
+\iniciotablaHorizontal
+\fontsize{9.5}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{|>{\RaggedRight\arraybackslash}p{2.65cm}|>{\RaggedRight\arraybackslash}p{3.15cm}|>{\RaggedRight\arraybackslash}p{3.4cm}|>{\RaggedRight\arraybackslash}p{2.88cm}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{2.8cm}|>{\RaggedRight\arraybackslash}p{2.75cm}|}
+\hline
+\textbf{Variable} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicador} & \textbf{Escala y unidad} & \textbf{Instrumento}\\ \hline
+\multirow[t]{5}{=}{\RaggedRight Diseño del sistema de cimentación y anclaje estructural.} &
+\multirow[t]{5}{=}{\RaggedRight Proceso de definición de los elementos que transmiten las acciones de la estructura metálica al suelo a través de la conexión de base, el pedestal y la zapata (Kanvinde et al., 2024; MVCS, 2009, 2018).} &
+\multirow[t]{5}{=}{\RaggedRight Se identifican las condiciones del terreno y las acciones por apoyo. Se determinan las dimensiones y los detalles de conexión, se comparan las demandas con los límites aplicables y se cuantifican las partidas resultantes.} &
+Condiciones geotécnicas &
+\celdaIndicadores{\item Clasificación del suelo.\item Presión admisible.\item Profundidad del nivel freático.} &
+Nominal (SUCS). Razón (kPa, m). &
+Ficha de análisis geotécnico.\\ \cline{4-7}
+& & & Cargas y reacciones estructurales &
+\celdaIndicadores{\item Cargas actuantes.\item Combinaciones de carga.\item Reacciones en apoyos.} &
+Nominal (caso). Razón (kN, kN/m², kN·m). &
+Ficha de análisis estructural.\\ \cline{4-7}
+& & & Dimensionamiento de cimentaciones &
+\celdaIndicadores{\item Tipo de cimentación.\item Dimensiones de zapatas.\item Presión de contacto y asiento.} &
+Nominal (tipo). Razón (m, kPa, mm). &
+Hoja de cálculo de cimentaciones.\\ \cline{4-7}
+& & & Interfaz acero-concreto &
+\celdaIndicadores{\item Sección del pedestal.\item Planta y espesor de placa.\item Cantidad, diámetro y embebido de los pernos.} &
+Razón (mm, unidades). &
+Hoja de cálculo de anclajes.\\ \cline{4-7}
+& & & Documentación técnica y económica &
+\celdaIndicadores{\item Especificaciones técnicas.\item Metrados por partida.\item Costo referencial.} &
+Nominal (partida). Razón (m³, m², kg, unidades, S/). &
+Ficha de metrados y costos.\\ \hline
+\end{tabularx}
+\fuenteTabla{Elaboración propia a partir de MVCS (2009, 2010, 2018, 2019) y Kanvinde et al. (2024)}
+\endgroup
+\paginaHorizontalCentro
+\end{landscape}
+
 \seccionFinal{REFERENCIAS BIBLIOGRÁFICAS}
 \iniciarReferencias
+\referencia{ACI Committee 318. (2019). \emph{Building code requirements for structural concrete and commentary} (ACI 318-19). American Concrete Institute. \enlaceACI}
+
 \referencia{Autoridad Nacional de Infraestructura. (2026, 8 de enero). \emph{Arequipa: ANIN avanza en la construcción del establecimiento de contingencia del IREN Sur} [Nota de prensa]. \url{https://www.gob.pe/institucion/anin/noticias/1329689-arequipa-anin-avanza-en-la-construccion-del-establecimiento-de-contingencia-del-iren-sur}}
+
+\referencia{Baker, D. W., \& Haynes, W. (2025). \emph{Engineering statics: Open and interactive}. \url{https://engineeringstatics.org/pdf/statics.pdf}}
+
+\referencia{Berrios Cuno, A. (2022). \emph{Estudio del diseño de proyectos de naves industriales y la variabilidad técnica económica de su selección en los procesos de fabricación y montaje en Arequipa} [Tesis de grado, Universidad Nacional de San Agustín de Arequipa]. Repositorio Institucional UNSA. \url{https://hdl.handle.net/20.500.12773/15328}}
+
+\referencia{Fisher, J. M., \& Kloiber, L. A. (2006). \emph{Base plate and anchor rod design} (2.ª ed., Steel Design Guide 1). American Institute of Steel Construction.}
+
+\referencia{Fuchs, W., Eligehausen, R., \& Breen, J. E. (1995). Concrete capacity design (CCD) approach for fastening to concrete. \emph{ACI Structural Journal, 92}(1), 73–94. \url{https://doi.org/10.14359/1533}}
 
 \referencia{Gobierno Regional Arequipa. (2025, 23 de diciembre). \emph{Inicia actividades para la construcción del hospital de contingencia del nuevo IREN Sur en Arequipa} [Nota de prensa]. \url{https://www.gob.pe/institucion/regionarequipa/noticias/1318905-inicia-actividades-para-la-construccion-del-hospital-de-contingencia-del-nuevo-iren-sur-en-arequipa}}
 
 \referencia{Gomez, I. R., Kanvinde, A. M., \& Deierlein, G. G. (2011). Experimental investigation of shear transfer in exposed column base connections. \emph{Engineering Journal, 48}(4), 245–264. \url{https://ej.aisc.org/index.php/engj/article/download/1021/1020/1020}}
 
+\referencia{Kanvinde, A., Maamouri, M., \& Buckholt, J. (2024). \emph{Base connection design for steel structures} (3.ª ed., Design Guide 1). American Institute of Steel Construction. \url{https://www.aisc.org/aisc/publications/design-guides/design-guides-for-download/}}
+
+\referencia{Kimmerling, R. E. (2002). \emph{Shallow foundations} (Geotechnical Engineering Circular No. 6, FHWA-SA-02-054). Federal Highway Administration. \url{https://www.fhwa.dot.gov/engineering/geotech/pubs/010943.pdf}}
+
+\referencia{Melgar Romero, J. E. (2022). \emph{Diseño estructural de un atrio escolar tipo nave industrial} [Trabajo de suficiencia profesional, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. \url{https://hdl.handle.net/20.500.12404/21703}}
+
+\referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2006). \emph{Reglamento Nacional de Edificaciones} (Decreto Supremo N.º 011-2006-VIVIENDA, normas E.020 y E.090). \url{https://www.gob.pe/institucion/sencico/informes-publicaciones/887225-normas-del-reglamento-nacional-de-edificaciones-rne}}
+
 \referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2009). \emph{Norma E.060: Concreto armado} (Decreto Supremo N.º 010-2009-VIVIENDA). \enlaceConcreto}
 
+\referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2010). \emph{Norma técnica de metrados para obras de edificación y habilitaciones urbanas} (Resolución Directoral N.º 073-2010-VIVIENDA/VMCS-DNC). \url{https://spij.minjus.gob.pe/Graficos/Peru/2011/Mayo/18/RD-073-2010-VIVIENDA-VMCS-DNC.pdf}}
+
 \referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2018). \emph{Norma técnica E.050: Suelos y cimentaciones} (Resolución Ministerial N.º 406-2018-VIVIENDA). \url{https://www.gob.pe/institucion/vivienda/normas-legales/222983-406-2018-vivienda}}
+
+\referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2019). \emph{Norma técnica E.030: Diseño sismorresistente} (Resolución Ministerial N.º 043-2019-VIVIENDA). \url{https://www.gob.pe/institucion/vivienda/normas-legales/259580-043-2019-vivienda}}
+
+\referencia{Ministerio de Vivienda, Construcción y Saneamiento. (2026, 4 de mayo). \emph{Ministerio de Vivienda refuerza la seguridad de las edificaciones con moderna norma de sismorresistencia} [Nota de prensa]. \url{https://www.gob.pe/institucion/vivienda/noticias/1386600-ministerio-de-vivienda-refuerza-la-seguridad-de-las-edificaciones-con-moderna-norma-de-sismorresistencia}}
+
+\referencia{Ožbolt, J., Eligehausen, R., Periškić, G., \& Mayer, U. (2007). 3D FE analysis of anchor bolts with large embedment depths. \emph{Engineering Fracture Mechanics, 74}(1–2), 168–178. \url{https://doi.org/10.1016/j.engfracmech.2006.01.019}}
+
+\referencia{Sabelli, R., Roeder, C. W., \& Hajjar, J. F. (2013). \emph{Seismic design of steel special concentrically braced frame systems: A guide for practicing engineers} (NIST GCR 13-917-24). National Institute of Standards and Technology. \url{https://www.nehrp.gov/pdf/nistgcr13-917-24.pdf}}
+
+\referencia{Samtani, N. C., \& Nowatzki, E. A. (2006). \emph{Soils and foundations reference manual} (Vol. I, FHWA-NHI-06-088). Federal Highway Administration. \url{https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi06088.pdf}}
+
+\referencia{Sanz Acosta, O. M. (2025). \emph{Diseño de un almacén de estructuras metálicas con columnas de concreto armado} [Trabajo de suficiencia profesional, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. \url{https://hdl.handle.net/20.500.12404/30301}}
+
+\referencia{Tamay Campos, A. S. (2024). \emph{Diseño sismorresistente en acero de pórticos ordinarios concéntricamente arriostrados (OCBF) con losas colaborantes en entrepiso destinado a un policlínico categoría A1 de cuatro niveles en zona sísmica Z2} [Tesis de licenciatura, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. \url{https://hdl.handle.net/20.500.12404/29037}}
+
+\referencia{Tavera, H. (2014). \emph{Zonificación sísmica - geotécnica de la ciudad de Arequipa - Cercado (comportamiento dinámico del suelo)}. Instituto Geofísico del Perú. \url{https://hdl.handle.net/20.500.12816/1327}}
+
+\referencia{U.S. Army Corps of Engineers. (1990). \emph{Settlement analysis} (EM 1110-1-1904). \url{https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-1-1904.pdf}}
 \end{document}
